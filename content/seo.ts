@@ -67,7 +67,7 @@ export const ROUTES: RouteMeta[] = [
     description:
       'ISO 22000:2018 rice mill in Miryalaguda, Telangana. JSR, HMT and RNR rice, steam or double boiled, for bulk, private label and export. Quotes on WhatsApp.',
     type: 'WebPage',
-    lastModified: '2026-10-21',
+    lastModified: '2026-12-11',
     image: '/og/home.jpg',
     imageAlt: 'The Vagdevi Food Products mill and silos at Yadgarpally — “Milled where the paddy is grown.”',
   },
@@ -100,7 +100,7 @@ export const ROUTES: RouteMeta[] = [
     description:
       'JSR Lachkari Kolam, HMT Sona Masoori and RNR Telangana Sona rice, steam or double boiled, in 10, 26 and 30 kg packs. Plus rice bran, broken rice and husk.',
     type: 'CollectionPage',
-    lastModified: '2026-10-21',
+    lastModified: '2026-12-11',
     image: '/og/products.jpg',
     imageAlt: 'Milled JSR rice — JSR, HMT and RNR, steam or double boiled',
   },
@@ -138,6 +138,17 @@ export const ROUTES: RouteMeta[] = [
     lastModified: '2026-10-21',
     image: '/og/surya.jpg',
     imageAlt: 'Surya rice — pink JSR and black HMT packs. Love in every bite.',
+  },
+  {
+    path: '/dwaarka',
+    title: 'Dwaarka Rice — Premium JSR Raw Rice | Vagdevi Foods',
+    label: 'Dwaarka Rice',
+    description:
+      'Dwaarka premium raw rice: JSR Lachkari Wada Kolam in 26 kg bags, milled in Miryalaguda, Telangana and supplied to select traders. Trade enquiries on WhatsApp.',
+    type: 'CollectionPage',
+    lastModified: '2026-12-11',
+    image: '/og/dwaarka.jpg',
+    imageAlt: 'Dwaarka premium JSR raw rice — black and pink 26 kg bags',
   },
 ];
 

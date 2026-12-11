@@ -42,8 +42,8 @@ export const WHATSAPP_BULK_QUOTE_LINK = buildWhatsAppLink(
   "Hello Vagdevi Food Products, I'd like a bulk rice quote for:\n• Variety: \n• Quantity: \n• Delivery city: "
 );
 
-export const WHATSAPP_DWARAKA_LINK = buildWhatsAppLink(
-  "Hello Vagdevi Food Products, I'd like to order Dwaraka rice.\n• Pack size (10 / 26 / 30 kg): \n• Quantity: \n• Delivery city: "
+export const WHATSAPP_DWAARKA_LINK = buildWhatsAppLink(
+  "Hello Vagdevi Food Products, I'm a trader and would like to enquire about Dwaarka premium JSR raw rice.\n• City: \n• Firm name: \n• Monthly volume: "
 );
 
 export const WHATSAPP_MILL_VISIT_LINK = buildWhatsAppLink(
@@ -64,6 +64,10 @@ export const inr = (amount: number): string => `₹${amount.toLocaleString('en-I
 
 export const SURYA_PACK_PINK_URL = "images/products/surya/pack_pink_jsr.webp";
 export const SURYA_PACK_BLACK_URL = "images/products/surya/pack_black_hmt.webp";
+
+export const DWAARKA_MEDALLION_URL = "images/logos/dwaarka_medallion.webp";
+export const DWAARKA_PACK_BLACK_URL = "images/products/dwaarka/pack_black_jsr.webp";
+export const DWAARKA_PACK_PINK_URL = "images/products/dwaarka/pack_pink_jsr.webp";
 
 export const ABOUT_PROMOTER_IMAGE_URL = "images/illustrations/about_promoter.webp";
 
@@ -119,12 +123,13 @@ export const RICE_BRANDS_DATA: RiceBrandInfo[] = [
     ]
   },
   {
-    name: "Dwaraka",
-    logoUrl: "images/logos/dwaraka_brand_logo.webp",
+    name: "Dwaarka",
+    logoUrl: DWAARKA_MEDALLION_URL,
     tagline: "The Taste of Tradition, The Promise of Quality.",
-    description: "Short, thick grain built for fermentation — idli and dosa batter that behaves the same way every single time.",
+    description: "Premium JSR Lachkari Wada Kolam, milled raw and packed in 26 kg bags. Supplied mainly to a select group of traders.",
     packagingImageUrls: [
-      "images/products/brands/dwaraka_pack_1.webp",
+      DWAARKA_PACK_BLACK_URL,
+      DWAARKA_PACK_PINK_URL,
     ]
   },
 ];
@@ -185,7 +190,7 @@ export const CERTIFICATIONS: CertificationInfo[] = [
 
 export const EXPORT_PROPS: PillarInfo[] = [
   { i: "I", t: "Export-ready quality", d: "Moisture, whiteness, broken ratio and average length checked in-house, with a signed report per lot." },
-  { i: "II", t: "Private labelling", d: "Your artwork on 10, 26, 30 and 50 kg bags — the same lines that print Surya and Dwaraka." },
+  { i: "II", t: "Private labelling", d: "Your artwork on 10, 26, 30 and 50 kg bags — the same lines that print Surya and Dwaarka." },
   { i: "III", t: "Logistics from Miryalaguda", d: "On the Vijayawada highway with rail access, and reachable dry ports for container movement." },
 ];
 

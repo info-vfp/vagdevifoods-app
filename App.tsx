@@ -24,6 +24,7 @@ const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const BusinessPage = lazy(() => import('./pages/BusinessPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const SuryaPage = lazy(() => import('./pages/SuryaPage'));
+const DwaarkaPage = lazy(() => import('./pages/DwaarkaPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 /**
@@ -89,13 +90,21 @@ export const AppRoutes: React.FC = () => (
   <LanguageProvider>
     <ScrollToTop />
     <Routes>
-      {/* The microsite renders its own chrome, so it sits outside MainLayout — and therefore
-          needs its own boundary rather than the one around the Outlet. */}
+      {/* The brand microsites render their own chrome, so they sit outside MainLayout — and
+          therefore need their own boundaries rather than the one around the Outlet. */}
       <Route
         path="/surya"
         element={
           <Suspense fallback={<RouteFallback />}>
             <SuryaPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/dwaarka"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <DwaarkaPage />
           </Suspense>
         }
       />

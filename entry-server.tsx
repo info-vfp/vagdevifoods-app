@@ -9,6 +9,7 @@ export { ROUTES, SITE_URL, SITE_NAME } from './content/seo';
 export * as SITE_FACTS from './constants';
 export { MILL_STAGES, MILL_MACHINERY } from './content/millJourney';
 export { SURYA_SKUS, SURYA_COLOURS, COOK_METHODS } from './content/suryaContent';
+export { DWAARKA_SPECS, DWAARKA_COOKING, RICE_PROCESSES, DWAARKA_STEPS } from './content/dwaarkaContent';
 export { FAQ_ITEMS } from './content/faq';
 
 /**

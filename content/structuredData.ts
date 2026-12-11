@@ -34,6 +34,7 @@ import {
 } from '../constants';
 import { SITE_URL, SITE_NAME, SITE_LOCALE, absoluteUrl, getRouteMeta } from './seo';
 import type { FaqItem } from './faq';
+import { DWAARKA_PACKS, DWAARKA_SPECS, DWAARKA_VARIETY } from './dwaarkaContent';
 import type { CookMethod, SuryaSku } from './suryaContent';
 
 /** Stable identifiers, so separate nodes are understood as the same real-world entity. */
@@ -72,7 +73,7 @@ export const brandSchemas = () =>
     slogan: b.tagline,
     description: b.description,
     logo: absoluteUrl(`/${b.logoUrl}`),
-    url: absoluteUrl(b.name === 'Surya' ? '/surya' : '/products#brands'),
+    url: absoluteUrl(`/${b.name.toLowerCase()}`),
   }));
 
 export const organizationSchema = () => ({
@@ -95,7 +96,7 @@ export const organizationSchema = () => ({
   },
   image: [absoluteUrl('/images/mill/gate_sign.webp'), absoluteUrl('/images/mill/plant_silos.webp')],
   description:
-    'ISO 22000:2018 certified rice mill and APEDA-registered exporter at Yadgarpally, Miryalaguda, Telangana. Mills, packs and exports JSR, HMT and RNR rice — steam and double boiled — for bulk, private-label and export buyers, and under its own Surya and Dwaraka brands.',
+    'ISO 22000:2018 certified rice mill and APEDA-registered exporter at Yadgarpally, Miryalaguda, Telangana. Mills, packs and exports JSR, HMT and RNR rice — steam and double boiled — for bulk, private-label and export buyers, and under its own Surya and Dwaarka brands.',
   slogan: 'Milled where the paddy is grown.',
   foundingDate: '2017-09-15',
   address: POSTAL_ADDRESS,
@@ -299,6 +300,24 @@ export const suryaProductSchemas = (skus: SuryaSku[]) =>
       })),
     };
   });
+
+/**
+ * Dwaarka rice. No Offer: the page quotes no price, so the structured data must not either.
+ * One Product, not two — the pink and black bags hold the same rice.
+ */
+export const dwaarkaProductSchema = () => ({
+  '@type': 'Product',
+  '@id': `${absoluteUrl('/dwaarka')}#rice`,
+  name: `Dwaarka premium raw rice — ${DWAARKA_VARIETY}`,
+  description: RICE_BRANDS_DATA.find((b) => b.name === 'Dwaarka')!.description,
+  image: DWAARKA_PACKS.map((p) => absoluteUrl(`/${p.img}`)),
+  url: absoluteUrl('/dwaarka'),
+  category: 'Rice',
+  brand: { '@id': brandId('Dwaarka') },
+  manufacturer: { '@id': ORGANISATION_ID },
+  countryOfOrigin: { '@type': 'Country', name: 'India' },
+  additionalProperty: DWAARKA_SPECS.map((s) => ({ '@type': 'PropertyValue', name: s.k, value: s.v })),
+});
 
 /** The Surya cooking guides, step by step. */
 export const cookingHowToSchemas = (methods: CookMethod[]) =>
