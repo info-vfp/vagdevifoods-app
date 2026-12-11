@@ -39,7 +39,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'Do you pack rice under a private label?',
-    a: 'Yes. Vagdevi Food Products prints your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack its own Surya and Dwaraka brands.',
+    a: 'Yes. Vagdevi Food Products prints your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack its own Surya and Dwaarka brands.',
   },
   {
     q: 'Is the mill certified?',

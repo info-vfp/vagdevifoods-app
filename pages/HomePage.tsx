@@ -7,7 +7,7 @@ import ScrollReveal from '../components/ScrollReveal';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
   HERO_STATS, TICKER_ITEMS, PILLARS_DATA, CERTIFICATIONS,
-  SURYA_PACK_PINK_URL, SURYA_PACK_BLACK_URL, WHATSAPP_BULK_QUOTE_LINK,
+  SURYA_PACK_PINK_URL, SURYA_PACK_BLACK_URL, DWAARKA_MEDALLION_URL, DWAARKA_PACK_PINK_URL, WHATSAPP_BULK_QUOTE_LINK,
   COMPANY_CONTACT_PHONE, GEO_COORDINATES,
 } from '../constants';
 import { HOME_MILL_STEPS } from '../content/millJourney';
@@ -250,15 +250,15 @@ const HomePage: React.FC = () => {
               </Link>
             </ScrollReveal>
             <ScrollReveal width="100%">
-              <Link to="/products#brands" className="block relative overflow-hidden bg-white/5 hover:bg-white/[.09] transition-colors duration-300 p-6 sm:p-10 border border-white/[.14] h-full">
+              <Link to="/dwaarka" className="block relative overflow-hidden bg-gradient-to-br from-[#0F3A31] to-[#071210] p-6 sm:p-10 border border-[#F6CF63]/40 h-full">
                 <div className="relative flex justify-between items-start gap-5">
                   <div className="max-w-xs">
-                    <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/60 mb-3.5">Household brand</div>
-                    <Img src="images/logos/dwaraka_brand_logo.webp" alt="Dwaraka" className="h-[54px] sm:h-[70px] w-auto mb-4 sm:mb-5" />
-                    <p className="font-serif text-[17px] sm:text-xl leading-relaxed text-white/70 mb-6">Short, thick grain built for fermentation — idli and dosa batter that behaves the same way every single time.</p>
-                    <span className="inline-flex items-center gap-2 border border-white/35 text-white px-5 py-3.5 rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase">{t.allProducts} <Arrow /></span>
+                    <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-[#F6CF63] mb-3.5">Premium brand · for traders</div>
+                    <Img src={DWAARKA_MEDALLION_URL} alt="Vagdevi Dwaarka" className="h-[84px] sm:h-[96px] w-auto mb-4 sm:mb-5" />
+                    <p className="font-serif text-[17px] sm:text-xl leading-relaxed text-white/90 mb-6">Premium JSR Lachkari Wada Kolam, milled raw. Packed in 26 kg bags for a select group of traders.</p>
+                    <span className="inline-flex items-center gap-2 bg-[#F6CF63] text-[#1C1812] px-5 py-3.5 rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase">{t.dwaarkaCta} <Arrow /></span>
                   </div>
-                  <Img src="images/products/brands/dwaraka_pack_1.webp" alt="Dwaraka pack" sizes="(min-width: 640px) 135px, 96px" className="w-24 sm:w-[135px] h-auto drop-shadow-[0_22px_40px_rgba(0,0,0,0.45)] flex-shrink-0" />
+                  <Img src={DWAARKA_PACK_PINK_URL} alt="Dwaarka JSR raw rice, pink 26 kg bag" sizes="(min-width: 640px) 135px, 96px" className="w-24 sm:w-[135px] h-auto drop-shadow-[0_22px_40px_rgba(0,0,0,0.45)] flex-shrink-0" />
                 </div>
               </Link>
             </ScrollReveal>

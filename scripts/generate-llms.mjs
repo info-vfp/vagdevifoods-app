@@ -24,7 +24,7 @@ const SSR_ENTRY = path.join(ROOT, 'dist-ssr', 'entry-server.js');
 
 const {
   ROUTES, SITE_URL, SITE_NAME, SITE_FACTS: F, MILL_STAGES, MILL_MACHINERY, SURYA_SKUS, SURYA_COLOURS,
-  COOK_METHODS, FAQ_ITEMS,
+  COOK_METHODS, DWAARKA_SPECS, DWAARKA_COOKING, RICE_PROCESSES, DWAARKA_STEPS, FAQ_ITEMS,
 } = await import(pathToFileURL(SSR_ENTRY).href);
 
 const url = (p) => `${SITE_URL}${p === '/' ? '/' : p}`;
@@ -37,7 +37,7 @@ const summary =
   `district of Telangana, India. Paddy is bought directly from farmers in the surrounding mandals ` +
   `and dried, milled, graded, colour-sorted and packed on a single ISO 22000:2018 certified site. ` +
   `The company supplies bulk buyers, private-label brands and export customers, and sells under ` +
-  `its own Surya and Dwaraka brands.`;
+  `its own Surya and Dwaarka brands.`;
 
 const keyFacts = list([
   `Legal name: ${F.COMPANY_NAME} (trading as ${SITE_NAME} / ${F.SHORT_COMPANY_NAME})`,
@@ -133,7 +133,7 @@ ${varieties}
 
 ${list(F.PACK_SIZES.map((p) => `${p.kg} — ${p.use}`))}
 
-Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaraka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number tied to a milling date and a lab report.
+Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number tied to a milling date and a lab report.
 
 ### By-products
 
@@ -151,9 +151,24 @@ ${skus}
 
 ${colours}
 
-### Dwaraka — "${F.RICE_BRANDS_DATA[1].tagline}"
+### Dwaarka — "${F.RICE_BRANDS_DATA[1].tagline}"
 
 ${F.RICE_BRANDS_DATA[1].description}
+
+${list(DWAARKA_SPECS.map((s) => `${s.k}: ${s.v}`))}
+- Price: on request
+
+#### Raw, steam and double boiled rice
+
+${list(RICE_PROCESSES.map((r) => `**${r.name}.** ${r.how} ${r.plate}`))}
+
+#### Cooking Dwaarka rice (per 200 g cup, as printed on the bag)
+
+${list(DWAARKA_COOKING.map((c) => `**${c.t}.** ${c.water} of water, ${c.time}. ${c.d}`))}
+
+#### How traders get Dwaarka
+
+${DWAARKA_STEPS.map((s, i) => `${i + 1}. **${s.t}.** ${s.d}`).join('\n')}
 
 ## Exports
 

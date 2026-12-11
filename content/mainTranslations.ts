@@ -5,7 +5,7 @@ export interface MainTranslation {
   heroA: string; heroB: string; heroSub: string; ctaQuote: string; ctaSpecs: string;
   s1kicker: string; s1title: string; s2kicker: string; s2title: string; s3kicker: string; s3title: string; s4kicker: string; s4title: string;
   ctaTitle: string; ctaWhatsapp: string;
-  suryaCta: string; allProducts: string; enquire: string;
+  suryaCta: string; dwaarkaCta: string; allProducts: string; enquire: string;
   aboutTitle: string; productsTitle: string; exportsTitle: string; specsTitle: string; strengths: string;
   navMill: string; millKicker: string; millTitle: string; millSub: string;
   journeyKicker: string; journeyTitle: string; machineryKicker: string; machineryTitle: string; machinerySub: string;
@@ -28,7 +28,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     s3kicker: 'Our brands', s3title: 'Two names on the bag, one standard behind it.',
     s4kicker: 'The paper trail', s4title: 'Licences and registrations, in full.',
     ctaTitle: 'Tell us what you need and we will price it today.', ctaWhatsapp: 'Message on WhatsApp',
-    suryaCta: 'Visit the Surya page', allProducts: 'See all products', enquire: 'Enquire on WhatsApp',
+    suryaCta: 'Visit the Surya page', dwaarkaCta: 'Visit the Dwaarka page', allProducts: 'See all products', enquire: 'Enquire on WhatsApp',
     aboutTitle: 'A mill built on the relationship with the farmer at the gate.',
     productsTitle: 'Rice, by-products and the packs they ship in.',
     exportsTitle: 'A supply partner for importers, wholesalers and private-label brands.',
@@ -55,7 +55,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     s3kicker: 'हमारे ब्रांड', s3title: 'बोरी पर दो नाम, पीछे एक ही मानक।',
     s4kicker: 'दस्तावेज़', s4title: 'लाइसेंस और पंजीकरण, पूरी जानकारी।',
     ctaTitle: 'अपनी ज़रूरत बताइए, भाव आज ही मिलेगा।', ctaWhatsapp: 'व्हाट्सएप पर संदेश भेजें',
-    suryaCta: 'सूर्य पेज देखें', allProducts: 'सभी उत्पाद देखें', enquire: 'व्हाट्सएप पर पूछें',
+    suryaCta: 'सूर्य पेज देखें', dwaarkaCta: 'द्वारका पेज देखें', allProducts: 'सभी उत्पाद देखें', enquire: 'व्हाट्सएप पर पूछें',
     aboutTitle: 'किसान के भरोसे पर खड़ी एक मिल।',
     productsTitle: 'चावल, उप-उत्पाद और पैकिंग।',
     exportsTitle: 'आयातकों, थोक विक्रेताओं और प्राइवेट लेबल ब्रांडों का सप्लाई पार्टनर।',
@@ -83,7 +83,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     s3kicker: 'మా బ్రాండ్లు', s3title: 'బస్తాపై రెండు పేర్లు, వెనుక ఒకే ప్రమాణం.',
     s4kicker: 'పత్రాలు', s4title: 'లైసెన్సులు, రిజిస్ట్రేషన్లు — పూర్తి వివరాలు.',
     ctaTitle: 'మీ అవసరం చెప్పండి, ధర ఈరోజే.', ctaWhatsapp: 'వాట్సాప్‌లో సందేశం',
-    suryaCta: 'సూర్య పేజీ చూడండి', allProducts: 'అన్ని ఉత్పత్తులు', enquire: 'వాట్సాప్‌లో అడగండి',
+    suryaCta: 'సూర్య పేజీ చూడండి', dwaarkaCta: 'ద్వారకా పేజీ చూడండి', allProducts: 'అన్ని ఉత్పత్తులు', enquire: 'వాట్సాప్‌లో అడగండి',
     aboutTitle: 'గేటు వద్ద రైతుతో ఉన్న సంబంధంపై నిలిచిన మిల్లు.',
     productsTitle: 'బియ్యం, ఉప-ఉత్పత్తులు మరియు ప్యాక్‌లు.',
     exportsTitle: 'దిగుమతిదారులు, హోల్‌సేలర్లు, ప్రైవేట్ లేబుల్ బ్రాండ్లకు సప్లై భాగస్వామి.',
@@ -111,7 +111,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     s3kicker: 'எங்கள் பிராண்டுகள்', s3title: 'மூட்டையில் இரு பெயர்கள், பின்னால் ஒரே தரம்.',
     s4kicker: 'ஆவணங்கள்', s4title: 'உரிமங்கள் மற்றும் பதிவுகள், முழுமையாக.',
     ctaTitle: 'உங்கள் தேவையைச் சொல்லுங்கள், விலை இன்றே.', ctaWhatsapp: 'வாட்ஸ்ஆப்பில் அனுப்புங்கள்',
-    suryaCta: 'சூர்யா பக்கம்', allProducts: 'அனைத்து தயாரிப்புகள்', enquire: 'வாட்ஸ்ஆப்பில் கேளுங்கள்',
+    suryaCta: 'சூர்யா பக்கம்', dwaarkaCta: 'துவாரகா பக்கம்', allProducts: 'அனைத்து தயாரிப்புகள்', enquire: 'வாட்ஸ்ஆப்பில் கேளுங்கள்',
     aboutTitle: 'வாசலில் நிற்கும் விவசாயியின் நம்பிக்கையில் கட்டப்பட்ட ஆலை.',
     productsTitle: 'அரிசி, துணைப் பொருட்கள் மற்றும் பொதிகள்.',
     exportsTitle: 'இறக்குமதியாளர், மொத்த வியாபாரி, தனியார் லேபல் பிராண்டுகளுக்கான வழங்கல் பங்குதாரர்.',
@@ -139,7 +139,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     s3kicker: 'ನಮ್ಮ ಬ್ರಾಂಡ್‌ಗಳು', s3title: 'ಚೀಲದ ಮೇಲೆ ಎರಡು ಹೆಸರು, ಹಿಂದೆ ಒಂದೇ ಗುಣಮಟ್ಟ.',
     s4kicker: 'ದಾಖಲೆಗಳು', s4title: 'ಪರವಾನಗಿ ಮತ್ತು ನೋಂದಣಿಗಳು, ಸಂಪೂರ್ಣವಾಗಿ.',
     ctaTitle: 'ನಿಮ್ಮ ಅಗತ್ಯ ಹೇಳಿ, ದರ ಇಂದೇ.', ctaWhatsapp: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಸಂದೇಶ',
-    suryaCta: 'ಸೂರ್ಯ ಪುಟ ನೋಡಿ', allProducts: 'ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳು', enquire: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ',
+    suryaCta: 'ಸೂರ್ಯ ಪುಟ ನೋಡಿ', dwaarkaCta: 'ದ್ವಾರಕಾ ಪುಟ ನೋಡಿ', allProducts: 'ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳು', enquire: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ',
     aboutTitle: 'ಗೇಟಿನಲ್ಲಿ ನಿಂತ ರೈತನ ನಂಬಿಕೆಯ ಮೇಲೆ ಕಟ್ಟಿದ ಮಿಲ್.',
     productsTitle: 'ಅಕ್ಕಿ, ಉಪ-ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಪ್ಯಾಕ್‌ಗಳು.',
     exportsTitle: 'ಆಮದುದಾರರು, ಸಗಟು ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಪ್ರೈವೇಟ್ ಲೇಬಲ್ ಬ್ರಾಂಡ್‌ಗಳ ಪೂರೈಕೆ ಪಾಲುದಾರ.',
@@ -182,7 +182,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     s4title: 'لائسنس اور رجسٹریشنز، مکمل طور پر۔',
     ctaTitle: 'ہمیں بتائیں آپ کو کیا چاہیے اور ہم آج ہی اس کا ریٹ دیں گے۔',
     ctaWhatsapp: 'واٹس ایپ پر میسج کریں',
-    suryaCta: 'Surya کے صفحے پر جائیں',
+    suryaCta: 'Surya کے صفحے پر جائیں', dwaarkaCta: 'Dwaarka کے صفحے پر جائیں',
     allProducts: 'تمام پروڈکٹس دیکھیں',
     enquire: 'واٹس ایپ پر معلومات حاصل کریں',
     aboutTitle: 'ایک مل جس کی بنیاد گیٹ پر کسان کے ساتھ تعلقات پر رکھی گئی ہے۔',

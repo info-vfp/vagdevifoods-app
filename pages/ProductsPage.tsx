@@ -6,7 +6,7 @@ import Img from '../components/Img';
 import ScrollReveal from '../components/ScrollReveal';
 import {
   RICE_VARIETIES_DATA, RICE_BRANDS_DATA, PACK_SIZES, SURYA_SWATCHES, BYPRODUCTS_DATA,
-  SURYA_PACK_PINK_URL, WHATSAPP_DWARAKA_LINK, buildVarietyQuoteLink,
+  SURYA_PACK_PINK_URL, buildVarietyQuoteLink,
 } from '../constants';
 import type { RiceVarietyInfo } from '../types';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
@@ -86,15 +86,13 @@ const ProductsPage: React.FC = () => {
                 ))}
               </div>
               <p className="text-[14.5px] leading-relaxed text-gray-500 font-light">
-                Woven PP and jute, printed to your artwork for private label, or in our own Surya and Dwaraka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number that ties it back to a milling date and a lab report.
+                Woven PP and jute, printed to your artwork for private label, or in our own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number that ties it back to a milling date and a lab report.
               </p>
             </div>
           </ScrollReveal>
 
-          {/* Both house brands, side by side. The home page sends Dwaraka's "See all products"
-              link here (to #brands), so Dwaraka has to actually be on this page — it used to be
-              mentioned only in passing, and anyone who followed that link found Surya alone.
-              Each card wears its own pack colours: pink for Surya, Dwaraka's purple and gold. */}
+          {/* Both house brands, side by side. Each links to its own page.
+              Each card wears its own pack colours: pink for Surya, black and gold for Dwaarka. */}
           <ScrollReveal width="100%">
             <h2 id="brands" className="scroll-mt-24 font-display text-2xl sm:text-4xl leading-tight text-gray-900 mb-7">Our brands</h2>
           </ScrollReveal>
@@ -122,26 +120,21 @@ const ProductsPage: React.FC = () => {
               </Link>
             </ScrollReveal>
             <ScrollReveal width="100%">
-              <div id="dwaraka" className="flex flex-col h-full gap-6 bg-gradient-to-br from-[#6A2C9A] to-[#2E0D52] text-white p-8 sm:p-9 relative overflow-hidden">
-                <div className="absolute -top-12 -end-12 w-52 h-52 rounded-full bg-[#FFD83A]/[.14] blur-[40px]" />
+              <Link
+                to="/dwaarka"
+                className="flex flex-col h-full gap-6 bg-gradient-to-br from-[#0F3A31] to-[#071210] text-white p-8 sm:p-9 relative overflow-hidden">
+                <div className="absolute -top-12 -end-12 w-52 h-52 rounded-full bg-[#F6CF63]/[.14] blur-[40px]" />
                 <div className="relative flex justify-between items-start gap-5">
                   <div>
-                    <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/80 mb-4">Household brand · idli &amp; dosa</div>
-                    <Img src={RICE_BRANDS_DATA[1].logoUrl} alt="Dwaraka" className="h-[62px] w-auto" />
+                    <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/80 mb-4">Premium brand · for traders</div>
+                    <Img src={RICE_BRANDS_DATA[1].logoUrl} alt="Vagdevi Dwaarka" className="h-[84px] w-auto" />
                   </div>
-                  <Img src={RICE_BRANDS_DATA[1].packagingImageUrls[0]} alt="Dwaraka rice pack" sizes="110px" className="w-20 sm:w-[110px] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.45)] flex-shrink-0" />
+                  <Img src={RICE_BRANDS_DATA[1].packagingImageUrls[0]} alt="Dwaarka JSR raw rice, black 26 kg bag" sizes="110px" className="w-20 sm:w-[110px] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.45)] flex-shrink-0" />
                 </div>
                 <p className="relative font-serif text-[17px] sm:text-xl leading-relaxed text-white/90">{RICE_BRANDS_DATA[1].description}</p>
-                <p className="relative text-[11px] font-bold tracking-[0.14em] uppercase text-[#FFD83A]">“{RICE_BRANDS_DATA[1].tagline}”</p>
-                <a
-                  href={WHATSAPP_DWARAKA_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative mt-auto inline-flex items-center gap-2 bg-[#FFD83A] text-[#2E0D52] px-5 py-3.5 rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase self-start transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  {t.enquire} <Arrow />
-                </a>
-              </div>
+                <p className="relative text-[11px] font-bold tracking-[0.14em] uppercase text-[#F6CF63]">“{RICE_BRANDS_DATA[1].tagline}”</p>
+                <span className="relative mt-auto inline-flex items-center gap-2 bg-[#F6CF63] text-[#1C1812] px-5 py-3.5 rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase self-start">{t.dwaarkaCta} <Arrow /></span>
+              </Link>
             </ScrollReveal>
           </div>
 

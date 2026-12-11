@@ -68,7 +68,7 @@ provider detail in `console.error` rather than on screen: visitors cannot act on
 ## Project structure
 
 ```
-pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, NotFound)
+pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka, NotFound)
 components/   Shared UI — Navbar, Footer, Carousel, MobileActionBar, SEO, Img, …
 content/      Page copy and data, separated from layout (translations, mill journey, gallery)
 context/      LanguageContext — the EN/HI/TE/TA/KN/UR switcher
@@ -143,10 +143,11 @@ with stable `@id`s so every page describes the same entities:
 
 | On | Entities |
 |---|---|
-| Every page | WebSite · Organization + LocalBusiness (legal name, address, geo, hours, Maps listing, certificates with issuers, contact points, areas served) · the Surya and Dwaraka Brands · the page (WebPage / AboutPage / ContactPage / CollectionPage) · BreadcrumbList |
+| Every page | WebSite · Organization + LocalBusiness (legal name, address, geo, hours, Maps listing, certificates with issuers, contact points, areas served) · the Surya and Dwaarka Brands · the page (WebPage / AboutPage / ContactPage / CollectionPage) · BreadcrumbList |
 | Home | FAQPage — from `content/faq.ts`, the same array the FAQ section renders |
 | Products | a Product per rice variety |
 | Exports | a Product per export grade, with the specification table as properties |
+| Dwaarka | a Product with no Offer, because the page quotes no price (trade enquiries only) |
 | Surya | a ProductGroup per pack with 26 kg and 30 kg variants and their prices (from `SURYA_PRICES`) · a HowTo per cooking method |
 
 The rule that keeps it trustworthy: **nothing goes in structured data that a visitor cannot
@@ -161,6 +162,13 @@ duplicate title, a title over 65 characters, a description outside 110–165, a 
 a page marked noindex, a returning `keywords` meta, missing Open Graph or geo tags, a JSON-LD
 reference to an entity the page does not define, a Surya variant without a price, an
 indexable 404, or a sitemap / robots.txt / llms.txt that lost a route.
+
+**The Dwaarka page is drawn from the bag's print artwork.** `public/dwaarka/` holds the flat
+front and back of the bag (worn by the 3D one in `content/bagRenderer.ts`), the gold ring, the
+lace and the paisley; `content/dwaarkaArt.ts` holds the logo as vector paths. The 3D bag only has
+the pink artwork and turns it black itself, so a reprint means replacing `bag_front.webp` and
+`bag_back.webp` (800 × 1450) and nothing else. The packshot photograph is what gets pre-rendered,
+and what stays on screen without WebGL2 or with data saving on.
 
 **Tabbed content is all in the HTML.** The mill stages, export-spec grades and Surya cooking
 methods render every panel and hide the inactive ones (`hidden` on a plain wrapper — a
@@ -427,7 +435,8 @@ on cream it measures only 2.6:1, so orange **text** on a light background uses
 photographs use **`brand-orange-soft`** (`#FFB878`). Navy on the orange fill reads 6.8:1, but
 at `/70` drops to 4.2:1 — use `/80` or stronger for small text sitting on orange. The WhatsApp
 green is **`brand-whatsapp`** (the original measured 3.45:1 under white labels). All of these
-exist to clear AA — see `tailwind.config.js`. The Surya microsite keeps its own pink and gold:
+exist to clear AA — see `tailwind.config.js`. The Surya microsite keeps its own pink and gold (and Dwaarka its black, gold and
+peacock green):
 that is the Surya pack's palette, not the company's.
 
 **Phones get every language shown at once, not a dropdown.** A large share of this audience

@@ -40,7 +40,7 @@ const Navbar: React.FC = () => {
                 key={link.path}
                 to={link.path}
                 aria-current={active ? 'page' : undefined}
-                className={`px-3 py-2 text-[11.5px] font-bold uppercase tracking-wider border-b-2 transition-colors duration-300 whitespace-nowrap ${active
+                className={`px-1.5 xl:px-3 py-2 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-normal xl:tracking-wider border-b-2 transition-colors duration-300 whitespace-nowrap ${active
                   ? 'text-brand-orange-ink border-brand-secondary'
                   : 'text-brand-primary border-transparent hover:text-brand-orange-ink'
                   }`}
@@ -51,9 +51,15 @@ const Navbar: React.FC = () => {
           })}
           <Link
             to="/surya"
-            className="px-3 py-2 text-[11.5px] font-bold uppercase tracking-wider border-b-2 border-transparent whitespace-nowrap text-[#C4136F] hover:text-[#8E0B4E] hover:border-[#C4136F] transition-colors duration-300"
+            className="px-1.5 xl:px-3 py-2 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-normal xl:tracking-wider border-b-2 border-transparent whitespace-nowrap text-[#C4136F] hover:text-[#8E0B4E] hover:border-[#C4136F] transition-colors duration-300"
           >
             Surya ✦
+          </Link>
+          <Link
+            to="/dwaarka"
+            className="px-1.5 xl:px-3 py-2 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-normal xl:tracking-wider border-b-2 border-transparent whitespace-nowrap text-[#85631A] hover:text-[#5C430C] hover:border-[#85631A] transition-colors duration-300"
+          >
+            Dwaarka ✦
           </Link>
         </nav>
 
@@ -63,10 +69,11 @@ const Navbar: React.FC = () => {
             href={WHATSAPP_BULK_QUOTE_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={t.wa}
             className="inline-flex items-center gap-2 bg-brand-dark text-white px-4 py-3 rounded-full text-[11.5px] font-bold uppercase tracking-wider transition-colors duration-300 hover:bg-brand-whatsapp"
           >
             <WhatsAppIcon className="w-3.5 h-3.5" />
-            {t.wa}
+            <span className="hidden xl:inline">{t.wa}</span>
           </a>
         </div>
 
@@ -132,6 +139,13 @@ const Navbar: React.FC = () => {
               className="block px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider text-[#C4136F] hover:bg-[#C4136F]/5 hover:ps-6 transition-all duration-300"
             >
               Surya ✦
+            </Link>
+            <Link
+              to="/dwaarka"
+              onClick={() => setIsOpen(false)}
+              className="block px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider text-[#85631A] hover:bg-[#85631A]/5 hover:ps-6 transition-all duration-300"
+            >
+              Dwaarka ✦
             </Link>
             <a
               href={WHATSAPP_BULK_QUOTE_LINK}
