@@ -3,73 +3,112 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vagdevifoods.com/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/wave.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sample.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/talk.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/belt.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/elder.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/guard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/friends.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/pair.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_pink_jsr.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_black_hmt.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/plant_silos.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/intake_sampling.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/mysilo.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/satake_polishers.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/rice_belt.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/warehouse_yard.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/products/brands/dwaraka_pack_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_black_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/arrival.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hut.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/about</loc>
+    <lastmod>2026-10-21</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/crew_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hall.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/inspect.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/certs/iso_22000_2018.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/certs/fssai_licence.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/certs/apeda_rcmc.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://vagdevifoods.com/about</loc>
-    <lastmod>2026-10-21</lastmod>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/procurement_hall.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://vagdevifoods.com/mill</loc>
     <lastmod>2026-10-21</lastmod>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/gate_sign.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/weighbridge.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/intake_sampling.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/unloading.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/mysilo.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/satake_polishers.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/rice_belt.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/stitching_bags.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/paddy_mountain.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/leaving.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/arrival.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sample.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/unload.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/silos.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/furnace.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/paddy_inspection.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/chute_operator.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/procurement_hall.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/shift_change.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/gallery/gate_arrival.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/gallery/chute_pour.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/gallery/gate_shift.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/winnow.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/smile.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hut.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/tractor.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/thumbs.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/carry.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sunset.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/dust.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/products</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/rnr_rice.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_pink_jsr.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/products/brands/dwaraka_pack_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_black_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr-sm.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_fall.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/business</loc>
     <lastmod>2026-10-21</lastmod>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/warehouse_yard.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sample.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/contact</loc>
     <lastmod>2026-10-21</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/guard.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/surya</loc>
     <lastmod>2026-10-21</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_black_hmt.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/mill/plant_silos.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/silos.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/dwaarka</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_black_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/intake_sampling.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/mysilo.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/satake_polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/colour_sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_pink_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/silos.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/festival</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_black_hmt.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr-sm.webp</image:loc></image:image>
   </url>
 </urlset>

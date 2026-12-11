@@ -1,6 +1,6 @@
 # Vagdevi Food Products Private Limited — complete reference
 
-> Vagdevi Food Products Private Limited is a rice miller and exporter at Yadgarpally, Miryalaguda, in the Nalgonda district of Telangana, India. Paddy is bought directly from farmers in the surrounding mandals and dried, milled, graded, colour-sorted and packed on a single ISO 22000:2018 certified site. The company supplies bulk buyers, private-label brands and export customers, and sells under its own Surya and Dwaraka brands.
+> Vagdevi Food Products Private Limited is a rice miller and exporter at Yadgarpally, Miryalaguda, in the Nalgonda district of Telangana, India. Paddy is bought directly from farmers in the surrounding mandals and dried, milled, graded, colour-sorted and packed on a single ISO 22000:2018 certified site. The company supplies bulk buyers, private-label brands and export customers, and sells under its own Surya, Dwaarka and Festival brands.
 
 Source: https://vagdevifoods.com. Generated from the website's own content on every deploy.
 
@@ -9,7 +9,7 @@ Source: https://vagdevifoods.com. Generated from the website's own content on ev
 - Legal name: Vagdevi Food Products Private Limited (trading as Vagdevi Food Products / Vagdevi Foods)
 - Incorporated: 15 September 2017
 - Mill and works: Sy. Nos. 328–333, Vijayawada Road, Yadgarpally, Miryalaguda, Nalgonda District, Telangana 508207, India
-- Coordinates: 16.8769° N, 79.5974° E — https://maps.google.com/?cid=10937146777008686077
+- Coordinates: 16.87705° N, 79.59792° E — https://maps.google.com/?cid=10937146777008686077
 - Registered office: 1-98/1/JSIC/6F/604-B, 6th Floor, Jain Sadguru Capital Park, Madhapur, Hyderabad, Telangana 500082
 - Sales (call or WhatsApp): +91 90004 16808, Monday–Saturday 09:00–18:00 IST
 - Email: info@vagdevifoods.com
@@ -28,43 +28,43 @@ Source: https://vagdevifoods.com. Generated from the website's own content on ev
 
 ## How the business works
 
-- **Same-day paddy.** Farmers from the surrounding mandals deliver straight to our gate. Nothing sits in a trader’s godown losing moisture and character before it reaches us.
-- **One roof, one lot.** Drying, milling, grading, colour sorting and packing all happen on the same premises, so a lot number stays intact from weighbridge to warehouse.
-- **Dispatch to seven states.** Maharashtra, Tamil Nadu, Karnataka, Andhra Pradesh, Chhattisgarh, Telangana and Odisha — with the Vijayawada highway and the Miryalaguda railhead at the door.
+- **Paddy from next door.** Farmers from the villages around us deliver straight to our gate, so the grain reaches the mill fresh.
+- **Everything under one roof.** We dry, mill, grade, sort and pack in one place, and every bag carries a lot number.
+- **On plates in seven states.** Our rice goes to Maharashtra, Tamil Nadu, Karnataka, Andhra Pradesh, Chhattisgarh, Telangana and Odisha.
 
 ## Rice varieties
 
 ### JSR (Lachkari Kolam)
 
-Our largest-selling grain and the rice inside the pink Surya pack. Cooks fluffy and separate, and holds its shape in pulao and everyday meals.
+Fluffy, separate grains that hold their shape. The one for pulao, jeera rice and a plain dal-chawal night. It’s our best-seller, in the pink Surya bag.
 
 Available as: Steam Rice, Double Boiled Rice.
 
 ### HMT (Sona Masoori · Ponni type)
 
-Fine, light and easily digestible. Sold as the black Surya pack and preferred wherever boiled rice is the daily staple.
+Soft, light and easy on the stomach. The one for sambar, rasam and curd rice, every single day. Look for the black Surya bag.
 
 Available as: Steam Rice, Double Boiled Rice.
 
 ### RNR (Telangana Sona)
 
-A short-duration variety with a low glycaemic index, increasingly asked for by health-conscious households and institutional buyers.
+A fine grain with a low glycaemic index, for anyone who is watching their sugar but won’t give up rice.
 
 Available as: Steam Rice, Double Boiled Rice.
 
 ### Pack sizes
 
-- 10 kg — Retail shelf
-- 26 kg — Household staple
-- 30 kg — Kitchens & HoReCa
+- 10 kg — For a small kitchen
+- 26 kg — A month for the family
+- 30 kg — Restaurants and canteens
 
-Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaraka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number tied to a milling date and a lab report.
+Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number tied to a milling date and a lab report.
 
 ### By-products
 
-- **Rice Bran.** Drawn off at the polishing stage and sold on for oil extraction and cattle feed.
-- **Broken Rice.** Graded fine and coarse, for food processing, brewing and feed applications.
-- **Husk.** Used as boiler fuel, in board manufacture and as a soil conditioner.
+- **Rice bran.** Goes to be pressed for oil, and to feed cattle.
+- **Broken rice.** Graded fine and coarse, for flour, brewing and feed.
+- **Husk.** Heats our own boiler. The rest becomes board and enriches soil.
 
 ## Brands
 
@@ -103,17 +103,60 @@ Boiled rice for kitchens where rice is the meal, not the side. Soft, light and e
 - **Blue** (JSR, 26 · 30 kg): Runs in specific dealer territories where blue is the known Surya bag.
 - **Silver** (JSR premium, 26 · 30 kg): The top of the range — the cleanest mill run of the season.
 
-### Dwaraka — "The Taste of Tradition, The Promise of Quality."
+### Dwaarka — "The Taste of Tradition, The Promise of Quality."
 
-Short, thick grain built for fermentation — idli and dosa batter that behaves the same way every single time.
+Premium JSR Lachkari Wada Kolam, milled raw and packed in 26 kg bags. Supplied mainly to a select group of traders.
+
+- Variety: JSR Lachkari Wada Kolam
+- Processing: Raw
+- Grade: Premium
+- Pack: 26 kg
+- Price: on request
+
+#### Raw, steam and double boiled rice
+
+- **Raw.** Paddy is dried and milled with no steam and no boiling. White grain with its own aroma, soft on the plate.
+- **Steam.** Paddy is steamed briefly and dried before milling. Firmer grain that cooks up fluffier and more separate.
+- **Double boiled.** Paddy is soaked and parboiled before it is dried and milled. Firm grain with a light golden tint, the daily rice in much of the south.
+
+#### Cooking Dwaarka rice (per 200 g cup, as printed on the bag)
+
+- **Gentle boil.** 6–8 cups of water, 12–14 min. Boil on low heat with the lid off, stirring now and then. Drain well.
+- **Covered pan.** 1½ cups of water, 12–14 min. Bring to the boil, cover and simmer. Off the heat, leave covered for 5–10 minutes.
+- **Microwave.** 1½ cups of water, 15 min. Cover loosely and cook on medium-high. Stand for 5 minutes, then fluff with a fork.
+
+#### How traders get Dwaarka
+
+1. **Tell us about your trade.** Send your city, your firm and the volume you move in a month. A WhatsApp message is enough.
+2. **See the rice first.** Ask for a sample, or come to the mill at Yadgarpally and look at the lot before you commit.
+3. **Agree terms with the mill.** If it is a fit on both sides, we settle price, quantity and dispatch with you directly.
+
+### Surya Festival — "Every festival starts in the kitchen."
+
+Surya Festival is for the days the whole family comes home. JSR Lachkari Kolam in the pink bag and HMT in the black, both 26 kg.
+
+- **Festival Pink** (JSR Lachkari Kolam, 26 kg): Biryani, pulao, bagara annam. Long, separate grains for the dishes that are the centre of the table.
+- **Festival Black** (HMT, 26 kg): Meals, pulihora, curd rice and pongal. Soft and light, for feeding a crowd plate after plate.
+- Price: on request
+
+#### What is cooked for which festival
+
+- **Sankranti** (January): Pongal, sweet and savoury, with HMT
+- **Ugadi** (March or April): Pulihora, with HMT
+- **Eid** (Moves through the year): Biryani, with JSR Lachkari Kolam
+- **Bonalu** (July): Bonam, rice with jaggery and milk, with HMT
+- **Bathukamma** (September or October): Pulihora and daddojanam, with HMT
+- **Diwali** (October or November): Pulao and payasam, with JSR Lachkari Kolam
+- **Christmas** (December): Biryani, with JSR Lachkari Kolam
+- **Weddings** (All year round): Biryani, pulao, bagara annam, with JSR Lachkari Kolam
 
 ## Exports
 
 Registered with APEDA as a Manufacturer Exporter of rice (RCMC 221976, IEC AAGCV1018C).
 
-- **Export-ready quality.** Moisture, whiteness, broken ratio and average length checked in-house, with a signed report per lot.
-- **Private labelling.** Your artwork on 10, 26, 30 and 50 kg bags — the same lines that print Surya and Dwaraka.
-- **Logistics from Miryalaguda.** On the Vijayawada highway with rail access, and reachable dry ports for container movement.
+- **Checked before it ships.** We test moisture, whiteness, broken grain and length in our own lab, and a signed report travels with every lot.
+- **Your name on the bag.** We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka and Festival.
+- **Easy to reach, easy to ship.** We’re on the Vijayawada highway with the railhead close by, and dry ports within reach for containers.
 
 ### Export specification — Sona Masoori (premium)
 
@@ -141,67 +184,67 @@ Indicative parameters. A signed lab report accompanies every shipment; custom sp
 
 ## Inside the mill: from a farmer's truck to a stitched bag
 
-### 01. The gate — A truck arrives and is weighed before anything else
+### 01. The gate — It begins with a truck and a wave
 
-*Weighbridge, main gate.* Paddy comes in from farmers in the surrounding mandals and from mandi purchases. Nothing enters the yard unweighed — gross weight is recorded at the cabin, and the same bridge weighs the truck out empty so the net is beyond dispute.
+*Weighbridge, main gate.* Paddy arrives from farmers in the villages around us and from the mandi. Every truck stops at the yellow weighbridge room on its way in and again on its way out, so nobody has to argue about the weight.
 
 - Recorded at: Gate cabin
 - Weighed: In and out
 
-### 02. The sample — A probe is pushed through the load, top to bottom
+### 02. The sample — Let’s have a look at it, then
 
-*Intake bay.* A sampling spear draws grain from several depths of the stack, not just the surface. That composite sample is what the lab reads — so a load cannot pass by having good paddy on top.
+*Intake bay.* Before anything is unloaded we push a probe deep into the sacks and draw out a scoop from top to bottom. The good paddy can’t hide the bad.
 
 - Drawn from: Multiple depths
 - Before: Unloading
 
-### 03. The lab — Moisture, immature grain and foreign matter, on the spot
+### 03. The lab — A quick test in our little lab
 
-*Quality control room.* The sample is weighed and read while the truck waits. Loads outside our moisture band are turned back at the gate rather than argued about later. It is the least popular room in the mill and the most important one.
+*Quality control room.* The sample is weighed and tested for moisture while the truck waits. Too damp, and we say no, kindly but firmly. It saves everyone trouble later.
 
 - Moisture band: 13–13.5%
 - Decision: Accept / return
 
-### 04. Unloading — Gunny by gunny into the intake pit
+### 04. Unloading — Then everybody lends a hand
 
-*Intake pit.* Accepted loads are emptied by hand into the pit, where an elevator lifts the paddy into the plant. The lot number is assigned here and it stays with that grain until it leaves as a stitched bag.
+*Intake pit.* Sack by sack, the paddy is tipped into the pit and lifted into the mill. This is where it gets its lot number, which stays with it all the way to your kitchen.
 
 - Lot number: Assigned here
 - Handling: Manual tip
 
-### 05. Drying & silos — Held at a stable moisture through the whole season
+### 05. Drying and silos — A rest, until it’s ready
 
-*Dryers and steel silos.* Mechanical dryers bring paddy down to storage moisture, and MYSILO steel silos hold it there. This is why rice bought from us in April behaves like rice bought in November — the grain has not been sitting in a damp godown.
+*Dryers and steel silos.* Dryers bring the grain down gently, and tall steel silos keep it dry. That’s why the rice you buy in April cooks just like the rice you bought in November.
 
 - Storage: Steel silos
 - Drying: Mechanical
 
-### 06. Milling — Hulled, then whitened on SATAKE lines
+### 06. Milling — Off comes the husk
 
-*Milling house.* The husk comes off first, then the bran, in stages rather than all at once — gentler on the grain and the reason our broken percentage stays low. Husk goes to the boiler; bran goes out for oil extraction.
+*Milling house.* First the husk, then the bran, a little at a time. Going slowly is kinder to the grain, so more of it reaches you whole.
 
 - Whiteners: SATAKE
 - Stages: Multi-pass
 
-### 07. Polish & sort — Silky polished, graded, then colour sorted
+### 07. Polish and sort — Only the good ones get through
 
-*Grading floor.* Water-polished for finish, sieved to size, and passed through colour sorters that eject discoloured and immature grains. What comes off the end of the belt is what goes in the bag.
+*Grading floor.* The rice is polished until it shines, then runs past cameras that spot every discoloured grain and puff it out of the way.
 
 - Sorting: Optical
 - Grading: By length
 
-### 08. Bag & dispatch — Stitched, stacked, loaded, gone the same day
+### 08. Bag and dispatch — And it’s on its way to you
 
-*Warehouse and loading yard.* Filled into 10, 26, 30 or 50 kg bags — ours or your printed artwork — stitched, stacked by lot, and loaded in the yard. Paperwork is issued the same day the truck leaves.
+*Warehouse and loading yard.* Into the bag, stitched shut, stacked and loaded. The papers are done the same day, and the truck pulls out past the same gate it came in by.
 
 - Pack sizes: 10–50 kg
 - Dispatch: Same day
 
 ### Plant and machinery
 
-- **A 14-tonne boiler, fired on our own husk** (Steam generation). The husk taken off the paddy fuels the boiler that par-boils the next batch. Nothing is bought in to run it and nothing is dumped.
-- **Paddy held in bulk, not in stacks** (Storage). A warehouse floor built to hold season-scale volume, so we buy when the farmer is selling rather than when the market forces us to.
-- **Every stream on one plate** (Quality control). Paddy, brown rice, polished rice, broken and bran — drawn from the same lot and checked side by side before a consignment is cleared.
+- **The husk keeps the fire going** (Steam generation). What comes off the paddy goes into our own 14-tonne boiler and makes the steam for the next batch. Nothing bought in, nothing thrown away.
+- **Room for a whole harvest** (Storage). Our godown holds a season’s paddy, so we can buy when the farmer is ready to sell.
+- **Every grain, side by side** (Quality control). Paddy, brown rice, white rice, broken and bran from the same lot, laid out on one blue plate and looked at together.
 
 ## Cooking Surya rice
 
@@ -273,7 +316,7 @@ Three varieties, each available as steam rice or double boiled rice: JSR (Lachka
 
 ### Do you pack rice under a private label?
 
-Yes. Vagdevi Food Products prints your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack its own Surya and Dwaraka brands.
+Yes. Vagdevi Food Products prints your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack its own Surya, Dwaarka and Festival brands.
 
 ### Is the mill certified?
 
@@ -312,3 +355,5 @@ Farmers bring paddy straight to the procurement hall at the mill. Weight, moistu
 - [Exports](https://vagdevifoods.com/business): APEDA-registered rice exporter (RCMC 221976). Sona Masoori and steam rice export specifications, private label bags and a signed lab report with every lot.
 - [Contact](https://vagdevifoods.com/contact): WhatsApp or call +91 90004 16808, Mon–Sat 9 am–6 pm IST. Rice mill on Vijayawada Road, Yadgarpally, Miryalaguda, Telangana 508207. Buyer visits welcome.
 - [Surya Rice](https://vagdevifoods.com/surya): Surya rice: pink JSR Lachkari Kolam and black HMT boiled. ₹3,000 per 26 kg bag, ₹3,460 per 30 kg. Milled in Miryalaguda, Telangana.
+- [Dwaarka Rice](https://vagdevifoods.com/dwaarka): Dwaarka premium raw rice: JSR Lachkari Wada Kolam in 26 kg bags, milled in Miryalaguda, Telangana and supplied to select traders. Trade enquiries on WhatsApp.
+- [Festival Rice](https://vagdevifoods.com/festival): Surya Festival rice for weddings and festivals: JSR Lachkari Kolam and HMT in 26 kg bags, milled in Miryalaguda, Telangana. Work out how much rice your feast needs.
