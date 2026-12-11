@@ -1,77 +1,89 @@
 import React from 'react';
+import Arrow from '../components/Arrow';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
 import ScrollReveal from '../components/ScrollReveal';
-import { STRENGTHS_DATA, INCORPORATION_DATE, FARMER_PAYMENTS_PHONE_FORMATTED } from '../constants';
+import { H1, H2, LEAD, LINK, Muggu, Print, WRAP } from '../components/Warm';
+import { CERTIFICATIONS } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
+
+const S = 'images/shoot/';
+const P = 'text-[19px] sm:text-[21px] leading-relaxed text-text-body max-w-[60ch]';
 
 const AboutPage: React.FC = () => {
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
 
-
   return (
-    <div className="bg-brand-cream font-sans">
+    <div className="overflow-x-clip">
       <SEO />
 
-      <section className="relative bg-brand-dark text-white overflow-hidden py-16 sm:py-28 px-4 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(70%_70%_at_80%_15%,rgba(240,127,26,0.18),transparent_62%)]" />
-        <div className="relative max-w-screen-xl mx-auto">
-          <div className="text-[10.5px] font-bold tracking-[0.26em] uppercase text-brand-orange-soft mb-5">{t.navAbout}</div>
-          <h1 className="font-display text-[34px] sm:text-6xl leading-[1.05] tracking-tight max-w-3xl mb-6">{t.aboutTitle}</h1>
-          <p className="font-serif text-xl sm:text-2xl leading-relaxed text-white/80 max-w-2xl">
-            Incorporated on {INCORPORATION_DATE} and run by promoters with more than thirty years in the paddy trade, Vagdevi Food Products mills, packs and exports rice from a single site in Nalgonda district.
-          </p>
+      <section className={`${WRAP} pt-8 sm:pt-12 pb-16 sm:pb-24`}>
+        <div className="rounded-[36px] overflow-hidden h-[min(62dvh,600px)] mb-10 sm:mb-14">
+          <Img src={`${S}crew_heap.webp`} loading="eager" fetchPriority="high" sizes="(min-width: 1240px) 1180px, 95vw" alt="Three of the mill crew resting on a golden heap of paddy in the evening sun" className="vf-settle w-full h-full object-cover object-[center_40%]" />
+        </div>
+        <h1 className={`${H1} max-w-[15ch] mb-7`}>{t.aboutTitle}</h1>
+        <p className={`${LEAD} max-w-[56ch]`}>
+          Vagdevi Foods is a rice mill in Yadgarpally, just outside Miryalaguda. We opened our doors in 2017, but the people who run it have been buying and milling paddy for more than thirty years.
+        </p>
+      </section>
+
+      <section className="bg-haldi-soft py-16 sm:py-28">
+        <div className={`${WRAP} grid lg:grid-cols-[.95fr_1.05fr] gap-10 lg:gap-20 items-center`}>
+          <Print src={`${S}hall.webp`} alt="Farmers at the counter of the paddy hall" caption="The counter where every farmer is paid" tilt={-1.5} sizes="(min-width: 1024px) 560px, 92vw" />
+          <div>
+            <h2 className={`${H2} mb-5`}>The farmer goes home paid</h2>
+            <div className="flex flex-col gap-4">
+              <p className={P}>Farmers from the villages around us drive their paddy straight to our gate. We weigh it, check it and settle the price on the same visit, and the money goes into their own bank account.</p>
+              <p className={P}>Do that fairly for long enough and people come back. Season after season, good paddy keeps arriving at our door, and that is where good rice begins.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="bg-brand-cream py-14 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-screen-xl mx-auto">
-          <ScrollReveal width="100%">
-            <div className="grid lg:grid-cols-2 border border-brand-line bg-white mb-16">
-              <div className="min-h-[320px] lg:min-h-[420px] overflow-hidden">
-                <Img src="images/mill/procurement_hall.webp" sizes="(min-width: 1024px) 50vw, 100vw" alt="Farmers at the paddy procurement counter" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-8 sm:p-11 flex flex-col justify-center gap-5">
-                <h2 className="font-display text-2xl sm:text-3xl leading-tight text-gray-900">It starts at a counter, not a boardroom</h2>
-                <p className="text-[15px] leading-relaxed text-gray-600 font-light">
-                  Farmers from the surrounding mandals bring paddy directly to our procurement hall. Weight, moisture and payment are settled on the same visit — pattadar passbook, bank passbook and Aadhaar in hand — and money goes straight into the farmer's account.
-                </p>
-                <p className="text-[15px] leading-relaxed text-gray-600 font-light">
-                  That relationship is the whole supply chain. It is why we can tell a buyer which mandal a consignment came from, and why the grain in a 30 kg bag in Nashik behaves like the one before it.
-                </p>
-                <div className="flex flex-wrap gap-2.5 mt-1.5">
-                  <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-brand-orange-ink border border-brand-line px-4 py-2.5 rounded-full">Farmer payments · {FARMER_PAYMENTS_PHONE_FORMATTED}</span>
-                  <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-brand-orange-ink border border-brand-line px-4 py-2.5 rounded-full">Direct bank transfer</span>
-                </div>
-              </div>
+      <section className="py-16 sm:py-28">
+        <div className={`${WRAP} grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-20 items-center`}>
+          <div className="lg:order-2">
+            <Print src={`${S}inspect.webp`} alt="A man in a white shirt studying a handful of rice beside the milling machines" caption="The machines are good. A second look is better." tilt={1.5} sizes="(min-width: 1024px) 560px, 92vw" />
+          </div>
+          <div>
+            <h2 className={`${H2} mb-5`}>We still look at the rice ourselves</h2>
+            <div className="flex flex-col gap-4">
+              <p className={P}>Our mill has silos, SATAKE polishers and optical sorters, and we’re proud of every one of them. But you’ll still find someone stopping at the line to scoop up a handful and hold it to the light.</p>
+              <p className={P}>Rice is dried, milled, sorted and packed right here. Nothing is sent out to be done elsewhere, so when you open a bag you know exactly whose work it is.</p>
+              <Link to="/mill" className={LINK}>{t.seeMill} <Arrow /></Link>
             </div>
-          </ScrollReveal>
+          </div>
+        </div>
+      </section>
 
-          <ScrollReveal width="100%">
-            <h2 className="font-display text-2xl sm:text-4xl leading-tight text-gray-900 mb-8">{t.strengths}</h2>
-          </ScrollReveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-brand-line border border-brand-line mb-16">
-            {STRENGTHS_DATA.map((s) => (
-              <ScrollReveal key={s.t} width="100%">
-                <div className="bg-white hover:bg-[#FFFAF4] transition-colors duration-300 px-7 py-8 h-full">
-                  <div className="font-display text-3xl text-brand-orange-ink leading-none mb-4">{s.n}</div>
-                  <h3 className="font-display text-lg leading-tight text-gray-900 mb-2.5">{s.t}</h3>
-                  <p className="text-[13.5px] leading-relaxed text-gray-500 font-light">{s.d}</p>
+      <section className="relative bg-jaju text-white overflow-hidden py-20 sm:py-32">
+        <Muggu className="absolute top-1/2 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 w-[900px] max-w-none text-white/15" />
+        <ScrollReveal width="100%">
+          <p className={`${WRAP} relative font-head font-semibold text-[32px] sm:text-[52px] leading-[1.2] text-center max-w-[900px] [text-wrap:balance]`}>{t.promise}</p>
+        </ScrollReveal>
+      </section>
+
+      <section className="py-16 sm:py-28">
+        <div className={WRAP}>
+          <h2 className={`${H2} mb-4`}>The paperwork, in case you’re wondering</h2>
+          <p className={`${LEAD} max-w-[56ch] mb-10`}>We’re certified for food safety, licensed to make food and registered to export it. Ask us for full copies any time.</p>
+          <div className="grid sm:grid-cols-3 gap-5">
+            {CERTIFICATIONS.map((c) => (
+              <div key={c.name} className="bg-white rounded-[28px] overflow-hidden flex flex-col">
+                <div className="h-[190px] overflow-hidden bg-brand-cream">
+                  <Img src={c.src} alt={`${c.name} certificate`} sizes="(min-width: 640px) 380px, 92vw" className="w-full h-full object-cover object-top" />
                 </div>
-              </ScrollReveal>
+                <div className="p-6">
+                  <h3 className="font-head font-semibold text-[23px] leading-tight text-brand-dark mb-2">{c.name}</h3>
+                  <p className="text-[17px] leading-relaxed text-text-body mb-3">{c.description}</p>
+                  <p className="text-[16px] leading-relaxed text-text-muted">{c.numberLabel} {c.number}<br />Valid to {c.validTo}</p>
+                </div>
+              </div>
             ))}
           </div>
-
-          <ScrollReveal width="100%">
-            <div className="bg-brand-dark text-white p-9 sm:p-14 text-center">
-              <div className="text-[10px] font-bold tracking-[0.24em] uppercase text-brand-orange-soft mb-[18px]">Mission</div>
-              <p className="font-serif text-xl sm:text-2xl leading-relaxed text-white/85 max-w-2xl mx-auto">
-                To supply rice of a consistent, verifiable standard — every bag, every consignment — and to pay the farmers who grow it fairly and on time.
-              </p>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
     </div>

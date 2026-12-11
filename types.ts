@@ -22,13 +22,6 @@ export interface RiceBrandInfo {
 }
 
 export interface PillarInfo {
-  i: string;
-  t: string;
-  d: string;
-}
-
-export interface StrengthInfo {
-  n: string;
   t: string;
   d: string;
 }
@@ -61,12 +54,3 @@ export interface ByProductInfo {
   d: string;
 }
 
-export interface ColourSwatch {
-  n: string;
-  c: string;
-}
-
-export interface HeroStat {
-  n: string;
-  l: string;
-}

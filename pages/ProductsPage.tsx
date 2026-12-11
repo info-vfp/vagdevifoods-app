@@ -1,155 +1,100 @@
 import React from 'react';
 import Arrow from '../components/Arrow';
-import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
-import ScrollReveal from '../components/ScrollReveal';
-import {
-  RICE_VARIETIES_DATA, RICE_BRANDS_DATA, PACK_SIZES, SURYA_SWATCHES, BYPRODUCTS_DATA,
-  SURYA_PACK_PINK_URL, buildVarietyQuoteLink,
-} from '../constants';
-import type { RiceVarietyInfo } from '../types';
+import BrandDoors from '../components/BrandDoors';
+import { H1, H2, LEAD, LINK, WRAP } from '../components/Warm';
+import { RICE_VARIETIES_DATA, PACK_SIZES, BYPRODUCTS_DATA, buildVarietyQuoteLink } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { productSchemas } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+
+/** What each variety is for, as the answer to "what are you cooking?". */
+const DISHES: Record<string, string> = {
+  JSR: 'Pulao, jeera rice, dal-chawal',
+  HMT: 'Sambar, rasam, curd rice',
+  RNR: 'Something lighter',
+};
 
 const ProductsPage: React.FC = () => {
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
 
-
   return (
-    <div className="bg-brand-cream font-sans">
-      <SEO
-        schema={productSchemas()}
-      />
+    <div className="overflow-x-clip">
+      <SEO schema={productSchemas()} />
 
-      <section className="relative bg-brand-dark text-white overflow-hidden py-16 sm:py-28 px-4 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(70%_70%_at_82%_15%,rgba(240,127,26,0.18),transparent_62%)]" />
-        <div className="relative max-w-screen-xl mx-auto">
-          <div className="text-[10.5px] font-bold tracking-[0.26em] uppercase text-brand-orange-soft mb-5">{t.navProducts}</div>
-          <h1 className="font-display text-[34px] sm:text-6xl leading-[1.05] tracking-tight max-w-3xl mb-6">{t.productsTitle}</h1>
-          <p className="font-serif text-xl sm:text-2xl leading-relaxed text-white/80 max-w-2xl">
-            Three varieties, each available as steam or double boiled, in 10, 26 and 30 kg packs — plus the by-products the mill produces along the way.
-          </p>
+      <section className="pt-10 sm:pt-16 pb-16 sm:pb-28">
+        <div className={WRAP}>
+          <h1 className={`${H1} mb-4`}>{t.productsTitle}</h1>
+          <p className={`${LEAD} mb-10 sm:mb-14`}>{t.productsSub}</p>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {RICE_VARIETIES_DATA.map((v) => (
+              <div key={v.name} className="bg-white rounded-[32px] overflow-hidden flex flex-col">
+                {/* The rice in a round plate, half over the edge of the card. */}
+                <div className="bg-haldi-soft pt-9 pb-7 grid place-items-center">
+                  <div className="w-[210px] h-[210px] rounded-full overflow-hidden border-[10px] border-white shadow-[0_14px_26px_-10px_rgba(58,27,18,0.35)]">
+                    <Img src={v.imageUrl} alt={`${v.name} rice, close up`} sizes="320px" className="w-full h-full object-cover" />
+                  </div>
+                </div>
+                <div className="p-7 flex flex-col flex-1">
+                  <h2 className="font-head font-semibold text-[28px] leading-tight text-jaju mb-3">{DISHES[v.name]}</h2>
+                  <h3 className="text-[19px] font-semibold text-brand-dark mb-2">{v.name}, also called {v.altName}</h3>
+                  <p className="text-[18px] leading-relaxed text-text-body mb-4">{v.description}</p>
+                  <p className="text-[17px] text-text-muted mb-4">Comes as {v.types.map((x) => x.toLowerCase()).join(' or ')}.</p>
+                  <a href={buildVarietyQuoteLink(`${v.name} / ${v.altName} rice`)} target="_blank" rel="noopener noreferrer" className={`${LINK} mt-auto self-start`}>{t.enquire} <Arrow /></a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-brand-cream py-14 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-screen-xl mx-auto">
+      <section id="brands" className="scroll-mt-20 bg-haldi-soft py-16 sm:py-28">
+        <div className={WRAP}>
+          <h2 className={`${H2} text-center mb-8`}>{t.brandsTitle}</h2>
+          <BrandDoors />
+        </div>
+      </section>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-            {RICE_VARIETIES_DATA.map((v: RiceVarietyInfo) => (
-              <ScrollReveal key={v.name} width="100%">
-                <div className="bg-white border border-brand-line flex flex-col h-full hover:shadow-[0_26px_50px_-26px_rgba(10,18,48,0.3)] transition-shadow duration-300">
-                  <div className="h-[230px] overflow-hidden border-b border-brand-line group">
-                    <Img src={v.imageUrl} alt={v.name} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  </div>
-                  <div className="p-7 sm:p-8 flex flex-col gap-4 flex-1">
-                    <div>
-                      <h3 className="font-display text-[28px] leading-tight text-gray-900">{v.name}</h3>
-                      <div className="text-[10.5px] font-bold tracking-[0.18em] uppercase text-brand-orange-ink mt-2">{v.altName}</div>
-                    </div>
-                    <p className="text-[14.5px] leading-relaxed text-gray-500 font-light">{v.description}</p>
-                    <div className="flex flex-wrap gap-2 mt-auto">
-                      {v.types.map((type) => (
-                        <span key={type} className="text-[10.5px] font-bold tracking-wider uppercase bg-brand-cream border border-brand-line text-gray-800 px-3.5 py-2">{type}</span>
-                      ))}
-                    </div>
-                    <a
-                      href={buildVarietyQuoteLink(`${v.name} / ${v.altName} rice`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center min-h-[44px] text-[11px] font-extrabold tracking-[0.14em] uppercase text-brand-dark self-start hover:text-brand-orange-ink"
-                    >
-                      {/* The tappable area is the whole 44px-tall anchor; the orange rule stays
-                          tight to the text so the link still reads as a link. */}
-                      <span className="border-b-2 border-brand-secondary pb-1">{t.enquire} <Arrow /></span>
-                    </a>
-                  </div>
-                </div>
-              </ScrollReveal>
+      <section className="py-16 sm:py-28">
+        <div className={`${WRAP} grid lg:grid-cols-[.9fr_1.1fr] gap-10 lg:gap-20 items-center`}>
+          <div>
+            <h2 className={`${H2} mb-5`}>How big a bag?</h2>
+            <p className="text-[19px] leading-relaxed text-text-body max-w-[46ch]">
+              However many you’re feeding, there’s a size for it. For bulk orders we pack 50 kg too, and we can print your own name on any of them.
+            </p>
+          </div>
+          <div className="flex items-end justify-center gap-5 sm:gap-10">
+            {PACK_SIZES.map((pk, i) => (
+              <div key={pk.kg} className="text-center w-[30%] max-w-[180px]">
+                <Img src="images/products/festival/pack_pink_jsr.webp" alt="" className="mx-auto h-auto drop-shadow-[0_14px_16px_rgba(58,27,18,0.28)]" style={{ width: `${[62, 88, 98][i]}%` }} />
+                <div className="font-head font-semibold text-[28px] sm:text-[34px] leading-none text-brand-dark mt-5 mb-1.5">{pk.kg}</div>
+                <div className="text-[16px] sm:text-[17px] leading-snug text-text-body">{pk.use}</div>
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <ScrollReveal width="100%">
-            <h2 className="font-display text-2xl sm:text-4xl leading-tight text-gray-900 mb-7">Pack sizes</h2>
-          </ScrollReveal>
-          <ScrollReveal width="100%">
-            <div className="bg-white border border-brand-line p-8 sm:p-9 mb-20 grid lg:grid-cols-[1.15fr_.85fr] gap-7 lg:gap-10 items-center">
-              <div className="flex flex-wrap gap-3.5">
-                {PACK_SIZES.map((pk) => (
-                  <div key={pk.kg} className="border border-brand-line bg-brand-cream px-6 py-5 flex-1 min-w-[120px]">
-                    <div className="font-display text-3xl text-gray-900 leading-none">{pk.kg}</div>
-                    <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-brand-orange-ink mt-2">{pk.use}</div>
+      <section className="pb-16 sm:pb-28">
+        <div className={WRAP}>
+          <div className="rounded-[36px] overflow-hidden bg-brand-dark text-white grid lg:grid-cols-2">
+            <div className="min-h-[260px] overflow-hidden">
+              <Img src="images/shoot/grain_fall.webp" alt="Golden grain falling in the sunlight" sizes="(min-width: 1024px) 600px, 95vw" className="w-full h-full object-cover" />
+            </div>
+            <div className="p-8 sm:p-12">
+              <h2 className="font-head font-semibold text-[32px] sm:text-[42px] leading-tight text-haldi mb-6">Nothing goes to waste</h2>
+              <dl className="flex flex-col gap-5">
+                {BYPRODUCTS_DATA.map((b) => (
+                  <div key={b.n}>
+                    <dt className="font-head font-semibold text-[23px] leading-tight">{b.n}</dt>
+                    <dd className="text-[18px] leading-relaxed text-white/85">{b.d}</dd>
                   </div>
                 ))}
-              </div>
-              <p className="text-[14.5px] leading-relaxed text-gray-500 font-light">
-                Woven PP and jute, printed to your artwork for private label, or in our own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number that ties it back to a milling date and a lab report.
-              </p>
+              </dl>
             </div>
-          </ScrollReveal>
-
-          {/* Both house brands, side by side. Each links to its own page.
-              Each card wears its own pack colours: pink for Surya, black and gold for Dwaarka. */}
-          <ScrollReveal width="100%">
-            <h2 id="brands" className="scroll-mt-24 font-display text-2xl sm:text-4xl leading-tight text-gray-900 mb-7">Our brands</h2>
-          </ScrollReveal>
-          <div className="grid lg:grid-cols-2 gap-6 mb-20">
-            <ScrollReveal width="100%">
-              <Link
-                to="/surya"
-                className="flex flex-col h-full gap-6 bg-gradient-to-br from-[#E4187C] to-[#96094D] text-white p-8 sm:p-9 relative overflow-hidden"
-              >
-                <div className="absolute -top-12 -end-12 w-52 h-52 rounded-full bg-white/[.14] blur-[40px]" />
-                <div className="relative flex justify-between items-start gap-5">
-                  <div>
-                    <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/80 mb-4">Consumer brand · eight pack colours</div>
-                    <Img src="images/logos/surya_brand_logo.webp" alt="Surya" className="h-[62px] w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.3)]" />
-                  </div>
-                  <Img src={SURYA_PACK_PINK_URL} alt="Surya JSR rice, pink pack" sizes="110px" className="w-20 sm:w-[110px] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.45)] flex-shrink-0" />
-                </div>
-                <p className="relative font-serif text-[17px] sm:text-xl leading-relaxed text-white/90">{RICE_BRANDS_DATA[0].description}</p>
-                <div className="relative flex gap-2 flex-wrap">
-                  {SURYA_SWATCHES.map((sw) => (
-                    <span key={sw.n} title={sw.n} className="w-[26px] h-[26px] rounded-full border-[1.5px] border-white/60" style={{ backgroundColor: sw.c }} />
-                  ))}
-                </div>
-                <span className="relative mt-auto inline-flex items-center gap-2 bg-white text-[#96094D] px-5 py-3.5 rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase self-start">{t.suryaCta} <Arrow /></span>
-              </Link>
-            </ScrollReveal>
-            <ScrollReveal width="100%">
-              <Link
-                to="/dwaarka"
-                className="flex flex-col h-full gap-6 bg-gradient-to-br from-[#0F3A31] to-[#071210] text-white p-8 sm:p-9 relative overflow-hidden">
-                <div className="absolute -top-12 -end-12 w-52 h-52 rounded-full bg-[#F6CF63]/[.14] blur-[40px]" />
-                <div className="relative flex justify-between items-start gap-5">
-                  <div>
-                    <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/80 mb-4">Premium brand · for traders</div>
-                    <Img src={RICE_BRANDS_DATA[1].logoUrl} alt="Vagdevi Dwaarka" className="h-[84px] w-auto" />
-                  </div>
-                  <Img src={RICE_BRANDS_DATA[1].packagingImageUrls[0]} alt="Dwaarka JSR raw rice, black 26 kg bag" sizes="110px" className="w-20 sm:w-[110px] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.45)] flex-shrink-0" />
-                </div>
-                <p className="relative font-serif text-[17px] sm:text-xl leading-relaxed text-white/90">{RICE_BRANDS_DATA[1].description}</p>
-                <p className="relative text-[11px] font-bold tracking-[0.14em] uppercase text-[#F6CF63]">“{RICE_BRANDS_DATA[1].tagline}”</p>
-                <span className="relative mt-auto inline-flex items-center gap-2 bg-[#F6CF63] text-[#1C1812] px-5 py-3.5 rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase self-start">{t.dwaarkaCta} <Arrow /></span>
-              </Link>
-            </ScrollReveal>
-          </div>
-
-          <ScrollReveal width="100%">
-            <h2 className="font-display text-2xl sm:text-4xl leading-tight text-gray-900 mb-7">By-products</h2>
-          </ScrollReveal>
-          <div className="grid sm:grid-cols-3 gap-px bg-brand-line border border-brand-line">
-            {BYPRODUCTS_DATA.map((b) => (
-              <ScrollReveal key={b.n} width="100%">
-                <div className="bg-white hover:bg-[#FFFAF4] transition-colors duration-300 px-8 py-9 h-full">
-                  <h3 className="font-display text-2xl text-gray-900 mb-3">{b.n}</h3>
-                  <p className="text-sm leading-relaxed text-gray-500 font-light">{b.d}</p>
-                </div>
-              </ScrollReveal>
-            ))}
           </div>
         </div>
       </section>

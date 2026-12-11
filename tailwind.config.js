@@ -13,40 +13,50 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-bg': '#FFFFFF', // Pure White for professional cleanliness
-        'brand-bg-alt': '#F8FAFC', // Slate 50 - Cooler than Gray to match Navy
-        'brand-primary': '#1F2937', // Charcoal (Professional, High Contrast)
-        // The orange of the V-chevron in the logo, sampled from the artwork. The site used a
-        // royal gold here, which matched nothing in the identity — the logo, the gate sign and
-        // the bags all carry this orange. Fills, rules and text on the navy sections (6.8:1).
+        // The palette is the mill's own front wall: a turmeric-yellow weighbridge room, a red
+        // ochre wash along the foot of it, and white muggu painted over the red.
+        haldi: '#FBC24B', // turmeric
+        'haldi-soft': '#FFEDC6',
+        jaju: '#9E3D27', // the red ochre wash. White text on it measures 6.6:1
+        'jaju-dark': '#7C2C1B',
+        leaf: '#47703F',
+
+        'brand-bg': '#FFFDF8', // milled rice
+        'brand-bg-alt': '#FFF3DC',
+        'brand-cream': '#FFF9EC',
+        'brand-dark': '#3A1B12', // the dark brown every heading and dark panel is set in
+        'brand-primary': '#3A1B12',
+        'brand-espresso': '#3A1B12',
+        'brand-accent': '#F0E2C8',
+        'brand-line': '#F0E2C8',
+
+        // The orange of the V-chevron in the logo, sampled from the artwork. Fills and rules,
+        // and text on brand-dark (5.8:1).
         'brand-secondary': '#F07F1A',
 
         // The logo orange measures only 2.6:1 on cream, so orange *text* on a light background
-        // uses this burnt orange instead — 4.9:1 on cream, 5.1:1 on white, clearing WCAG AA.
+        // uses this burnt orange instead: 4.9:1 on cream, 5.1:1 on white, clearing WCAG AA.
         'brand-orange-ink': '#B05309',
-
-        // Small orange text on navy and on the navy-scrimmed photographs (kickers, captions).
-        // 10.8:1 on navy, and still 4.7:1 against the lightest scrim the site uses.
         'brand-orange-soft': '#FFB878',
 
         // WhatsApp green, darkened from #1D9E5A. Every use of it carries white label text, and
-        // the original measured 3.45:1 — under AA for the 13px labels on the sticky mobile
-        // bar, which is the most-tapped control on the site. This reads 4.61:1.
+        // the original measured 3.45:1, under AA for the labels on the sticky mobile bar, which
+        // is the most-tapped control on the site. This reads 4.61:1.
         'brand-whatsapp': '#0A8742',
 
-        'brand-dark': '#0A1230', // Deep Navy (matches the Claude Design redesign)
-        'brand-accent': '#E5E7EB', // Gray 200 for borders
-        'brand-line': '#E8E2D4', // Hairline borders between grid cells/cards
-
-        // Legacy mappings kept so older class usages keep resolving
-        'brand-espresso': '#1F2937',
-        'brand-cream': '#FBF9F4', // Off-white section background (redesign)
-
-        'text-heading': '#111827', // Gray 900 (Sharp black)
-        'text-body': '#374151', // Gray 700 (Readable gray)
-        'text-muted': '#6B7280', // Gray 500
+        'text-heading': '#3A1B12',
+        'text-body': '#5A4136', // 8.9:1 on cream
+        'text-muted': '#7A6355',
       },
       fontFamily: {
+        // The main site's two families. Baloo 2 and Hind are drawn in every Indian script the
+        // site is offered in, so a Telugu or Tamil page has the same voice as the English one.
+        // Urdu keeps Nastaliq, which is what its readers expect.
+        head: ['"Baloo 2"', 'Baloo Fallback', '"Baloo Tammudu 2"', '"Baloo Thambi 2"', '"Baloo Tamma 2"', 'Noto Nastaliq Urdu', 'sans-serif'],
+        body: ['Hind', 'Hind Fallback', '"Hind Guntur"', '"Hind Madurai"', '"Hind Mysuru"', 'Noto Nastaliq Urdu', 'sans-serif'],
+        hand: ['Kalam', 'cursive'], // captions under the photographs, English only
+
+        // The brand pages (Surya, Dwaarka) keep the faces below.
         // Each webfont is followed immediately by its metric-matched fallback (defined in
         // index.css) so the swap when the real face arrives does not reflow the page.
         // The Noto families are for the Hindi / Telugu / Tamil / Kannada translations.

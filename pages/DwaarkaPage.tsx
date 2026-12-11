@@ -301,7 +301,7 @@ const DwaarkaPage: React.FC = () => {
 
               <div className="grid lg:grid-cols-[1.05fr_.95fr] border border-[#EADFC2] rounded-3xl overflow-hidden bg-white">
                 <div className="min-h-[300px] lg:min-h-[400px] overflow-hidden">
-                  <Img src="images/mill/plant_silos.webp" sizes="(min-width: 1024px) 52vw, 100vw" alt="The Vagdevi mill at Yadgarpally, Miryalaguda" className="w-full h-full object-cover object-[center_60%]" />
+                  <Img src="images/shoot/silos.webp" sizes="(min-width: 1024px) 52vw, 100vw" alt="The Vagdevi mill at Yadgarpally, Miryalaguda" className="w-full h-full object-cover object-[center_60%]" />
                 </div>
                 <div className="p-8 sm:p-11 flex flex-col justify-center gap-5">
                   <div className="text-[10.5px] font-extrabold tracking-[0.24em] uppercase text-[#85631A]">{t.trustKicker}</div>

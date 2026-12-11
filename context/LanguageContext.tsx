@@ -46,9 +46,9 @@ const isLangCode = (value: unknown): value is LangCode =>
  */
 const SCRIPT_FONTS: Partial<Record<LangCode, string>> = {
   hi: 'Noto+Sans+Devanagari:wght@400;600;700',
-  te: 'Noto+Sans+Telugu:wght@400;600;700',
-  ta: 'Noto+Sans+Tamil:wght@400;600;700',
-  kn: 'Noto+Sans+Kannada:wght@400;600;700',
+  te: 'Noto+Sans+Telugu:wght@400;600;700&family=Baloo+Tammudu+2:wght@500;600;700&family=Hind+Guntur:wght@400;500;600',
+  ta: 'Noto+Sans+Tamil:wght@400;600;700&family=Baloo+Thambi+2:wght@500;600;700&family=Hind+Madurai:wght@400;500;600',
+  kn: 'Noto+Sans+Kannada:wght@400;600;700&family=Baloo+Tamma+2:wght@500;600;700&family=Hind+Mysuru:wght@400;500;600',
   // Nastaliq is the script Urdu readers expect; Noto Sans Arabic would look wrong to them.
   ur: 'Noto+Nastaliq+Urdu:wght@400;600;700',
 };

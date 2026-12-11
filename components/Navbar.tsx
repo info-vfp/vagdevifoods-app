@@ -1,174 +1,154 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Img from './Img';
 import { Link, useLocation } from 'react-router-dom';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { NAV_LINKS, SHORT_COMPANY_NAME, NAV_LOGO_URL, WHATSAPP_BULK_QUOTE_LINK } from '../constants';
+import { Bars3Icon, XMarkIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
+import { NAV_LINKS, BRAND_LINKS, SHORT_COMPANY_NAME, NAV_LOGO_URL, WHATSAPP_BULK_QUOTE_LINK } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import LanguageStrip from './LanguageStrip';
 import WhatsAppIcon from './WhatsAppIcon';
-import type { NavLink as NavLinkType } from '../types';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [brandsOpen, setBrandsOpen] = useState(false);
+  const brandsRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
 
-  // Escape closes the open menu, as it does for any disclosure a keyboard user can open.
+  // Escape closes whatever is open, as it does for any disclosure a keyboard user can open.
   useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
+    if (!isOpen && !brandsOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setIsOpen(false); setBrandsOpen(false); } };
+    const onDown = (e: PointerEvent) => { if (!brandsRef.current?.contains(e.target as Node)) setBrandsOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [isOpen]);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [isOpen, brandsOpen]);
+
+  useEffect(() => { setIsOpen(false); setBrandsOpen(false); }, [location.pathname]);
+
+  // The logo is the way home on a desktop; only the phone menu spells it out.
+  const links = NAV_LINKS.filter((link) => link.path !== '/');
+  const linkClass = (active: boolean) =>
+    `inline-flex items-center gap-1 px-2.5 xl:px-3.5 min-h-[44px] rounded-full text-[16px] xl:text-[17px] font-medium whitespace-nowrap transition-colors duration-200 ${
+      active ? 'bg-haldi-soft text-jaju-dark' : 'text-brand-dark hover:bg-haldi-soft/70'
+    }`;
 
   return (
     <>
-      <header className="sticky top-0 z-[80] bg-brand-cream/90 backdrop-blur-md border-b border-brand-line">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 h-[74px]">
-        <Link to="/" aria-label={`${SHORT_COMPANY_NAME} — home`} className="flex items-center min-h-[44px] flex-shrink-0">
-          <Img src={NAV_LOGO_URL} loading="eager" alt={`${SHORT_COMPANY_NAME} Logo`} className="h-9 md:h-10 w-auto" />
-        </Link>
+      <header className="sticky top-0 z-[80] bg-brand-bg/95 backdrop-blur-sm">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 flex items-center gap-4 h-[74px]">
+          <Link to="/" aria-label={`${SHORT_COMPANY_NAME}, home`} className="flex items-center min-h-[44px] flex-shrink-0">
+            <Img src={NAV_LOGO_URL} loading="eager" alt={`${SHORT_COMPANY_NAME} Logo`} className="h-10 md:h-11 w-auto" />
+          </Link>
 
-        <nav className="hidden lg:flex items-center gap-0.5 ms-auto">
-          {NAV_LINKS.map((link: NavLinkType) => {
-            const active = location.pathname === link.path;
-            return (
+          <nav className="hidden lg:flex items-center gap-0.5 ms-auto">
+            {links.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                aria-current={active ? 'page' : undefined}
-                className={`px-1.5 xl:px-3 py-2 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-normal xl:tracking-wider border-b-2 transition-colors duration-300 whitespace-nowrap ${active
-                  ? 'text-brand-orange-ink border-brand-secondary'
-                  : 'text-brand-primary border-transparent hover:text-brand-orange-ink'
-                  }`}
+                aria-current={location.pathname === link.path ? 'page' : undefined}
+                className={linkClass(location.pathname === link.path)}
               >
                 {t[link.labelKey]}
               </Link>
-            );
-          })}
-          <Link
-            to="/surya"
-            className="px-1.5 xl:px-3 py-2 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-normal xl:tracking-wider border-b-2 border-transparent whitespace-nowrap text-[#C4136F] hover:text-[#8E0B4E] hover:border-[#C4136F] transition-colors duration-300"
-          >
-            Surya ✦
-          </Link>
-          <Link
-            to="/dwaarka"
-            className="px-1.5 xl:px-3 py-2 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-normal xl:tracking-wider border-b-2 border-transparent whitespace-nowrap text-[#85631A] hover:text-[#5C430C] hover:border-[#85631A] transition-colors duration-300"
-          >
-            Dwaarka ✦
-          </Link>
-        </nav>
+            ))}
+            <div ref={brandsRef} className="relative">
+              <button type="button" aria-expanded={brandsOpen} aria-controls="brands-menu" onClick={() => setBrandsOpen(!brandsOpen)} className={linkClass(brandsOpen)}>
+                {t.navBrands}
+                <ChevronDownIcon aria-hidden="true" className={`w-4 h-4 transition-transform duration-200 ${brandsOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <div id="brands-menu" hidden={!brandsOpen} className="absolute top-full end-0 mt-2 w-[300px] bg-white rounded-3xl p-2.5 shadow-[0_24px_60px_-18px_rgba(58,27,18,0.4)]">
+                {BRAND_LINKS.map((b) => (
+                  <Link key={b.path} to={b.path} className="flex items-center gap-4 p-2.5 rounded-2xl hover:bg-haldi-soft/60 transition-colors">
+                    <span className="w-[74px] h-[62px] flex-shrink-0 grid place-items-center">
+                      <Img src={b.logo} alt="" className="max-w-full max-h-full w-auto h-auto" />
+                    </span>
+                    <span>
+                      <span className="block font-head font-semibold text-[20px] leading-tight text-brand-dark">{b.name}</span>
+                      <span lang="en" className="block text-[15px] leading-snug text-text-body">{b.line}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </nav>
 
-        <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
-          <LanguageSwitcher />
-          <a
-            href={WHATSAPP_BULK_QUOTE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.wa}
-            className="inline-flex items-center gap-2 bg-brand-dark text-white px-4 py-3 rounded-full text-[11.5px] font-bold uppercase tracking-wider transition-colors duration-300 hover:bg-brand-whatsapp"
-          >
-            <WhatsAppIcon className="w-3.5 h-3.5" />
-            <span className="hidden xl:inline">{t.wa}</span>
-          </a>
-        </div>
+          <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+            <LanguageSwitcher />
+            <a
+              href={WHATSAPP_BULK_QUOTE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.wa}
+              className="inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-[#076B34] text-white px-4 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors duration-200"
+            >
+              <WhatsAppIcon className="w-[18px] h-[18px]" />
+              <span className="hidden xl:inline">{t.wa}</span>
+            </a>
+          </div>
 
-        <div className="lg:hidden flex items-center ms-auto gap-2">
-          {/* No language control here on purpose: a <select> reading "EN" is unreadable to
-              someone who does not read Latin script, and it hides the other five behind a
-              tap. LanguageStrip below the header shows all six outright. */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             type="button"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             aria-label={isOpen ? t.menuClose : t.menuOpen}
-            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-brand-primary hover:text-brand-orange-ink focus:outline-none focus:ring-2 focus:ring-brand-secondary/40"
+            className="lg:hidden ms-auto min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-full bg-haldi-soft text-brand-dark"
           >
-            {!isOpen ? <Bars3Icon className="block h-7 w-7" aria-hidden="true" /> : <XMarkIcon className="block h-7 w-7" aria-hidden="true" />}
+            {isOpen ? <XMarkIcon className="h-7 w-7" aria-hidden="true" /> : <Bars3Icon className="h-7 w-7" aria-hidden="true" />}
           </button>
         </div>
-      </div>
 
-      {/* Collapses by animating the grid track from 0fr to 1fr, which is the one way to
-          transition to a content-driven height in plain CSS. The panel stays mounted so the
-          transition has something to run on; `inert` keeps it out of the tab order and away
-          from screen readers while it is closed. */}
-      <div
-        id="mobile-menu"
-        className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
-        inert={!isOpen}
-      >
-        <div className="overflow-hidden bg-brand-cream/95 backdrop-blur-xl">
-          <div className="px-4 pt-4 pb-6 space-y-1 border-t border-brand-line">
-            {/* The strip under the header scrolls away with the page, so the menu — which is
-                always one tap from the sticky bar — carries the same choices. */}
-            <div className="pb-3 mb-2 border-b border-brand-line">
-              <LanguageStrip
-                className=""
-                chipClassName="bg-white border border-brand-line text-brand-primary"
-                activeChipClassName="bg-brand-dark text-white border border-brand-dark"
-              />
+        {/* Collapses by animating the grid track from 0fr to 1fr, which is the one way to
+            transition to a content-driven height in plain CSS. `inert` keeps the closed panel
+            out of the tab order and away from screen readers. */}
+        <div
+          id="mobile-menu"
+          className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+          inert={!isOpen}
+        >
+          <div className="overflow-hidden">
+            <div className="px-4 pb-6 max-h-[calc(100dvh-150px)] overflow-y-auto">
+              {/* The strip under the header scrolls away with the page, so the menu, which is
+                  always one tap from the sticky bar, carries the same choices. */}
+              <LanguageStrip className="pb-3" chipClassName="text-brand-dark" activeChipClassName="bg-haldi text-brand-dark" />
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  aria-current={location.pathname === link.path ? 'page' : undefined}
+                  className={`block px-4 py-2.5 rounded-2xl font-head text-[24px] font-semibold ${location.pathname === link.path ? 'bg-haldi-soft text-jaju-dark' : 'text-brand-dark'}`}
+                >
+                  {t[link.labelKey]}
+                </Link>
+              ))}
+              <div className="grid grid-cols-3 gap-2.5 mt-4">
+                {BRAND_LINKS.map((b) => (
+                  <Link key={b.path} to={b.path} className="bg-white rounded-2xl p-3 grid place-items-center gap-1.5 text-center">
+                    <span className="h-[58px] grid place-items-center"><Img src={b.logo} alt="" className="max-w-full max-h-[58px] w-auto h-auto" /></span>
+                    <span className="text-[15px] font-semibold text-brand-dark">{b.name}</span>
+                  </Link>
+                ))}
+              </div>
             </div>
-            {/* The active row's tint is 6%, not 10%: on the stronger tint the burnt-orange
-                label drops to 4.45:1, just under AA for 16px text. */}
-            {NAV_LINKS.map((link: NavLinkType) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                onClick={() => setIsOpen(false)}
-                aria-current={location.pathname === link.path ? 'page' : undefined}
-                className={`block px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider transition-all duration-300
-                  ${location.pathname === link.path
-                    ? 'bg-brand-secondary/[.06] text-brand-orange-ink ps-6'
-                    : 'text-brand-primary hover:bg-brand-primary/5 hover:ps-6'
-                  }`}
-              >
-                {t[link.labelKey]}
-              </Link>
-            ))}
-            <Link
-              to="/surya"
-              onClick={() => setIsOpen(false)}
-              className="block px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider text-[#C4136F] hover:bg-[#C4136F]/5 hover:ps-6 transition-all duration-300"
-            >
-              Surya ✦
-            </Link>
-            <Link
-              to="/dwaarka"
-              onClick={() => setIsOpen(false)}
-              className="block px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider text-[#85631A] hover:bg-[#85631A]/5 hover:ps-6 transition-all duration-300"
-            >
-              Dwaarka ✦
-            </Link>
-            <a
-              href={WHATSAPP_BULK_QUOTE_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 bg-brand-dark text-white px-5 py-3 rounded-full text-sm font-bold uppercase tracking-wider"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              {t.wa}
-            </a>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
       {/* Outside <header> deliberately: the header is sticky, and pinning another 44px there
           would cost a fourteenth of a phone screen on every scroll. Here it is unmissable on
-          arrival — when language actually gets chosen — then scrolls away.
-
-          Hidden while the menu is open, or a visitor at the top of the page would see two
-          identical language rows stacked on top of each other. */}
+          arrival, when language actually gets chosen, then scrolls away. Hidden while the menu
+          is open, which shows the same row. */}
       <LanguageStrip
-        className={`border-b border-brand-line bg-brand-cream ${isOpen ? 'hidden' : ''}`}
+        className={`bg-brand-bg ${isOpen ? 'hidden' : ''}`}
+        chipClassName="text-brand-dark hover:bg-haldi-soft"
+        activeChipClassName="bg-haldi text-brand-dark"
       />
     </>
   );

@@ -53,7 +53,7 @@ const LanguageStrip: React.FC<LanguageStripProps> = ({
               lang={option.value}
               onClick={() => setLang(option.value as LangCode)}
               aria-current={active ? 'true' : undefined}
-              className={`flex-shrink-0 min-h-[44px] min-w-[44px] px-2.5 rounded-full text-[13px] font-bold leading-none transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand-secondary/40 ${
+              className={`flex-shrink-0 min-h-[44px] min-w-[44px] px-2.5 rounded-full text-[15px] font-semibold leading-none transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand-secondary/40 ${
                 active ? activeChipClassName : chipClassName
               }`}
             >

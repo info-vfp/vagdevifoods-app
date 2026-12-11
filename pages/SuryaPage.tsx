@@ -344,7 +344,7 @@ const SuryaPage: React.FC = () => {
           <div className="max-w-[1300px] mx-auto">
             <div className="grid lg:grid-cols-[1.05fr_.95fr] border border-[#F1E2EA] rounded-3xl overflow-hidden bg-white mb-6">
               <div className="min-h-[300px] lg:min-h-[400px] overflow-hidden">
-                <Img src="images/mill/plant_silos.webp" sizes="(min-width: 1024px) 52vw, 100vw" alt="The Vagdevi mill at Yadgarpally, Miryalaguda" className="w-full h-full object-cover object-[center_60%]" />
+                <Img src="images/shoot/silos.webp" sizes="(min-width: 1024px) 52vw, 100vw" alt="The Vagdevi mill at Yadgarpally, Miryalaguda" className="w-full h-full object-cover object-[center_60%]" />
               </div>
               <div className="p-8 sm:p-11 flex flex-col justify-center gap-5">
                 <div className="text-[10.5px] font-extrabold tracking-[0.24em] uppercase text-[#C4136F]">{t.trustKicker}</div>

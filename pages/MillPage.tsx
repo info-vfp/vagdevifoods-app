@@ -1,185 +1,82 @@
-import React, { useState } from 'react';
+import React from 'react';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
-import ScrollReveal from '../components/ScrollReveal';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import Carousel from '../components/Carousel';
+import { BTN_CHAT, H1, H2, LEAD, Muggu, Print, WRAP } from '../components/Warm';
 import { WHATSAPP_MILL_VISIT_LINK } from '../constants';
-import { MILL_STAGES, MILL_MACHINERY, MILL_MOSAIC } from '../content/millJourney';
-import { MILL_GALLERY } from '../content/millGallery';
+import { MILL_STAGES, MILL_MACHINERY, MILL_ALBUM } from '../content/millJourney';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
 
 const MillPage: React.FC = () => {
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
-  const [stageIndex, setStageIndex] = useState(0);
-
 
   return (
-    <div className="bg-brand-cream font-sans">
+    <div className="overflow-x-clip">
       <SEO />
 
-      <section className="relative text-white overflow-hidden min-h-[74dvh] flex items-end">
-        <Img src="images/mill/gate_sign.webp" loading="eager" fetchPriority="high" sizes="100vw" alt="The gate of Vagdevi Food Products, Yadgarpally" className="absolute inset-0 w-full h-full object-cover object-[center_62%]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/[.95] via-brand-dark/[.35] to-brand-dark/[.55]" />
-        <div className="relative max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 w-full">
-          <div className="flex items-center gap-3 mb-5">
-            <span className="w-10 h-px bg-brand-secondary" />
-            <span className="text-[10px] font-bold tracking-[0.26em] uppercase text-brand-orange-soft">{t.millKicker}</span>
-          </div>
-          <h1 className="font-display text-[34px] sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight max-w-3xl mb-6">{t.millTitle}</h1>
-          <p className="font-serif text-xl sm:text-2xl leading-relaxed text-white/85 max-w-xl">{t.millSub}</p>
+      <section className={`${WRAP} pt-10 sm:pt-16 pb-12 sm:pb-20`}>
+        <h1 className={`${H1} max-w-[14ch] mb-6`}>{t.millTitle}</h1>
+        <p className={`${LEAD} max-w-[52ch] mb-10`}>{t.millSub}</p>
+        <div className="rounded-[36px] overflow-hidden h-[min(64dvh,620px)]">
+          <Img src="images/shoot/leaving.webp" loading="eager" fetchPriority="high" sizes="(min-width: 1240px) 1180px, 95vw" alt="The team walking in through the mill gate" className="vf-settle w-full h-full object-cover object-[center_75%]" />
         </div>
       </section>
 
-      <section className="bg-brand-dark text-white py-14 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-screen-xl mx-auto">
-          <ScrollReveal width="100%">
-            <div className="mb-9">
-              <div className="text-[10.5px] font-bold tracking-[0.26em] uppercase text-brand-orange-soft mb-4">{t.journeyKicker}</div>
-              <h2 className="font-display text-[28px] sm:text-5xl leading-[1.06] tracking-tight max-w-3xl">{t.journeyTitle}</h2>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal width="100%">
-            {/* One swipeable row on phones instead of eight buttons wrapping into a block.
-                Negative margin lets it bleed to the screen edge so it reads as scrollable. */}
-            <div className="flex gap-1.5 mb-7 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-              {MILL_STAGES.map((s, i) => {
-                const active = i === stageIndex;
-                return (
-                  <button
-                    key={s.n}
-                    type="button"
-                    aria-pressed={active}
-                    aria-controls={`stage-${s.n}`}
-                    onClick={() => setStageIndex(i)}
-                    className={`cursor-pointer flex-shrink-0 snap-start flex items-center gap-2 px-[18px] min-h-[44px] rounded-full text-[10.5px] font-extrabold tracking-[0.12em] uppercase transition-all duration-300 border ${active
-                      ? 'bg-brand-secondary text-brand-dark border-brand-secondary'
-                      : 'bg-white/[.06] text-white/85 border-white/[.22] hover:border-white/40'
-                      }`}
-                  >
-                    {/* The orange pill is darker than the gold it replaced: /70 measures 4.2:1 on
-                        it, /80 clears AA (5.1:1) while keeping the number visibly secondary. */}
-                    <span className={`font-display text-xs ${active ? 'text-brand-dark/80' : 'text-brand-secondary'}`}>{s.n}</span>
-                    {s.label}
-                  </button>
-                );
-              })}
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal width="100%">
-            {/* All eight stages are in the page; the inactive ones are hidden. Rendering only the
-                selected stage meant stages two to eight never reached the HTML, so search
-                engines and AI crawlers saw one-eighth of the mill's story. The wrapper carries
-                `hidden` because the panel's own `grid` class would override the attribute, and
-                photos in hidden panels are lazy, so they still load only when shown. */}
-            {MILL_STAGES.map((stage, i) => (
-              <div key={stage.n} id={`stage-${stage.n}`} hidden={i !== stageIndex}>
-                <div className="grid lg:grid-cols-[1.35fr_.65fr] border border-white/[.16] overflow-hidden bg-white/[.04]">
-                  <div className="relative min-h-[320px] lg:min-h-[520px] overflow-hidden bg-[#060B1C]">
-                    <Img src={stage.src} alt={stage.title} sizes="(min-width: 1024px) 830px, 100vw" className="w-full h-full object-cover" style={{ objectPosition: stage.pos }} />
-                    <div className="absolute start-0 bottom-0 p-7 bg-gradient-to-t from-[#060B1C]/90 to-transparent w-full">
-                      <div className="font-display text-5xl text-brand-secondary/90 leading-none">{stage.n}</div>
-                    </div>
-                  </div>
-                  <div className="p-8 sm:p-10 flex flex-col gap-6 border-s-0 lg:border-s border-white/[.14]">
-                    <div>
-                      <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-brand-orange-soft mb-3.5">{stage.where}</div>
-                      <h3 className="font-display text-[26px] sm:text-4xl leading-tight mb-4">{stage.title}</h3>
-                      <p className="text-[14.5px] leading-relaxed text-white/75 font-light">{stage.body}</p>
-                    </div>
-                    <div className="mt-auto flex flex-col gap-px bg-white/[.16]">
-                      {stage.facts.map((f) => (
-                        <div key={f.k} className="bg-brand-dark px-[18px] py-4 flex justify-between gap-4 items-baseline">
-                          <span className="text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-white/50">{f.k}</span>
-                          <span className="font-display text-lg text-white text-end">{f.v}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+      {/* Eight stops along one path. The path is a dotted line of grain down the middle. */}
+      <section className="pb-16 sm:pb-28">
+        <ol className={`${WRAP} relative flex flex-col gap-16 sm:gap-24`}>
+          <div aria-hidden="true" className="hidden lg:block absolute inset-y-10 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[10px] bg-[radial-gradient(ellipse_4px_7px,#E0A23A_98%,transparent)] bg-[length:10px_26px]" />
+          {MILL_STAGES.map((s, i) => (
+            <li key={s.n} className="relative grid lg:grid-cols-2 gap-7 lg:gap-28 items-center">
+              <div className={`rounded-[32px] overflow-hidden aspect-[4/3] ${i % 2 ? 'lg:order-2' : ''}`}>
+                <Img src={s.src} alt={s.title} sizes="(min-width: 1024px) 530px, 92vw" className="w-full h-full object-cover" style={{ objectPosition: s.pos }} />
               </div>
-            ))}
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <section className="bg-brand-cream py-14 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-screen-xl mx-auto">
-          <ScrollReveal width="100%">
-            <div className="grid lg:grid-cols-[1fr_.8fr] gap-11 items-end mb-11">
+              <span aria-hidden="true" className="absolute top-4 start-4 lg:top-1/2 lg:start-1/2 lg:-translate-x-1/2 lg:rtl:translate-x-1/2 lg:-translate-y-1/2 w-[58px] h-[58px] rounded-full bg-haldi text-brand-dark grid place-items-center font-head font-semibold text-[26px] border-4 border-brand-bg">{i + 1}</span>
               <div>
-                <div className="text-[10.5px] font-bold tracking-[0.26em] uppercase text-brand-orange-ink mb-4">{t.machineryKicker}</div>
-                <h2 className="font-display text-[28px] sm:text-5xl leading-[1.06] tracking-tight text-gray-900">{t.machineryTitle}</h2>
+                <h2 className="font-head font-semibold text-[28px] sm:text-[38px] leading-[1.12] text-brand-dark mb-3">{s.title}</h2>
+                <p className="text-[19px] sm:text-[20px] leading-relaxed text-text-body max-w-[48ch]">{s.body}</p>
               </div>
-              <p className="font-serif text-xl leading-relaxed text-gray-600">{t.machinerySub}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-brand-dark text-white py-16 sm:py-28">
+        <div className={`${WRAP} grid lg:grid-cols-3 gap-5`}>
+          {MILL_MACHINERY.map((m) => (
+            <div key={m.t} className="rounded-[28px] overflow-hidden bg-white/5">
+              <div className="aspect-[4/3] overflow-hidden">
+                <Img src={m.src} alt={m.tag} sizes="(min-width: 1024px) 380px, 92vw" className="w-full h-full object-cover" style={{ objectPosition: m.pos }} />
+              </div>
+              <div className="p-7">
+                <h2 className="font-head font-semibold text-[26px] leading-tight text-haldi mb-2">{m.t}</h2>
+                <p className="text-[18px] leading-relaxed text-white/85">{m.d}</p>
+              </div>
             </div>
-          </ScrollReveal>
+          ))}
+        </div>
+      </section>
 
-          <div className="grid sm:grid-cols-3 gap-6 mb-6">
-            {MILL_MACHINERY.map((m) => (
-              <ScrollReveal key={m.t} width="100%">
-                <div className="bg-white border border-brand-line flex flex-col h-full hover:shadow-[0_26px_50px_-26px_rgba(10,18,48,0.3)] transition-shadow duration-300">
-                  <div className="h-[300px] overflow-hidden border-b border-brand-line bg-brand-cream group">
-                    <Img src={m.src} alt={m.t} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: m.pos }} />
-                  </div>
-                  <div className="p-7 flex flex-col gap-3 flex-1">
-                    <div className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-brand-orange-ink">{m.tag}</div>
-                    <h3 className="font-display text-2xl leading-tight text-gray-900">{m.t}</h3>
-                    <p className="text-sm leading-relaxed text-gray-500 font-light">{m.d}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-brand-line border border-brand-line">
-            {MILL_MOSAIC.map((p) => (
-              <ScrollReveal key={p.cap} width="100%">
-                <div className="relative h-[230px] overflow-hidden bg-brand-cream group">
-                  <Img src={p.src} alt={p.cap} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: p.pos }} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/[.82] to-transparent pointer-events-none" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5 text-[11.5px] font-semibold text-white leading-snug">{p.cap}</div>
-                </div>
-              </ScrollReveal>
+      <section className="bg-haldi-soft py-16 sm:py-28">
+        <div className={WRAP}>
+          <h2 className={`${H2} mb-10 text-center`}>{t.albumTitle}</h2>
+          <div className="columns-2 lg:columns-3 gap-4 sm:gap-6">
+            {MILL_ALBUM.map((p, i) => (
+              <Print key={p.src} className="mb-4 sm:mb-6 break-inside-avoid" src={p.src} alt={p.alt} caption={p.cap} ratio={p.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'} tilt={[-1, 0.8, 1.2, -0.6][i % 4]} sizes="(min-width: 1024px) 380px, 46vw" pos={p.pos} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white border-t border-brand-line py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-screen-xl mx-auto">
-          <ScrollReveal width="100%">
-            <div className="mb-9">
-              <div className="text-[10.5px] font-bold tracking-[0.26em] uppercase text-brand-orange-ink mb-4">More photos</div>
-              <h2 className="font-display text-[28px] sm:text-5xl leading-[1.06] tracking-tight text-gray-900 max-w-3xl">More from the mill floor.</h2>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal width="100%">
-            <Carousel slides={MILL_GALLERY} />
-          </ScrollReveal>
+      <section className="relative bg-haldi overflow-hidden py-16 sm:py-28">
+        <Muggu className="absolute -top-40 -start-40 w-[560px] text-white/70" />
+        <div className={`${WRAP} relative text-center`}>
+          <h2 className={`${H2} mb-4`}>{t.visitTitle}</h2>
+          <p className={`${LEAD} !text-brand-dark max-w-[44ch] mx-auto mb-8`}>{t.visitSub}</p>
+          <a href={WHATSAPP_MILL_VISIT_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.visitCta}</a>
         </div>
-      </section>
-
-      <section className="bg-brand-cream border-t border-brand-line py-20 px-4 sm:px-6 lg:px-8">
-        <ScrollReveal width="100%">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="font-display text-[28px] sm:text-5xl leading-[1.06] tracking-tight text-gray-900 mb-[18px]">{t.visitTitle}</h2>
-            <p className="font-serif text-xl leading-relaxed text-gray-600 mb-8 max-w-lg mx-auto">{t.visitSub}</p>
-            <a
-              href={WHATSAPP_MILL_VISIT_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 bg-brand-dark text-white px-8 py-[19px] rounded-full text-xs font-extrabold tracking-[0.13em] uppercase transition-all duration-300 hover:bg-brand-whatsapp hover:-translate-y-1"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              {t.visitCta}
-            </a>
-          </div>
-        </ScrollReveal>
       </section>
     </div>
   );

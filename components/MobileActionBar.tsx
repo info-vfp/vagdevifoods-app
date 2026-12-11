@@ -26,7 +26,7 @@ const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsap
   return (
     <div
       className="lg:hidden fixed bottom-0 left-0 right-0 z-[95] flex items-stretch gap-2 px-3 py-2.5
-                 bg-brand-cream/95 backdrop-blur-md border-t border-brand-line
+                 bg-brand-bg/95 backdrop-blur-md font-body
                  pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
     >
       <a
@@ -34,7 +34,7 @@ const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsap
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full
-                   bg-brand-whatsapp text-white text-[13px] font-extrabold tracking-[0.1em] uppercase
+                   bg-brand-whatsapp text-white text-[17px] font-semibold
                    active:brightness-90 transition"
       >
         <WhatsAppIcon className="w-[18px] h-[18px]" />
@@ -44,7 +44,7 @@ const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsap
         href={COMPANY_TEL_HREF}
         aria-label={`${t.call} ${COMPANY_CONTACT_PHONE}`}
         className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full
-                   bg-brand-dark text-white text-[13px] font-extrabold tracking-[0.1em] uppercase
+                   bg-brand-dark text-white text-[17px] font-semibold
                    active:brightness-125 transition"
       >
         <PhoneIcon className="w-[18px] h-[18px]" />

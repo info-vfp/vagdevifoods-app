@@ -68,9 +68,9 @@ provider detail in `console.error` rather than on screen: visitors cannot act on
 ## Project structure
 
 ```
-pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka, NotFound)
-components/   Shared UI — Navbar, Footer, Carousel, MobileActionBar, SEO, Img, …
-content/      Page copy and data, separated from layout (translations, mill journey, gallery)
+pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka, Festival, NotFound)
+components/   Shared UI — Navbar, Footer, Warm (buttons, muggu, photo prints), MobileActionBar, SEO, Img, …
+content/      Page copy and data, separated from layout (translations, mill journey and photo album)
 context/      LanguageContext — the EN/HI/TE/TA/KN/UR switcher
 constants.ts  Company details, contact numbers, certifications, product data, Surya prices
 scripts/      Maintenance tooling (image optimization, image manifest, prerender, sitemap)
@@ -123,6 +123,35 @@ there first.
 
 ---
 
+## The look
+
+The main site is meant to feel like being welcomed at the mill, not like reading a spec sheet.
+Everything in it comes from the place itself.
+
+- **Colours** are the mill's own front wall: the turmeric-yellow weighbridge room (`haldi`),
+  the red ochre wash along its foot (`jaju`) and the white muggu painted over it. Headings and
+  dark panels are a warm brown (`brand-dark`), not navy. See `tailwind.config.js`.
+- **The wall** closes the home page hero and every footer: `<Wall />` in
+  `components/Warm.tsx`, a repeating SVG tile in `index.css`. **The muggu** (`<Muggu />`) is
+  drawn in code and draws itself on load.
+- **Type** is Baloo 2 for headings and Hind for text, both made in every script the site is
+  offered in, so a Telugu page has the same voice as the English one. Their script siblings
+  are loaded by `LanguageContext` only when that language is picked. Urdu keeps Nastaliq.
+  The fallbacks (`Baloo Fallback`, `Hind Fallback`) are rough size matches and have not been
+  tuned the way the Playfair ones below were.
+- **Words** are plain and spoken: sentence case, no numbered sections, no small spaced-out
+  capitals, and things said to "you".
+- **Photographs** are from the December 2026 shoot, in `public/images/shoot/`. They were
+  graded warm from the raw files rather than taken from the edited finals, which lean cold
+  and blue. The originals stay off the repository. People are captioned by what they are doing,
+  never by name.
+- The home page greets you with "Have you eaten?", the everyday hello across South India,
+  asked in all six languages in turn by the man waving in the hero photograph.
+
+The brand pages are deliberately different from the main site and from each other: Surya keeps
+its pink and gold, Dwaarka its black, gold and peacock green, and Festival is white like its
+bag, with colour you throw at it yourself.
+
 ## Search and AI visibility (SEO / GEO)
 
 Everything a search engine or an AI assistant reads about the site is generated from the
@@ -143,11 +172,12 @@ with stable `@id`s so every page describes the same entities:
 
 | On | Entities |
 |---|---|
-| Every page | WebSite · Organization + LocalBusiness (legal name, address, geo, hours, Maps listing, certificates with issuers, contact points, areas served) · the Surya and Dwaarka Brands · the page (WebPage / AboutPage / ContactPage / CollectionPage) · BreadcrumbList |
+| Every page | WebSite · Organization + LocalBusiness (legal name, address, geo, hours, Maps listing, certificates with issuers, contact points, areas served) · the Surya, Dwaarka and Festival Brands · the page (WebPage / AboutPage / ContactPage / CollectionPage) · BreadcrumbList |
 | Home | FAQPage — from `content/faq.ts`, the same array the FAQ section renders |
 | Products | a Product per rice variety |
 | Exports | a Product per export grade, with the specification table as properties |
 | Dwaarka | a Product with no Offer, because the page quotes no price (trade enquiries only) |
+| Festival | a Product for each bag (pink JSR and black HMT, 26 kg), also without an Offer |
 | Surya | a ProductGroup per pack with 26 kg and 30 kg variants and their prices (from `SURYA_PRICES`) · a HowTo per cooking method |
 
 The rule that keeps it trustworthy: **nothing goes in structured data that a visitor cannot
@@ -429,15 +459,14 @@ value. `npm run lint:styles` catches it, and runs on every pull request and depl
 
 **The accent is the logo's orange, in three strengths.** `brand-secondary` is `#F07F1A`,
 sampled from the V-chevron in the logo — the site previously used a royal gold that appeared
-nowhere in the identity. At full strength it is for fills, rules and text on navy (6.8:1);
+nowhere in the identity. At full strength it is for fills, rules and text on the dark brown (5.8:1);
 on cream it measures only 2.6:1, so orange **text** on a light background uses
 **`brand-orange-ink`** (`#B05309`, 4.9:1), and small orange labels on navy or on scrimmed
 photographs use **`brand-orange-soft`** (`#FFB878`). Navy on the orange fill reads 6.8:1, but
 at `/70` drops to 4.2:1 — use `/80` or stronger for small text sitting on orange. The WhatsApp
 green is **`brand-whatsapp`** (the original measured 3.45:1 under white labels). All of these
-exist to clear AA — see `tailwind.config.js`. The Surya microsite keeps its own pink and gold (and Dwaarka its black, gold and
-peacock green):
-that is the Surya pack's palette, not the company's.
+exist to clear AA — see `tailwind.config.js`. The brand pages keep their own packs' colours: Surya pink and gold, Dwaarka black, gold and
+peacock green, Festival white and rainbow.
 
 **Phones get every language shown at once, not a dropdown.** A large share of this audience
 runs a rice shop in rural Telangana and reads Telugu or Hindi rather than English, so language

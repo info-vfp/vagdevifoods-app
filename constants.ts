@@ -1,6 +1,6 @@
 import type {
-  NavLink, RiceVarietyInfo, RiceBrandInfo, PillarInfo, StrengthInfo,
-  CertificationInfo, ExportSpecRow, PackSizeInfo, ByProductInfo, ColourSwatch, HeroStat,
+  NavLink, RiceVarietyInfo, RiceBrandInfo, PillarInfo,
+  CertificationInfo, ExportSpecRow, PackSizeInfo, ByProductInfo,
 } from './types';
 
 export const COMPANY_NAME = "Vagdevi Food Products Private Limited";
@@ -46,6 +46,20 @@ export const WHATSAPP_DWAARKA_LINK = buildWhatsAppLink(
   "Hello Vagdevi Food Products, I'm a trader and would like to enquire about Dwaarka premium JSR raw rice.\n• City: \n• Firm name: \n• Monthly volume: "
 );
 
+export const WHATSAPP_FESTIVAL_LINK = buildWhatsAppLink(
+  "Hello Vagdevi Food Products, I'd like to ask about Festival rice.\n• JSR Lachkari Kolam or HMT: \n• Number of 26 kg bags: \n• Delivery city: "
+);
+
+export const WHATSAPP_HELLO_LINK = buildWhatsAppLink("Hello Vagdevi Foods!");
+
+export const WHATSAPP_FIND_SHOP_LINK = buildWhatsAppLink(
+  "Hello, where can I buy Vagdevi rice near me?\n• My city / area: \n• Which rice (if you know): "
+);
+
+export const WHATSAPP_STOCKIST_LINK = buildWhatsAppLink(
+  "Hello, I run a shop and would like to stock Vagdevi rice.\n• City: \n• Shop name: \n• Monthly volume: "
+);
+
 export const WHATSAPP_MILL_VISIT_LINK = buildWhatsAppLink(
   "Hello Vagdevi Food Products, I would like to visit the mill at Yadgarpally.\n• Company: \n• Preferred date: \n• What I want to see: "
 );
@@ -69,6 +83,10 @@ export const DWAARKA_MEDALLION_URL = "images/logos/dwaarka_medallion.webp";
 export const DWAARKA_PACK_BLACK_URL = "images/products/dwaarka/pack_black_jsr.webp";
 export const DWAARKA_PACK_PINK_URL = "images/products/dwaarka/pack_pink_jsr.webp";
 
+export const FESTIVAL_LOGO_URL = "images/logos/festival_logo.webp";
+export const FESTIVAL_PACK_PINK_URL = "images/products/festival/pack_pink_jsr.webp";
+export const FESTIVAL_PACK_BLACK_URL = "images/products/festival/pack_black_hmt.webp";
+
 export const ABOUT_PROMOTER_IMAGE_URL = "images/illustrations/about_promoter.webp";
 
 // `labelKey` points at the translated label, so the nav follows the language switcher.
@@ -81,27 +99,34 @@ export const NAV_LINKS: NavLink[] = [
   { labelKey: "navContact", path: "/contact" },
 ];
 
+/** The three brands, for the nav menu and the footer. */
+export const BRAND_LINKS = [
+  { name: "Surya", path: "/surya", logo: "images/logos/surya_brand_logo.webp", line: "For every day" },
+  { name: "Dwaarka", path: "/dwaarka", logo: DWAARKA_MEDALLION_URL, line: "Premium raw rice" },
+  { name: "Festival", path: "/festival", logo: FESTIVAL_LOGO_URL, line: "For the big days" },
+];
+
 export const RICE_VARIETIES_DATA: RiceVarietyInfo[] = [
   {
     name: "JSR",
     altName: "Lachkari Kolam",
     types: ["Steam Rice", "Double Boiled Rice"],
     imageUrl: "images/products/varieties/jsr_rice.webp",
-    description: "Our largest-selling grain and the rice inside the pink Surya pack. Cooks fluffy and separate, and holds its shape in pulao and everyday meals."
+    description: "Fluffy, separate grains that hold their shape. The one for pulao, jeera rice and a plain dal-chawal night. It’s our best-seller, in the pink Surya bag."
   },
   {
     name: "HMT",
     altName: "Sona Masoori · Ponni type",
     types: ["Steam Rice", "Double Boiled Rice"],
     imageUrl: "images/products/varieties/hmt_rice.webp",
-    description: "Fine, light and easily digestible. Sold as the black Surya pack and preferred wherever boiled rice is the daily staple."
+    description: "Soft, light and easy on the stomach. The one for sambar, rasam and curd rice, every single day. Look for the black Surya bag."
   },
   {
     name: "RNR",
     altName: "Telangana Sona",
     types: ["Steam Rice", "Double Boiled Rice"],
     imageUrl: "images/products/varieties/rnr_rice.webp",
-    description: "A short-duration variety with a low glycaemic index, increasingly asked for by health-conscious households and institutional buyers."
+    description: "A fine grain with a low glycaemic index, for anyone who is watching their sugar but won’t give up rice."
   },
 ];
 
@@ -132,54 +157,34 @@ export const RICE_BRANDS_DATA: RiceBrandInfo[] = [
       DWAARKA_PACK_PINK_URL,
     ]
   },
+  {
+    name: "Festival",
+    logoUrl: FESTIVAL_LOGO_URL,
+    tagline: "Every festival starts in the kitchen.",
+    description: "Surya Festival is for the days the whole family comes home. JSR Lachkari Kolam in the pink bag and HMT in the black, both 26 kg.",
+    packagingImageUrls: [
+      FESTIVAL_PACK_PINK_URL,
+      FESTIVAL_PACK_BLACK_URL,
+    ]
+  },
 ];
 
 export const BYPRODUCTS_DATA: ByProductInfo[] = [
-  { n: "Rice Bran", d: "Drawn off at the polishing stage and sold on for oil extraction and cattle feed." },
-  { n: "Broken Rice", d: "Graded fine and coarse, for food processing, brewing and feed applications." },
-  { n: "Husk", d: "Used as boiler fuel, in board manufacture and as a soil conditioner." },
+  { n: "Rice bran", d: "Goes to be pressed for oil, and to feed cattle." },
+  { n: "Broken rice", d: "Graded fine and coarse, for flour, brewing and feed." },
+  { n: "Husk", d: "Heats our own boiler. The rest becomes board and enriches soil." },
 ];
 
 export const PACK_SIZES: PackSizeInfo[] = [
-  { kg: "10 kg", use: "Retail shelf" },
-  { kg: "26 kg", use: "Household staple" },
-  { kg: "30 kg", use: "Kitchens & HoReCa" },
-];
-
-export const SURYA_SWATCHES: ColourSwatch[] = [
-  { n: "Pink · JSR", c: "#D6197B" },
-  { n: "Black · HMT", c: "#141414" },
-  { n: "Dark Green", c: "#12603A" },
-  { n: "Parrot Green", c: "#3FA935" },
-  { n: "Orange", c: "#EE7A1E" },
-  { n: "Red", c: "#C81E28" },
-  { n: "Blue", c: "#1B4F9C" },
-  { n: "Silver", c: "#B9BEC4" },
-];
-
-export const HERO_STATS: HeroStat[] = [
-  { n: "2017", l: "Incorporated" },
-  { n: "30+", l: "Years promoter experience" },
-  { n: "7", l: "States supplied" },
-  { n: "3", l: "Certifications" },
-];
-
-export const TICKER_ITEMS = [
-  "JSR / Lachkari Kolam", "HMT Sona Masoori", "RNR Telangana Sona", "Steam Rice",
-  "Double Boiled Rice", "Rice Bran", "Broken Rice", "Husk", "Private Label", "Bulk Export",
+  { kg: "10 kg", use: "For a small kitchen" },
+  { kg: "26 kg", use: "A month for the family" },
+  { kg: "30 kg", use: "Restaurants and canteens" },
 ];
 
 export const PILLARS_DATA: PillarInfo[] = [
-  { i: "I", t: "Same-day paddy", d: "Farmers from the surrounding mandals deliver straight to our gate. Nothing sits in a trader’s godown losing moisture and character before it reaches us." },
-  { i: "II", t: "One roof, one lot", d: "Drying, milling, grading, colour sorting and packing all happen on the same premises, so a lot number stays intact from weighbridge to warehouse." },
-  { i: "III", t: "Dispatch to seven states", d: "Maharashtra, Tamil Nadu, Karnataka, Andhra Pradesh, Chhattisgarh, Telangana and Odisha — with the Vijayawada highway and the Miryalaguda railhead at the door." },
-];
-
-export const STRENGTHS_DATA: StrengthInfo[] = [
-  { n: "30+", t: "Promoter experience", d: "Three decades in paddy procurement and milling, carried into every purchase decision." },
-  { n: "01", t: "Single-site control", d: "Nothing is job-worked out. What we sell, we milled." },
-  { n: "07", t: "States served", d: "A distribution network that has grown outward from Telangana year on year." },
-  { n: "03", t: "Live certifications", d: "FSSAI, ISO 22000:2018 and APEDA — all current, all verifiable." },
+  { t: "Paddy from next door", d: "Farmers from the villages around us deliver straight to our gate, so the grain reaches the mill fresh." },
+  { t: "Everything under one roof", d: "We dry, mill, grade, sort and pack in one place, and every bag carries a lot number." },
+  { t: "On plates in seven states", d: "Our rice goes to Maharashtra, Tamil Nadu, Karnataka, Andhra Pradesh, Chhattisgarh, Telangana and Odisha." },
 ];
 
 export const CERTIFICATIONS: CertificationInfo[] = [
@@ -189,9 +194,9 @@ export const CERTIFICATIONS: CertificationInfo[] = [
 ];
 
 export const EXPORT_PROPS: PillarInfo[] = [
-  { i: "I", t: "Export-ready quality", d: "Moisture, whiteness, broken ratio and average length checked in-house, with a signed report per lot." },
-  { i: "II", t: "Private labelling", d: "Your artwork on 10, 26, 30 and 50 kg bags — the same lines that print Surya and Dwaarka." },
-  { i: "III", t: "Logistics from Miryalaguda", d: "On the Vijayawada highway with rail access, and reachable dry ports for container movement." },
+  { t: "Checked before it ships", d: "We test moisture, whiteness, broken grain and length in our own lab, and a signed report travels with every lot." },
+  { t: "Your name on the bag", d: "We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka and Festival." },
+  { t: "Easy to reach, easy to ship", d: "We’re on the Vijayawada highway with the railhead close by, and dry ports within reach for containers." },
 ];
 
 export const EXPORT_SPECS: Record<'sona' | 'steam', ExportSpecRow[]> = {
