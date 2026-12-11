@@ -4,7 +4,7 @@ import type { LangCode } from '../context/LanguageContext';
 export interface FestivalTranslation {
   navCta: string; heroTitle: string; heroSub: string; heroCta: string; plan: string; tap: string;
   sceneTitle: string; sceneSub: string;
-  feastTitle: string; feastSub: string; guests: string; main: string; side: string; youNeed: string; bags: string; feastCta: string; feastNote: string;
+  feastTitle: string; feastSub: string; guests: string; main: string; side: string; youNeed: string; bag: string; bags: string; feastCta: string; feastNote: string;
   daysTitle: string; bagsTitle: string; endTitle: string; endSub: string;
 }
 
@@ -24,6 +24,7 @@ export const FESTIVAL_TRANSLATIONS: Record<LangCode, FestivalTranslation> = {
     main: 'Rice is the main dish',
     side: 'Rice is one of many dishes',
     youNeed: 'You’ll need about',
+    bag: 'bag of 26 kg',
     bags: 'bags of 26 kg',
     feastCta: 'Order this on WhatsApp',
     feastNote: 'A rough guide for uncooked rice. If your family eats like ours, add a little extra.',
@@ -47,6 +48,7 @@ export const FESTIVAL_TRANSLATIONS: Record<LangCode, FestivalTranslation> = {
     main: 'चावल मुख्य पकवान है',
     side: 'चावल कई पकवानों में से एक है',
     youNeed: 'आपको लगभग चाहिए',
+    bag: '26 किलो की बोरी',
     bags: '26 किलो की बोरियाँ',
     feastCta: 'व्हाट्सएप पर ऑर्डर करें',
     feastNote: 'कच्चे चावल का मोटा अंदाज़ा। अगर आपका परिवार हमारे जैसा खाता है, तो थोड़ा ज़्यादा रखिए।',
@@ -70,6 +72,7 @@ export const FESTIVAL_TRANSLATIONS: Record<LangCode, FestivalTranslation> = {
     main: 'అన్నమే ప్రధాన వంటకం',
     side: 'అన్నం చాలా వంటకాల్లో ఒకటి',
     youNeed: 'మీకు సుమారు కావాలి',
+    bag: '26 కిలోల బస్తా',
     bags: '26 కిలోల బస్తాలు',
     feastCta: 'వాట్సాప్‌లో ఆర్డర్ చేయండి',
     feastNote: 'పచ్చి బియ్యానికి స్థూల అంచనా. మీ వాళ్లు మా వాళ్లలా తింటే, కొంచెం ఎక్కువే ఉంచండి.',
@@ -93,6 +96,7 @@ export const FESTIVAL_TRANSLATIONS: Record<LangCode, FestivalTranslation> = {
     main: 'சோறுதான் முக்கிய உணவு',
     side: 'பல உணவுகளில் சோறும் ஒன்று',
     youNeed: 'உங்களுக்குத் தோராயமாகத் தேவை',
+    bag: '26 கிலோ மூட்டை',
     bags: '26 கிலோ மூட்டைகள்',
     feastCta: 'வாட்ஸ்ஆப்பில் ஆர்டர் செய்யுங்கள்',
     feastNote: 'பச்சரிசிக்கான தோராயக் கணக்கு. உங்கள் வீட்டார் எங்களைப் போல் சாப்பிட்டால், கொஞ்சம் கூடுதலாக வையுங்கள்.',
@@ -116,6 +120,7 @@ export const FESTIVAL_TRANSLATIONS: Record<LangCode, FestivalTranslation> = {
     main: 'ಅನ್ನವೇ ಮುಖ್ಯ ಊಟ',
     side: 'ಅನೇಕ ಅಡುಗೆಗಳಲ್ಲಿ ಅನ್ನವೂ ಒಂದು',
     youNeed: 'ನಿಮಗೆ ಸುಮಾರು ಬೇಕು',
+    bag: '26 ಕೆಜಿ ಚೀಲ',
     bags: '26 ಕೆಜಿ ಚೀಲಗಳು',
     feastCta: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ',
     feastNote: 'ಹಸಿ ಅಕ್ಕಿಗೆ ಅಂದಾಜು ಲೆಕ್ಕ. ನಿಮ್ಮವರು ನಮ್ಮವರಂತೆ ಊಟ ಮಾಡಿದರೆ, ಸ್ವಲ್ಪ ಹೆಚ್ಚೇ ಇಡಿ.',
@@ -139,6 +144,7 @@ export const FESTIVAL_TRANSLATIONS: Record<LangCode, FestivalTranslation> = {
     main: 'چاول اصل پکوان ہے',
     side: 'چاول کئی پکوانوں میں سے ایک ہے',
     youNeed: 'آپ کو تقریباً چاہیے',
+    bag: '26 کلو کی بوری',
     bags: '26 کلو کی بوریاں',
     feastCta: 'واٹس ایپ پر آرڈر کریں',
     feastNote: 'کچے چاول کا موٹا اندازہ۔ اگر آپ کا خاندان ہماری طرح کھاتا ہے تو تھوڑا زیادہ رکھیں۔',

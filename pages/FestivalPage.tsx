@@ -140,10 +140,10 @@ const FestivalPage: React.FC = () => {
                 <div className="bg-[#FFF6D6] rounded-[28px] p-7 text-center" aria-live="polite">
                   <p className="text-[18px] font-medium">{t.youNeed}</p>
                   <p className="font-head font-bold text-[60px] leading-none text-[#2B1A5E] my-2" dir="ltr">{kg < 10 ? kg.toFixed(1) : Math.round(kg)} kg</p>
-                  <p className="text-[19px] font-semibold mb-5"><span className="font-head text-[30px] text-[#E4187C]">{bags}</span> × {t.bags}</p>
+                  <p className="text-[19px] font-semibold mb-5"><span className="font-head text-[30px] text-[#E4187C]">{bags}</span> {bags === 1 ? t.bag : t.bags}</p>
                   <div aria-hidden="true" className="flex flex-wrap justify-center gap-1.5 mb-6 min-h-[64px]">
                     {Array.from({ length: Math.min(bags, 16) }, (_, i) => (
-                      <Img key={`${pack}-${i}`} src={chosen.img} alt="" className="fe-drop h-[64px] w-auto" style={{ animationDelay: `${i * 40}ms` }} />
+                      <Img key={`${pack}-${i}`} src={chosen.img.replace('.webp', '-sm.webp')} alt="" className="fe-drop h-[64px] w-auto" style={{ animationDelay: `${i * 40}ms` }} />
                     ))}
                     {bags > 16 && <span className="self-center font-head font-bold text-[22px]">+{bags - 16}</span>}
                   </div>
@@ -186,7 +186,7 @@ const FestivalPage: React.FC = () => {
                   <Img src={p.img} alt={`${p.name}, 26 kg bag`} sizes="220px" className="w-[180px] sm:w-[40%] h-auto flex-shrink-0 drop-shadow-[0_20px_26px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-rotate-3 hover:-translate-y-2" />
                   <div>
                     <h3 className="font-head font-bold text-[30px] leading-tight mb-1">{p.variety}</h3>
-                    <p className="text-[17px] font-semibold text-white/80 mb-4">{p.name} · 26 kg</p>
+                    <p className="text-[17px] font-semibold text-white mb-4">{p.name} · 26 kg</p>
                     <p className="text-[19px] leading-relaxed mb-6">{p.good}</p>
                     <a href={buildWhatsAppLink(`Hello, I'd like to order ${p.name} (${p.variety}, 26 kg).\n• Number of bags: \n• Delivery town: `)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[50px] px-6 rounded-full bg-white text-[#2B1A5E] text-[17px] font-semibold">
                       {t.heroCta} <Arrow />

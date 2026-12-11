@@ -21,7 +21,8 @@ export const STATES_SERVED = [
   "Maharashtra", "Tamil Nadu", "Karnataka", "Andhra Pradesh", "Chhattisgarh", "Telangana", "Odisha",
 ];
 export const IEC_NUMBER = "AAGCV1018C";
-export const GEO_COORDINATES = { lat: 16.8769, lng: 79.5974 };
+// The pin on the mill's Google Maps listing.
+export const GEO_COORDINATES = { lat: 16.87705, lng: 79.59792 };
 
 export const MILL_ADDRESS_LINES = ["Sy. Nos. 328–333, Vijayawada Road,", "Yadgarpally, Miryalaguda,", "Nalgonda District, Telangana 508207"];
 export const REGISTERED_OFFICE_LINES = ["1-98/1/JSIC/6F/604-B, 6th Floor,", "Jain Sadguru Capital Park, Madhapur,", "Hyderabad, Telangana 500082"];
@@ -29,6 +30,9 @@ export const REGISTERED_OFFICE_LINES = ["1-98/1/JSIC/6F/604-B, 6th Floor,", "Jai
 // The mill's own Google Maps listing (its CID, decoded from the embed below). Used as the
 // map link and as the business's sameAs profile in structured data.
 export const GOOGLE_MAPS_PLACE_URL = "https://maps.google.com/?cid=10937146777008686077";
+
+/** The listing's own share link: opens the place, with directions and reviews, in the Maps app. */
+export const GOOGLE_MAPS_SHARE_URL = "https://maps.app.goo.gl/zf2zENFzrUS4E6uK9";
 
 export const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3817.9789240473942!2d79.59740769999999!3d16.876937100000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35250429b5232d%3A0x97c88d0bd3e943fd!2sVagdevi%20Food%20Products%20Private%20Limited!5e0!3m2!1sen!2sin!4v1756100292717!5m2!1sen!2sin";
 

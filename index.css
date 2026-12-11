@@ -452,7 +452,7 @@ html[lang='ur'] .font-head { line-height: 1.65 !important; }
 .fe-drop { animation: fe-drop .45s cubic-bezier(.3, 1.5, .5, 1) backwards; }
 @keyframes fe-drop { from { opacity: 0; transform: translateY(-24px) scale(.7); } }
 
-.fe-range { accent-color: #E4187C; height: 32px; cursor: pointer; }
+.fe-range { accent-color: #E4187C; height: 44px; cursor: pointer; }
 
 .fe-day { rotate: var(--r); transition: rotate .3s ease, transform .3s ease; }
 .fe-splat { position: absolute; width: 150px; height: 150px; inset-inline-end: -46px; top: -46px; border-radius: 46% 54% 41% 59% / 53% 44% 56% 47%; background: var(--c); opacity: .18; transition: transform .4s ease, opacity .4s ease; }

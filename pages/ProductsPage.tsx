@@ -40,7 +40,7 @@ const ProductsPage: React.FC = () => {
                 </div>
                 <div className="p-7 flex flex-col flex-1">
                   <h2 className="font-head font-semibold text-[28px] leading-tight text-jaju mb-3">{DISHES[v.name]}</h2>
-                  <h3 className="text-[19px] font-semibold text-brand-dark mb-2">{v.name}, also called {v.altName}</h3>
+                  <h3 className="text-[19px] font-semibold text-brand-dark mb-2">{v.name}, also called {v.altName.split(' · ').join(' or ')}</h3>
                   <p className="text-[18px] leading-relaxed text-text-body mb-4">{v.description}</p>
                   <p className="text-[17px] text-text-muted mb-4">Comes as {v.types.map((x) => x.toLowerCase()).join(' or ')}.</p>
                   <a href={buildVarietyQuoteLink(`${v.name} / ${v.altName} rice`)} target="_blank" rel="noopener noreferrer" className={`${LINK} mt-auto self-start`}>{t.enquire} <Arrow /></a>
@@ -69,7 +69,7 @@ const ProductsPage: React.FC = () => {
           <div className="flex items-end justify-center gap-5 sm:gap-10">
             {PACK_SIZES.map((pk, i) => (
               <div key={pk.kg} className="text-center w-[30%] max-w-[180px]">
-                <Img src="images/products/festival/pack_pink_jsr.webp" alt="" className="mx-auto h-auto drop-shadow-[0_14px_16px_rgba(58,27,18,0.28)]" style={{ width: `${[62, 88, 98][i]}%` }} />
+                <Img src="images/products/festival/pack_pink_jsr-sm.webp" alt="" className="mx-auto h-auto drop-shadow-[0_14px_16px_rgba(58,27,18,0.28)]" style={{ width: `${[62, 88, 98][i]}%` }} />
                 <div className="font-head font-semibold text-[28px] sm:text-[34px] leading-none text-brand-dark mt-5 mb-1.5">{pk.kg}</div>
                 <div className="text-[16px] sm:text-[17px] leading-snug text-text-body">{pk.use}</div>
               </div>

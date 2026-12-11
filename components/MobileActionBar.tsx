@@ -24,7 +24,8 @@ const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsap
   const t = MAIN_TRANSLATIONS[lang];
 
   return (
-    <div
+    <aside
+      aria-label={t.getInTouch}
       className="lg:hidden fixed bottom-0 left-0 right-0 z-[95] flex items-stretch gap-2 px-3 py-2.5
                  bg-brand-bg/95 backdrop-blur-md font-body
                  pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
@@ -50,7 +51,7 @@ const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsap
         <PhoneIcon className="w-[18px] h-[18px]" />
         {t.call}
       </a>
-    </div>
+    </aside>
   );
 };
 

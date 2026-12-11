@@ -2,8 +2,8 @@ import React from 'react';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import { BTN_CHAT, H1, H2, LEAD, Muggu, Print, WRAP } from '../components/Warm';
-import { WHATSAPP_MILL_VISIT_LINK } from '../constants';
+import { BTN_CHAT, BTN_QUIET, H1, H2, LEAD, Muggu, Print, WRAP } from '../components/Warm';
+import { GOOGLE_MAPS_SHARE_URL, WHATSAPP_MILL_VISIT_LINK } from '../constants';
 import { MILL_STAGES, MILL_MACHINERY, MILL_ALBUM } from '../content/millJourney';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
@@ -75,7 +75,10 @@ const MillPage: React.FC = () => {
         <div className={`${WRAP} relative text-center`}>
           <h2 className={`${H2} mb-4`}>{t.visitTitle}</h2>
           <p className={`${LEAD} !text-brand-dark max-w-[44ch] mx-auto mb-8`}>{t.visitSub}</p>
-          <a href={WHATSAPP_MILL_VISIT_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.visitCta}</a>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <a href={WHATSAPP_MILL_VISIT_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.visitCta}</a>
+            <a href={GOOGLE_MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer" className={BTN_QUIET}>Get directions</a>
+          </div>
         </div>
       </section>
     </div>

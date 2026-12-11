@@ -6,7 +6,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
   COMPANY_CONTACT_EMAIL, COMPANY_CONTACT_PHONE, COMPANY_TEL_HREF, WHATSAPP_HELLO_LINK, WHATSAPP_BULK_QUOTE_LINK,
   FARMER_PAYMENTS_PHONE_FORMATTED, FARMER_PAYMENTS_WHATSAPP_NUMBER, MILL_ADDRESS_LINES,
-  REGISTERED_OFFICE_LINES, GOOGLE_MAPS_EMBED_URL,
+  REGISTERED_OFFICE_LINES, GOOGLE_MAPS_EMBED_URL, GOOGLE_MAPS_SHARE_URL,
 } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
@@ -149,7 +149,7 @@ const ContactPage: React.FC = () => {
       <section className={`${WRAP} pt-10 sm:pt-16 pb-14 sm:pb-20 grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16 items-center`}>
         <div>
           <h1 className={`${H1} mb-5`}>{t.contactTitle}</h1>
-          <p className={`${LEAD} max-w-[40ch] mb-8`}>WhatsApp is the quickest way to find us. We’re around Monday to Saturday, nine in the morning to six in the evening.</p>
+          <p className={`${LEAD} max-w-[40ch] mb-8`}>WhatsApp is the quickest way to reach us. We’re around Monday to Saturday, nine in the morning to six in the evening.</p>
           <div className="flex flex-wrap gap-3">
             <a href={WHATSAPP_HELLO_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.ctaWhatsapp}</a>
             <a href={COMPANY_TEL_HREF} className={BTN_QUIET}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
@@ -182,7 +182,10 @@ const ContactPage: React.FC = () => {
       <section className="py-16 sm:py-24">
         <div className={`${WRAP} grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-16`}>
           <div>
-            <h2 className={`${H2} mb-5`}>How to find us</h2>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-5">
+              <h2 className={H2}>How to find us</h2>
+              <a href={GOOGLE_MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer" className={BTN_MAIN}>Get directions</a>
+            </div>
             <div className="rounded-[28px] overflow-hidden bg-brand-line h-[320px] lg:h-[540px]">
               <iframe
                 src={GOOGLE_MAPS_EMBED_URL}
@@ -196,6 +199,7 @@ const ContactPage: React.FC = () => {
                 className="w-full h-full block"
               ></iframe>
             </div>
+            <a href={GOOGLE_MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] mt-3 text-[18px] font-semibold text-jaju underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-jaju">Read what visitors say about us on Google</a>
           </div>
 
           <div>

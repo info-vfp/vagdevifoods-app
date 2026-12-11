@@ -8,6 +8,7 @@ interface WhatsAppFABProps {
 // Hidden on phones — MobileActionBar covers that case with larger, thumb-reachable targets.
 const WhatsAppFAB: React.FC<WhatsAppFABProps> = ({ link }) => {
   return (
+    <aside aria-label="WhatsApp">
     <a
       href={link}
       target="_blank"
@@ -17,6 +18,7 @@ const WhatsAppFAB: React.FC<WhatsAppFABProps> = ({ link }) => {
     >
       <WhatsAppIcon className="w-[27px] h-[27px]" />
     </a>
+    </aside>
   );
 };
 

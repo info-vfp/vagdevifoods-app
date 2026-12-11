@@ -25,7 +25,7 @@ import {
 import { dwaarkaProductSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
 
-const KICKER = 'text-[10.5px] font-extrabold tracking-[0.26em] uppercase mb-4';
+const KICKER = 'text-[12px] font-extrabold tracking-[0.26em] uppercase mb-4';
 const H2 = 'font-display text-[32px] sm:text-5xl leading-[1.06] tracking-tight';
 
 /** How the bag stands as each part of the opening scrolls past. No colour means leave it be. */
@@ -82,7 +82,7 @@ const DwaarkaPage: React.FC = () => {
           <Link
             to="/"
             aria-label="Back to Vagdevi Foods"
-            className="lg:flex-1 inline-flex items-center gap-2.5 min-h-[44px] min-w-[44px] text-[11px] font-bold tracking-[0.14em] uppercase text-white/80 hover:text-[#F6CF63] transition-colors flex-shrink-0"
+            className="lg:flex-1 inline-flex items-center gap-2.5 min-h-[44px] min-w-[44px] text-[12.5px] font-bold tracking-[0.14em] uppercase text-white/80 hover:text-[#F6CF63] transition-colors flex-shrink-0"
           >
             <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span>
             <Img src="images/logos/vagdevi_mark.webp" alt="" loading="eager" className="h-6 w-auto" />
@@ -98,7 +98,7 @@ const DwaarkaPage: React.FC = () => {
               href={WHATSAPP_DWAARKA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 bg-[#F6CF63] hover:bg-white text-[#071210] px-[18px] py-3 rounded-full text-[11px] font-extrabold tracking-[0.11em] uppercase transition-colors duration-300"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#F6CF63] hover:bg-white text-[#071210] px-[18px] py-3 rounded-full text-[12.5px] font-extrabold tracking-[0.11em] uppercase transition-colors duration-300"
             >
               {t.navCta}
             </a>
@@ -139,7 +139,7 @@ const DwaarkaPage: React.FC = () => {
                 type="button"
                 onClick={() => setFace(face === 'front' ? 'back' : 'front')}
                 aria-label={t.turnBtn}
-                className="absolute bottom-3 lg:bottom-8 start-3 lg:start-0 inline-flex items-center justify-center gap-2 min-w-[44px] bg-[#071210]/80 backdrop-blur border border-[#F6CF63]/50 hover:bg-[#F6CF63] hover:text-[#071210] lg:px-4 min-h-[44px] rounded-full text-[11px] font-bold tracking-wide transition-colors duration-300"
+                className="absolute bottom-3 lg:bottom-8 start-3 lg:start-0 inline-flex items-center justify-center gap-2 min-w-[44px] bg-[#071210]/80 backdrop-blur border border-[#F6CF63]/50 hover:bg-[#F6CF63] hover:text-[#071210] lg:px-4 min-h-[44px] rounded-full text-[12.5px] font-bold tracking-wide transition-colors duration-300"
               >
                 <svg viewBox="0 0 20 20" aria-hidden="true" className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16.5 7A7 7 0 1 0 17 11.5M17 3v4.2h-4.2" /></svg>
                 <span className="hidden lg:inline">{t.turnBtn}</span>
@@ -160,12 +160,12 @@ const DwaarkaPage: React.FC = () => {
                     href={WHATSAPP_DWAARKA_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 bg-[#F6CF63] text-[#071210] px-8 py-[19px] rounded-full text-xs font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-1"
+                    className="inline-flex items-center gap-2.5 bg-[#F6CF63] text-[#071210] px-8 py-[19px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-1"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     {t.heroCta}
                   </a>
-                  <span className="text-[11px] font-bold tracking-wider uppercase text-white/75">{t.heroNote}</span>
+                  <span className="text-[12.5px] font-bold tracking-wider uppercase text-white/75">{t.heroNote}</span>
                 </div>
               </div>
 
@@ -198,7 +198,7 @@ const DwaarkaPage: React.FC = () => {
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-4 max-w-xl border-t border-[#F6CF63]/25 pt-6 mb-7">
                   {DWAARKA_SPECS.map((s) => (
                     <div key={s.k}>
-                      <dt className="text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-[#F6CF63] mb-1">{s.k}</dt>
+                      <dt className="text-[12px] font-extrabold tracking-[0.16em] uppercase text-[#F6CF63] mb-1">{s.k}</dt>
                       <dd className="font-display text-lg leading-snug">{s.v}</dd>
                     </div>
                   ))}
@@ -253,7 +253,7 @@ const DwaarkaPage: React.FC = () => {
                   <div className="p-7 sm:p-8 pt-4 sm:pt-4 flex flex-col gap-3 flex-1">
                     <div className="flex items-center justify-between gap-3">
                       <h3 className="font-display text-3xl leading-tight">{r.name}</h3>
-                      {r.ours && <span className="bg-[#F6CF63] text-[#071210] px-3.5 py-2 rounded-full text-[11px] font-extrabold tracking-wide">Dwaarka</span>}
+                      {r.ours && <span className="bg-[#F6CF63] text-[#071210] px-3.5 py-2 rounded-full text-[12.5px] font-extrabold tracking-wide">Dwaarka</span>}
                     </div>
                     <p className="text-[15px] leading-relaxed text-white/75">{r.how}</p>
                     <p className="text-[15px] leading-relaxed font-semibold mt-auto">{r.plate}</p>
@@ -290,7 +290,7 @@ const DwaarkaPage: React.FC = () => {
               </ol>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-16 sm:mb-24">
-                <a href={WHATSAPP_DWAARKA_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 bg-[#071210] hover:bg-brand-whatsapp text-white px-8 py-[18px] rounded-full text-xs font-extrabold tracking-[0.12em] uppercase transition-colors duration-300">
+                <a href={WHATSAPP_DWAARKA_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 bg-[#071210] hover:bg-brand-whatsapp text-white px-8 py-[18px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-colors duration-300">
                   <WhatsAppIcon className="w-4 h-4" />
                   {t.heroCta}
                 </a>
@@ -304,15 +304,15 @@ const DwaarkaPage: React.FC = () => {
                   <Img src="images/shoot/silos.webp" sizes="(min-width: 1024px) 52vw, 100vw" alt="The Vagdevi mill at Yadgarpally, Miryalaguda" className="w-full h-full object-cover object-[center_60%]" />
                 </div>
                 <div className="p-8 sm:p-11 flex flex-col justify-center gap-5">
-                  <div className="text-[10.5px] font-extrabold tracking-[0.24em] uppercase text-[#85631A]">{t.trustKicker}</div>
+                  <div className="text-[12px] font-extrabold tracking-[0.24em] uppercase text-[#85631A]">{t.trustKicker}</div>
                   <h2 className="font-display text-2xl sm:text-4xl leading-tight">{t.trustTitle}</h2>
                   <p className="text-[15px] leading-relaxed text-[#5E533C]">{t.trustBody}</p>
                   <div className="flex flex-wrap gap-2.5">
                     {t.trustChips.map((chip) => (
-                      <span key={chip} className="text-[10px] font-extrabold tracking-[0.13em] uppercase text-[#5C430C] bg-[#FBF4DF] border border-[#EADFC2] px-3.5 py-2.5 rounded-full">{chip}</span>
+                      <span key={chip} className="text-[12px] font-extrabold tracking-[0.13em] uppercase text-[#5C430C] bg-[#FBF4DF] border border-[#EADFC2] px-3.5 py-2.5 rounded-full">{chip}</span>
                     ))}
                   </div>
-                  <Link to="/mill" className="inline-flex items-center min-h-[44px] text-[11px] font-extrabold tracking-[0.14em] uppercase self-start hover:text-[#85631A]">
+                  <Link to="/mill" className="inline-flex items-center min-h-[44px] text-[12.5px] font-extrabold tracking-[0.14em] uppercase self-start hover:text-[#85631A]">
                     <span className="border-b-2 border-[#C99A2E] pb-1">{t.trustCta} <Arrow /></span>
                   </Link>
                 </div>
@@ -323,7 +323,7 @@ const DwaarkaPage: React.FC = () => {
 
         {/* Final CTA, made like the foot of the bag: gold, finished with lace */}
         <section className="relative overflow-hidden bg-[linear-gradient(100deg,#F3B021,#FFE36B_38%,#F8C53A_62%,#FFE98A)] text-[#1C1812]">
-          <Ring className="absolute -end-[120px] -bottom-[160px] w-[520px] opacity-25 [--dw-ring:#6B4A00]" />
+          <Ring className="hidden sm:block absolute -end-[120px] -bottom-[160px] w-[520px] opacity-25 [--dw-ring:#6B4A00]" />
           <div className="relative max-w-3xl mx-auto text-center pt-16 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6">
             <h2 className="font-display text-[34px] sm:text-6xl leading-[1.06] tracking-tight mb-5">{t.endTitle}</h2>
             <p className="font-serif text-xl sm:text-2xl leading-relaxed mb-9 max-w-lg mx-auto">{t.endSub}</p>
@@ -332,12 +332,12 @@ const DwaarkaPage: React.FC = () => {
                 href={WHATSAPP_DWAARKA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-[#071210] text-white px-8 py-5 rounded-full text-xs font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-1"
+                className="inline-flex items-center gap-2.5 bg-[#071210] text-white px-8 py-5 rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-1"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 {t.endCta}
               </a>
-              <a href={COMPANY_TEL_HREF} className="inline-flex items-center gap-2.5 border-[1.5px] border-[#1C1812]/50 px-8 py-5 rounded-full text-xs font-extrabold tracking-[0.12em] uppercase transition-colors duration-300 hover:bg-[#1C1812]/10">
+              <a href={COMPANY_TEL_HREF} className="inline-flex items-center gap-2.5 border-[1.5px] border-[#1C1812]/50 px-8 py-5 rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-colors duration-300 hover:bg-[#1C1812]/10">
                 <span dir="ltr">{COMPANY_CONTACT_PHONE}</span>
               </a>
             </div>
@@ -353,18 +353,18 @@ const DwaarkaPage: React.FC = () => {
             <p className="font-serif text-lg leading-relaxed">Dwaarka is a brand of Vagdevi Food Products Private Limited — milled at Yadgarpally, Miryalaguda, Telangana.</p>
           </div>
           <div className="flex flex-col gap-2.5">
-            <div className="text-[10px] font-extrabold tracking-[0.2em] uppercase text-[#F6CF63] mb-1">Trade enquiries</div>
+            <div className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-[#F6CF63] mb-1">Trade enquiries</div>
             <a href={WHATSAPP_DWAARKA_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm text-white font-semibold hover:text-[#F6CF63]">WhatsApp · {COMPANY_CONTACT_PHONE}</a>
             <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className="inline-flex items-center min-h-[44px] text-[13.5px] hover:text-[#F6CF63]">{COMPANY_CONTACT_EMAIL}</a>
           </div>
           <div className="flex flex-col gap-2.5">
-            <div className="text-[10px] font-extrabold tracking-[0.2em] uppercase text-[#F6CF63] mb-1">Compliance</div>
+            <div className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-[#F6CF63] mb-1">Compliance</div>
             <span className="text-[12.5px]">FSSAI 13618008000475</span>
             <span className="text-[12.5px]">ISO 22000:2018</span>
             <Link to="/" className="inline-flex items-center min-h-[44px] text-[12.5px] text-[#F6CF63] font-semibold hover:text-white">The mill behind Dwaarka <Arrow /></Link>
           </div>
         </div>
-        <div className="max-w-[1300px] mx-auto mt-[34px] border-t border-white/10 pt-[22px] flex flex-wrap gap-3.5 justify-between text-[11.5px] text-white/60">
+        <div className="max-w-[1300px] mx-auto mt-[34px] border-t border-white/10 pt-[22px] flex flex-wrap gap-3.5 justify-between text-[13px] text-white/60">
           <span>© {new Date().getFullYear()} {COMPANY_NAME}.</span>
           <span>Love in every bite.</span>
         </div>

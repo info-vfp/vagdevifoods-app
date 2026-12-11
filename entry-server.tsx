@@ -29,12 +29,18 @@ export { FAQ_ITEMS } from './content/faq';
  * Metadata tags come back embedded in this markup rather than as a separate head string:
  * React hoists <title>/<meta>/<link> into <head> on the client, but a server render leaves
  * them in the stream. The prerender script lifts them into <head> so the two agree.
+ *
+ * `progressiveChunkSize: Infinity` keeps every page body in place. Left at React's default,
+ * any page over about 12 KB was written as an empty placeholder in <main>, with the real
+ * content in a `<div hidden>` at the end of the body and an inline script to swap it in.
+ * Browsers coped, but a crawler that does not run JavaScript saw the whole page as hidden.
  */
 export async function render(url: string): Promise<string> {
   const { prelude } = await prerenderToNodeStream(
     <StaticRouter location={url}>
       <AppRoutes />
-    </StaticRouter>
+    </StaticRouter>,
+    { progressiveChunkSize: Infinity },
   );
 
   const chunks: Buffer[] = [];

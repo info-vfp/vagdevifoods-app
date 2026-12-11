@@ -22,7 +22,7 @@ const NotFoundPage: React.FC = () => {
       <div>
         <h1 className={`${H1} mb-5`}>This plate’s empty</h1>
         <p className={`${LEAD} max-w-[42ch] mb-8`}>The page you were after has moved, or was never here. Try one of these, or just ask us.</p>
-        <nav aria-label={t.explore} className="flex flex-wrap gap-3">
+        <nav aria-label="Pages" className="flex flex-wrap gap-3">
           {NAV_LINKS.map((link) => <Link key={link.path} to={link.path} className={BTN_QUIET}>{t[link.labelKey]}</Link>)}
           <a href={WHATSAPP_HELLO_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.ctaWhatsapp}</a>
         </nav>

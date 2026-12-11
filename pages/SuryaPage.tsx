@@ -53,7 +53,7 @@ const SuryaPage: React.FC = () => {
           <Link
             to="/"
             aria-label="Back to Vagdevi Foods"
-            className="inline-flex items-center gap-2 min-h-[44px] min-w-[44px] text-[11px] font-bold tracking-[0.14em] uppercase text-[#8A6675] hover:text-[#C4136F] transition-colors flex-shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] min-w-[44px] text-[12.5px] font-bold tracking-[0.14em] uppercase text-[#8A6675] hover:text-[#C4136F] transition-colors flex-shrink-0"
           >
             <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span>
             <span className="hidden sm:inline">Vagdevi Foods</span>
@@ -71,7 +71,7 @@ const SuryaPage: React.FC = () => {
               href={WA_DEALER_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 bg-[#C4136F] hover:bg-brand-whatsapp text-white px-[18px] py-3 rounded-full text-[11px] font-extrabold tracking-[0.11em] uppercase transition-colors duration-300"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#C4136F] hover:bg-brand-whatsapp text-white px-[18px] py-3 rounded-full text-[12.5px] font-extrabold tracking-[0.11em] uppercase transition-colors duration-300"
             >
               {t.navCta}
             </a>
@@ -95,7 +95,7 @@ const SuryaPage: React.FC = () => {
             <div>
               <div className="inline-flex items-center gap-2.5 bg-white/[.16] border border-white/30 px-4 py-2.5 rounded-full mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FFE08A]" />
-                <span className="text-[10px] font-extrabold tracking-[0.2em] uppercase text-white">{t.badge}</span>
+                <span className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-white">{t.badge}</span>
               </div>
               <h1 className="font-display text-[42px] sm:text-7xl lg:text-[88px] leading-[.98] tracking-tight text-white mb-5">
                 {t.heroA}<br /><span className="italic font-medium text-[#FFE08A]">{t.heroB}</span>
@@ -111,7 +111,7 @@ const SuryaPage: React.FC = () => {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setHero(key)}
-                      className={`cursor-pointer flex items-center gap-2.5 px-5 py-3 ps-4 rounded-full text-xs font-extrabold tracking-wide transition-all duration-300 border-[1.5px] ${active ? 'bg-white text-[#2A0F1E] border-white' : 'bg-white/10 text-white border-white/30'
+                      className={`cursor-pointer flex items-center gap-2.5 px-5 py-3 ps-4 rounded-full text-[13px] font-extrabold tracking-wide transition-all duration-300 border-[1.5px] ${active ? 'bg-white text-[#2A0F1E] border-white' : 'bg-white/10 text-white border-white/30'
                         }`}
                     >
                       <span className="w-[18px] h-[18px] rounded-full border-2 border-white/85 flex-shrink-0" style={{ background: key === 'pink' ? '#E4187C' : '#1A1A1A' }} />
@@ -126,7 +126,7 @@ const SuryaPage: React.FC = () => {
                   href={WA_HERO_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-white px-8 py-[19px] rounded-full text-xs font-extrabold tracking-[0.12em] uppercase shadow-[0_16px_34px_-14px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1"
+                  className="inline-flex items-center gap-2.5 bg-white px-8 py-[19px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase shadow-[0_16px_34px_-14px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1"
                   style={{ color: heroTheme.ink }}
                 >
                   <WhatsAppIcon className="w-4 h-4" />
@@ -135,9 +135,9 @@ const SuryaPage: React.FC = () => {
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-baseline gap-1.5 text-white">
                     <span className="font-display text-[34px] font-bold leading-none">{inr(SURYA_PRICES.perKg)}</span>
-                    <span className="text-xs font-bold tracking-wider uppercase opacity-80">/ kg</span>
+                    <span className="text-[13px] font-bold tracking-wider uppercase opacity-80">/ kg</span>
                   </div>
-                  <span className="text-[10.5px] font-semibold tracking-wider uppercase text-white/65">{inr(SURYA_PRICES.bag26)} / 26 {t.kg} · {inr(SURYA_PRICES.bag30)} / 30 {t.kg}</span>
+                  <span className="text-[12px] font-semibold tracking-wider uppercase text-white/65">{inr(SURYA_PRICES.bag26)} / 26 {t.kg} · {inr(SURYA_PRICES.bag30)} / 30 {t.kg}</span>
                 </div>
               </div>
 
@@ -145,7 +145,7 @@ const SuryaPage: React.FC = () => {
                 {heroFacts.map((f) => (
                   <div key={f.l} className="px-3.5 py-[18px] transition-colors duration-700" style={{ background: heroTheme.solid }}>
                     <div className="font-display text-[23px] text-[#FFE08A] leading-none mb-1.5">{f.n}</div>
-                    <div className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-white/85 leading-snug">{f.l}</div>
+                    <div className="text-[12px] font-bold tracking-[0.14em] uppercase text-white/85 leading-snug">{f.l}</div>
                   </div>
                 ))}
               </div>
@@ -172,7 +172,7 @@ const SuryaPage: React.FC = () => {
           <div className="relative border-t border-white/20 bg-black/[.14] overflow-hidden py-3.5">
             <div className="flex w-max animate-[sr-marquee_32s_linear_infinite]">
               {[...SURYA_TICKER, ...SURYA_TICKER].map((w, i) => (
-                <span key={i} className="inline-flex items-center gap-[22px] px-[22px] text-[10.5px] font-extrabold tracking-[0.22em] uppercase text-white/60 whitespace-nowrap">
+                <span key={i} className="inline-flex items-center gap-[22px] px-[22px] text-[12px] font-extrabold tracking-[0.22em] uppercase text-white/60 whitespace-nowrap">
                   {w}<span className="w-1 h-1 rounded-full bg-[#FFE08A]" />
                 </span>
               ))}
@@ -184,7 +184,7 @@ const SuryaPage: React.FC = () => {
         <section className="bg-[#FFF8FB] py-14 sm:py-24 px-4 sm:px-6">
           <div className="max-w-[1300px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-[10.5px] font-extrabold tracking-[0.26em] uppercase text-[#C4136F] mb-4">{t.pickKicker}</div>
+              <div className="text-[12px] font-extrabold tracking-[0.26em] uppercase text-[#C4136F] mb-4">{t.pickKicker}</div>
               <h2 className="font-display text-[32px] sm:text-5xl leading-[1.04] tracking-tight text-[#2A0F1E] mb-[18px]">{t.pickTitle}</h2>
               <p className="font-serif text-xl leading-relaxed text-[#7A566A]">{t.pickSub}</p>
             </div>
@@ -196,14 +196,14 @@ const SuryaPage: React.FC = () => {
                   <div className="relative px-9 pt-9 flex justify-between items-start gap-4">
                     <div>
                       <div className="inline-flex items-center gap-2 bg-white/[.16] border border-white/[.26] px-3.5 py-1.5 rounded-full mb-[18px]">
-                        <span className="text-[10.5px] font-extrabold tracking-[0.18em] uppercase text-white">{s.tag}</span>
+                        <span className="text-[12px] font-extrabold tracking-[0.18em] uppercase text-white">{s.tag}</span>
                       </div>
                       <h3 className="font-display text-[30px] sm:text-4xl leading-[1.02] text-white mb-2">{s.name}</h3>
-                      <div className="text-[11px] font-bold tracking-[0.16em] uppercase" style={{ color: s.accent }}>{s.variety}</div>
+                      <div className="text-[12.5px] font-bold tracking-[0.16em] uppercase" style={{ color: s.accent }}>{s.variety}</div>
                     </div>
                     <div className="text-end flex-shrink-0">
                       <div className="font-display text-3xl text-white leading-none">{inr(SURYA_PRICES.bag26)}</div>
-                      <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-white/60 mt-1.5">26 kg bag</div>
+                      <div className="text-[12px] font-bold tracking-[0.12em] uppercase text-white/60 mt-1.5">26 kg bag</div>
                     </div>
                   </div>
 
@@ -216,7 +216,7 @@ const SuryaPage: React.FC = () => {
                     <div className="grid grid-cols-2 gap-px bg-white/20">
                       {s.specs.map((sp) => (
                         <div key={sp.k} className="px-4 py-3.5" style={{ background: s.key === 'pink' ? '#B00E5C' : '#1E1E1E' }}>
-                          <div className="text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-white/85 mb-1.5">{sp.k}</div>
+                          <div className="text-[12px] font-extrabold tracking-[0.16em] uppercase text-white/85 mb-1.5">{sp.k}</div>
                           <div className="text-[13.5px] font-semibold text-white leading-snug">{sp.v}</div>
                         </div>
                       ))}
@@ -225,7 +225,7 @@ const SuryaPage: React.FC = () => {
                       href={buildWhatsAppLink(`Hello, I'd like to order Surya ${s.short} (${s.variety}).\n• Pack size (10 / 26 / 30 kg): \n• Quantity: \n• Delivery city: `)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2.5 bg-white px-6 py-4 rounded-full text-[11.5px] font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-0.5"
+                      className="inline-flex items-center justify-center gap-2.5 bg-white px-6 py-4 rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-0.5"
                       style={{ color: s.ink }}
                     >
                       {t.orderOn} {s.short} <Arrow />
@@ -243,7 +243,7 @@ const SuryaPage: React.FC = () => {
           <div className="relative max-w-[1300px] mx-auto">
             <div className="grid lg:grid-cols-[1fr_.8fr] gap-11 items-end mb-11">
               <div>
-                <div className="text-[10.5px] font-extrabold tracking-[0.26em] uppercase text-[#F7A8CE] mb-4">{t.cookKicker}</div>
+                <div className="text-[12px] font-extrabold tracking-[0.26em] uppercase text-[#F7A8CE] mb-4">{t.cookKicker}</div>
                 <h2 className="font-display text-[30px] sm:text-5xl leading-[1.05] tracking-tight">{t.cookTitle}</h2>
               </div>
               <p className="font-serif text-xl leading-relaxed text-white/70">{t.cookSub}</p>
@@ -259,7 +259,7 @@ const SuryaPage: React.FC = () => {
                     aria-pressed={active}
                     aria-controls={`cook-${m.key}`}
                     onClick={() => setMethodKey(m.key)}
-                    className={`cursor-pointer flex-shrink-0 snap-start px-5 min-h-[44px] rounded-full text-[11px] font-extrabold tracking-[0.13em] uppercase transition-all duration-300 border ${active ? 'bg-white text-[#2A0F1E] border-white' : 'bg-white/[.06] text-white/80 border-white/[.24]'
+                    className={`cursor-pointer flex-shrink-0 snap-start px-5 min-h-[44px] rounded-full text-[12.5px] font-extrabold tracking-[0.13em] uppercase transition-all duration-300 border ${active ? 'bg-white text-[#2A0F1E] border-white' : 'bg-white/[.06] text-white/80 border-white/[.24]'
                       }`}
                   >
                     {m.label}
@@ -283,13 +283,13 @@ const SuryaPage: React.FC = () => {
                     {method.dials.map((d) => (
                       <div key={d.k} className="bg-[#2A0F1E] px-4 py-5">
                         <div className="font-display text-2xl text-[#FFE08A] leading-none mb-2">{d.v}</div>
-                        <div className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-white/55 leading-snug">{d.k}</div>
+                        <div className="text-[12px] font-bold tracking-[0.14em] uppercase text-white/55 leading-snug">{d.k}</div>
                       </div>
                     ))}
                   </div>
                   <div className="flex items-center gap-3 pt-1">
                     <span className="w-[34px] h-px bg-[#F7A8CE]" />
-                    <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#F7A8CE]">{method.pack}</span>
+                    <span className="text-[12.5px] font-bold tracking-[0.14em] uppercase text-[#F7A8CE]">{method.pack}</span>
                   </div>
                 </div>
                 <div className="p-8 sm:p-10 flex flex-col gap-0.5">
@@ -302,7 +302,7 @@ const SuryaPage: React.FC = () => {
                       </div>
                     </div>
                   ))}
-                  <p className="text-xs text-white/60 italic mt-4">{t.cookFoot}</p>
+                  <p className="text-[13px] text-white/60 italic mt-4">{t.cookFoot}</p>
                 </div>
               </div>
               </div>
@@ -315,7 +315,7 @@ const SuryaPage: React.FC = () => {
           <div className="max-w-[1300px] mx-auto">
             <div className="grid lg:grid-cols-[1fr_.78fr] gap-11 items-end mb-11">
               <div>
-                <div className="text-[10.5px] font-extrabold tracking-[0.26em] uppercase text-[#C4136F] mb-4">{t.rangeKicker}</div>
+                <div className="text-[12px] font-extrabold tracking-[0.26em] uppercase text-[#C4136F] mb-4">{t.rangeKicker}</div>
                 <h2 className="font-display text-[30px] sm:text-5xl leading-[1.05] tracking-tight text-[#2A0F1E]">{t.rangeTitle}</h2>
               </div>
               <p className="font-serif text-xl leading-relaxed text-[#7A566A]">{t.rangeSub}</p>
@@ -328,11 +328,11 @@ const SuryaPage: React.FC = () => {
                     <span className="w-[34px] h-[34px] rounded-full flex-shrink-0 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.5)]" style={{ background: c.hex }} />
                     <div>
                       <div className="font-display text-xl text-[#2A0F1E] leading-tight">{c.name}</div>
-                      <div className="text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-[#C4136F] mt-1">{c.variety}</div>
+                      <div className="text-[12px] font-extrabold tracking-[0.16em] uppercase text-[#C4136F] mt-1">{c.variety}</div>
                     </div>
                   </div>
                   <p className="text-[13.5px] leading-relaxed text-[#7A566A] font-light">{c.d}</p>
-                  <div className="mt-auto text-[10px] font-bold tracking-[0.14em] uppercase text-[#8A6B79]">{c.sizes}</div>
+                  <div className="mt-auto text-[12px] font-bold tracking-[0.14em] uppercase text-[#8A6B79]">{c.sizes}</div>
                 </div>
               ))}
             </div>
@@ -347,15 +347,15 @@ const SuryaPage: React.FC = () => {
                 <Img src="images/shoot/silos.webp" sizes="(min-width: 1024px) 52vw, 100vw" alt="The Vagdevi mill at Yadgarpally, Miryalaguda" className="w-full h-full object-cover object-[center_60%]" />
               </div>
               <div className="p-8 sm:p-11 flex flex-col justify-center gap-5">
-                <div className="text-[10.5px] font-extrabold tracking-[0.24em] uppercase text-[#C4136F]">{t.trustKicker}</div>
+                <div className="text-[12px] font-extrabold tracking-[0.24em] uppercase text-[#C4136F]">{t.trustKicker}</div>
                 <h2 className="font-display text-2xl sm:text-4xl leading-tight text-[#2A0F1E]">{t.trustTitle}</h2>
                 <p className="text-[15px] leading-relaxed text-[#5C3B4C] font-light">{t.trustBody}</p>
                 <div className="flex flex-wrap gap-2.5">
                   {t.trustChips.map((chip) => (
-                    <span key={chip} className="text-[10px] font-extrabold tracking-[0.13em] uppercase text-[#7C0740] bg-[#FDF0F6] border border-[#F6DCE8] px-3.5 py-2.5 rounded-full">{chip}</span>
+                    <span key={chip} className="text-[12px] font-extrabold tracking-[0.13em] uppercase text-[#7C0740] bg-[#FDF0F6] border border-[#F6DCE8] px-3.5 py-2.5 rounded-full">{chip}</span>
                   ))}
                 </div>
-                <Link to="/mill" className="inline-flex items-center min-h-[44px] text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#2A0F1E] self-start hover:text-[#C4136F]">
+                <Link to="/mill" className="inline-flex items-center min-h-[44px] text-[12.5px] font-extrabold tracking-[0.14em] uppercase text-[#2A0F1E] self-start hover:text-[#C4136F]">
                   <span className="border-b-2 border-[#C4136F] pb-1">{t.trustCta} <Arrow /></span>
                 </Link>
               </div>
@@ -364,10 +364,10 @@ const SuryaPage: React.FC = () => {
             <div className="grid sm:grid-cols-3 gap-px bg-[#F1E2EA] border border-[#F1E2EA] rounded-2xl overflow-hidden">
               {SURYA_BUYERS.map((b) => (
                 <div key={b.who} className="bg-white px-[34px] py-[38px] flex flex-col gap-4">
-                  <div className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-[#C4136F]">{b.who}</div>
+                  <div className="text-[12px] font-extrabold tracking-[0.18em] uppercase text-[#C4136F]">{b.who}</div>
                   <h3 className="font-display text-2xl leading-tight text-[#2A0F1E]">{b.t}</h3>
                   <p className="text-sm leading-relaxed text-[#7A566A] font-light">{b.d}</p>
-                  <a href={buildWhatsAppLink(b.waMessage)} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center min-h-[44px] text-[11px] font-extrabold tracking-[0.13em] uppercase text-[#C4136F]">
+                  <a href={buildWhatsAppLink(b.waMessage)} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center min-h-[44px] text-[12.5px] font-extrabold tracking-[0.13em] uppercase text-[#C4136F]">
                     {b.cta} <Arrow />
                   </a>
                 </div>
@@ -388,12 +388,12 @@ const SuryaPage: React.FC = () => {
                 href={WA_DEALER_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-white text-[#7C0740] px-8 py-5 rounded-full text-xs font-extrabold tracking-[0.12em] uppercase shadow-[0_16px_34px_-14px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1"
+                className="inline-flex items-center gap-2.5 bg-white text-[#7C0740] px-8 py-5 rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase shadow-[0_16px_34px_-14px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 {t.endCta}
               </a>
-              <a href={COMPANY_TEL_HREF} className="inline-flex items-center gap-2.5 border-[1.5px] border-white/40 text-white px-8 py-5 rounded-full text-xs font-extrabold tracking-[0.12em] uppercase transition-colors duration-300 hover:bg-white/10">
+              <a href={COMPANY_TEL_HREF} className="inline-flex items-center gap-2.5 border-[1.5px] border-white/40 text-white px-8 py-5 rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-colors duration-300 hover:bg-white/10">
                 {COMPANY_CONTACT_PHONE}
               </a>
             </div>
@@ -408,18 +408,18 @@ const SuryaPage: React.FC = () => {
             <p className="font-serif text-lg leading-relaxed text-white/60">Surya is a brand of Vagdevi Food Products Private Limited — milled at Yadgarpally, Miryalaguda, Telangana.</p>
           </div>
           <div className="flex flex-col gap-2.5">
-            <div className="text-[10px] font-extrabold tracking-[0.2em] uppercase text-[#F7A8CE] mb-1">Order &amp; enquiries</div>
+            <div className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-[#F7A8CE] mb-1">Order &amp; enquiries</div>
             <a href={WA_DEALER_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm text-white font-semibold hover:text-[#F7A8CE]">WhatsApp · {COMPANY_CONTACT_PHONE}</a>
             <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className="inline-flex items-center min-h-[44px] text-[13.5px] text-white/70 hover:text-[#F7A8CE]">{COMPANY_CONTACT_EMAIL}</a>
           </div>
           <div className="flex flex-col gap-2.5">
-            <div className="text-[10px] font-extrabold tracking-[0.2em] uppercase text-[#F7A8CE] mb-1">Compliance</div>
+            <div className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-[#F7A8CE] mb-1">Compliance</div>
             <span className="text-[12.5px]">FSSAI 13618008000475</span>
             <span className="text-[12.5px]">ISO 22000:2018</span>
             <Link to="/" className="inline-flex items-center min-h-[44px] text-[12.5px] text-[#F7A8CE] font-semibold hover:text-white">The mill behind Surya <Arrow /></Link>
           </div>
         </div>
-        <div className="max-w-[1300px] mx-auto mt-[34px] border-t border-white/10 pt-[22px] flex flex-wrap gap-3.5 justify-between text-[11.5px] text-white/55">
+        <div className="max-w-[1300px] mx-auto mt-[34px] border-t border-white/10 pt-[22px] flex flex-wrap gap-3.5 justify-between text-[13px] text-white/55">
           <span>© {new Date().getFullYear()} {COMPANY_NAME}.</span>
           <span>Love in every bite.</span>
         </div>

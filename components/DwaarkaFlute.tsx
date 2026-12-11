@@ -104,7 +104,7 @@ const DwaarkaFlute: React.FC<{ playLabel: string }> = ({ playLabel }) => {
       <button
         type="button"
         onClick={playTune}
-        className="inline-flex items-center gap-3 bg-[#F6CF63] text-[#071210] hover:bg-white px-7 min-h-[52px] rounded-full text-xs font-extrabold tracking-[0.12em] uppercase transition-colors duration-300"
+        className="inline-flex items-center gap-3 bg-[#F6CF63] text-[#071210] hover:bg-white px-7 min-h-[52px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-colors duration-300"
       >
         <svg viewBox="0 0 12 14" aria-hidden="true" className="w-3 h-3.5 fill-current"><path d="M0 0l12 7-12 7z" /></svg>
         {playLabel}

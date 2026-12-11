@@ -9,7 +9,7 @@ import BrandDoors from '../components/BrandDoors';
 import FaqSection from '../components/FaqSection';
 import { BTN_CHAT, BTN_MAIN, BTN_QUIET, H2, LEAD, LINK, Muggu, Print, Wall, WRAP } from '../components/Warm';
 import {
-  COMPANY_CONTACT_PHONE, COMPANY_TEL_HREF, WHATSAPP_FIND_SHOP_LINK, WHATSAPP_HELLO_LINK, WHATSAPP_MILL_VISIT_LINK,
+  WHATSAPP_FIND_SHOP_LINK, WHATSAPP_HELLO_LINK, WHATSAPP_MILL_VISIT_LINK, GOOGLE_MAPS_SHARE_URL,
   WHATSAPP_STOCKIST_LINK,
 } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
@@ -192,7 +192,7 @@ const HomePage: React.FC = () => {
               <p className={`relative ${LEAD} !text-brand-dark mb-8`}>{t.visitSub}</p>
               <div className="relative flex flex-wrap gap-3">
                 <a href={WHATSAPP_MILL_VISIT_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.visitCta}</a>
-                <a href={COMPANY_TEL_HREF} className={BTN_QUIET}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
+                <a href={GOOGLE_MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer" className={BTN_QUIET}>Get directions</a>
               </div>
             </div>
           </div>

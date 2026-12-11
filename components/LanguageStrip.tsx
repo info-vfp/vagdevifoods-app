@@ -32,7 +32,7 @@ const LanguageStrip: React.FC<LanguageStripProps> = ({
   const { lang, setLang } = useLanguage();
 
   return (
-    <div className={`lg:hidden ${className}`}>
+    <nav aria-label="Languages" className={`lg:hidden ${className}`}>
       {/* `group` labels the row for screen readers; the buttons alone would read as six
           unrelated words.
 
@@ -62,7 +62,7 @@ const LanguageStrip: React.FC<LanguageStripProps> = ({
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 };
 
