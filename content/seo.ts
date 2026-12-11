@@ -150,6 +150,17 @@ export const ROUTES: RouteMeta[] = [
     image: '/og/dwaarka.jpg',
     imageAlt: 'Dwaarka premium JSR raw rice — black and pink 26 kg bags',
   },
+  {
+    path: '/festival',
+    title: 'Surya Festival Rice — JSR & HMT for Big Days | Vagdevi Foods',
+    label: 'Festival Rice',
+    description:
+      'Surya Festival rice for weddings and festivals: JSR Lachkari Kolam and HMT in 26 kg bags, milled in Miryalaguda, Telangana. Work out how much rice your feast needs.',
+    type: 'CollectionPage',
+    lastModified: '2026-12-12',
+    image: '/og/festival.jpg',
+    imageAlt: 'Surya Festival rice, pink JSR and black HMT 26 kg bags',
+  },
 ];
 
 /** All canonical paths, used by the prerender and sitemap scripts. */

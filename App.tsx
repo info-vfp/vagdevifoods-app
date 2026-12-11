@@ -25,6 +25,7 @@ const BusinessPage = lazy(() => import('./pages/BusinessPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const SuryaPage = lazy(() => import('./pages/SuryaPage'));
 const DwaarkaPage = lazy(() => import('./pages/DwaarkaPage'));
+const FestivalPage = lazy(() => import('./pages/FestivalPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 /**
@@ -105,6 +106,14 @@ export const AppRoutes: React.FC = () => (
         element={
           <Suspense fallback={<RouteFallback />}>
             <DwaarkaPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/festival"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <FestivalPage />
           </Suspense>
         }
       />

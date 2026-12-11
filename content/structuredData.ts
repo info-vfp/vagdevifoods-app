@@ -34,6 +34,7 @@ import {
 } from '../constants';
 import { SITE_URL, SITE_NAME, SITE_LOCALE, absoluteUrl, getRouteMeta } from './seo';
 import type { FaqItem } from './faq';
+import { FESTIVAL_PACKS } from './festivalContent';
 import { DWAARKA_PACKS, DWAARKA_SPECS, DWAARKA_VARIETY } from './dwaarkaContent';
 import type { CookMethod, SuryaSku } from './suryaContent';
 
@@ -96,7 +97,7 @@ export const organizationSchema = () => ({
   },
   image: [absoluteUrl('/images/mill/gate_sign.webp'), absoluteUrl('/images/mill/plant_silos.webp')],
   description:
-    'ISO 22000:2018 certified rice mill and APEDA-registered exporter at Yadgarpally, Miryalaguda, Telangana. Mills, packs and exports JSR, HMT and RNR rice — steam and double boiled — for bulk, private-label and export buyers, and under its own Surya and Dwaarka brands.',
+    'ISO 22000:2018 certified rice mill and APEDA-registered exporter at Yadgarpally, Miryalaguda, Telangana. Mills, packs and exports JSR, HMT and RNR rice — steam and double boiled — for bulk, private-label and export buyers, and under its own Surya, Dwaarka and Festival brands.',
   slogan: 'Milled where the paddy is grown.',
   foundingDate: '2017-09-15',
   address: POSTAL_ADDRESS,
@@ -318,6 +319,26 @@ export const dwaarkaProductSchema = () => ({
   countryOfOrigin: { '@type': 'Country', name: 'India' },
   additionalProperty: DWAARKA_SPECS.map((s) => ({ '@type': 'PropertyValue', name: s.k, value: s.v })),
 });
+
+/**
+ * Surya Festival, one Product per bag. No Offer, for the same reason as Dwaarka: the page quotes
+ * no price. (A ProductGroup would need a price on every variant.)
+ */
+export const festivalProductSchemas = () =>
+  FESTIVAL_PACKS.map((p) => ({
+    '@type': 'Product',
+    '@id': `${absoluteUrl('/festival')}#${p.key}`,
+    name: `${p.name}, ${p.variety} rice, 26 kg`,
+    description: p.good,
+    image: absoluteUrl(`/${p.img}`),
+    url: absoluteUrl('/festival'),
+    category: 'Rice',
+    brand: { '@id': brandId('Festival') },
+    manufacturer: { '@id': ORGANISATION_ID },
+    countryOfOrigin: { '@type': 'Country', name: 'India' },
+    size: '26 kg',
+    weight: { '@type': 'QuantitativeValue', value: 26, unitCode: 'KGM' },
+  }));
 
 /** The Surya cooking guides, step by step. */
 export const cookingHowToSchemas = (methods: CookMethod[]) =>
