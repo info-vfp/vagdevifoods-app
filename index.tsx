@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
+import App, { preloadRoute } from './App';
 import './index.css';
 
 const rootElement = document.getElementById('root');
@@ -21,17 +21,22 @@ document.querySelectorAll('[data-prerendered-meta]').forEach((el) => el.remove()
 // Routes are pre-rendered to static HTML at build time, so in production there is already
 // markup here to attach to. Fall back to a fresh render when there isn't — which happens
 // on the dev server, and for any route that was not pre-rendered.
-if (rootElement.hasChildNodes()) {
-  ReactDOM.hydrateRoot(
-    rootElement,
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
-} else {
-  ReactDOM.createRoot(rootElement).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
-}
+// Hydrate only once the page's own code is here; see preloadRoute in App.tsx.
+const start = () => {
+  if (rootElement.hasChildNodes()) {
+    ReactDOM.hydrateRoot(
+      rootElement,
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    );
+  } else {
+    ReactDOM.createRoot(rootElement).render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    );
+  }
+};
+
+preloadRoute(window.location.pathname).then(start, start);

@@ -137,13 +137,14 @@ export interface BagRenderer {
   dispose: () => void;
 }
 
-const loadImage = (src: string) =>
-  new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
+// decode() unpacks the image off the main thread. Handing a not-yet-decoded image to
+// texImage2D made the browser decode it there and then, which held a slow phone for seconds.
+const loadImage = async (src: string) => {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  return img;
+};
 
 /** The bag's front, back and wrinkles. Separate from the renderer, which must not be created
  *  for a component that has gone away while these were downloading. */

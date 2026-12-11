@@ -1,4 +1,4 @@
-import React, { useEffect, lazy, Suspense } from 'react';
+import React, { useEffect, lazy, Suspense, type ComponentType } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -12,21 +12,43 @@ import { WHATSAPP_BULK_QUOTE_LINK } from './constants';
 // someone landing on the home page was paying for the contact form's EmailJS client and the
 // whole Surya microsite before they had read a word.
 //
-// There is no visible loading state on first paint: the HTML is pre-rendered, and React
-// keeps that server markup on screen while the route's chunk arrives rather than swapping in
-// a fallback. Only a later in-app navigation can suspend, and by then the chunk is usually
-// already cached. entry-server.tsx has to use the static prerender API for this to hold —
-// see the note there.
-const HomePage = lazy(() => import('./pages/HomePage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const MillPage = lazy(() => import('./pages/MillPage'));
-const ProductsPage = lazy(() => import('./pages/ProductsPage'));
-const BusinessPage = lazy(() => import('./pages/BusinessPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const SuryaPage = lazy(() => import('./pages/SuryaPage'));
-const DwaarkaPage = lazy(() => import('./pages/DwaarkaPage'));
-const FestivalPage = lazy(() => import('./pages/FestivalPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+// The page being opened is loaded *before* React starts (see preloadRoute and index.tsx).
+// If React hydrates while the page's chunk is still on its way, the page waits behind its
+// Suspense boundary, and the first state update anywhere above it (the saved language being
+// restored, for one) makes React throw the pre-rendered page away and show the fallback until
+// the chunk lands. That blanked the page and jumped the footer twice on every load (CLS 0.44).
+// With the chunk already loaded, a page renders without suspending, and hydration keeps the
+// server markup. In-app navigations still load lazily.
+type Page = ComponentType & { preload: () => Promise<void> };
+
+const lazyPage = (load: () => Promise<{ default: ComponentType }>): Page => {
+  let Loaded: ComponentType | null = null;
+  const remember = () => load().then((m) => { Loaded = m.default; return m; });
+  const Lazy = lazy(remember);
+  return Object.assign(() => (Loaded ? <Loaded /> : <Lazy />), {
+    preload: () => remember().then(() => undefined),
+  });
+};
+
+const HomePage = lazyPage(() => import('./pages/HomePage'));
+const AboutPage = lazyPage(() => import('./pages/AboutPage'));
+const MillPage = lazyPage(() => import('./pages/MillPage'));
+const ProductsPage = lazyPage(() => import('./pages/ProductsPage'));
+const BusinessPage = lazyPage(() => import('./pages/BusinessPage'));
+const ContactPage = lazyPage(() => import('./pages/ContactPage'));
+const SuryaPage = lazyPage(() => import('./pages/SuryaPage'));
+const DwaarkaPage = lazyPage(() => import('./pages/DwaarkaPage'));
+const FestivalPage = lazyPage(() => import('./pages/FestivalPage'));
+const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'));
+
+const PAGES: Record<string, Page> = {
+  '/': HomePage, '/about': AboutPage, '/mill': MillPage, '/products': ProductsPage, '/business': BusinessPage,
+  '/contact': ContactPage, '/surya': SuryaPage, '/dwaarka': DwaarkaPage, '/festival': FestivalPage,
+};
+
+/** Loads the code for the page at `pathname`, so React can hydrate it without suspending. */
+export const preloadRoute = (pathname: string) =>
+  (PAGES[pathname.replace(/\/+$/, '') || '/'] ?? NotFoundPage).preload();
 
 /**
  * Resets scroll on navigation — or, for a link like /products#brands, scrolls to that

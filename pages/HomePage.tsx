@@ -109,7 +109,7 @@ const HomePage: React.FC = () => {
           </ScrollReveal>
         </div>
         {/* scroll-ps matches the padding: without it, snapping scrolls the padding out of view. */}
-        <ol className="flex xl:grid xl:grid-cols-5 xl:max-w-[1240px] xl:mx-auto gap-5 sm:gap-6 overflow-x-auto xl:overflow-visible no-scrollbar snap-x snap-mandatory px-5 sm:px-8 scroll-ps-5 sm:scroll-ps-8 pb-2">
+        <ol tabIndex={0} aria-label={t.storyTitle} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-jaju flex xl:grid xl:grid-cols-5 xl:max-w-[1240px] xl:mx-auto gap-5 sm:gap-6 overflow-x-auto xl:overflow-visible no-scrollbar snap-x snap-mandatory px-5 sm:px-8 scroll-ps-5 sm:scroll-ps-8 pb-2">
           {STORY.map((s, i) => (
             <li key={s.src} className={`snap-start flex-shrink-0 w-[74vw] sm:w-[300px] xl:w-auto ${i % 2 ? 'xl:mt-12' : ''}`}>
               <div className="rounded-[28px] overflow-hidden aspect-[3/4] mb-5">

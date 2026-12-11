@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 
 // Odia ('or') was offered for a while and has been withdrawn. A visitor who had picked it still
 // has 'or' in localStorage; isLangCode rejects it, so they fall back to English cleanly.
@@ -98,10 +98,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.dir = RTL_LANGUAGES.has(lang) ? 'rtl' : 'ltr';
   }, [lang]);
 
-  const setLang = (next: LangCode) => setLangState(next);
+  // Memoised so that only a real change of language re-renders the page. A new object on
+  // every render meant even the `hydrated` flag flipping updated every consumer.
+  const value = useMemo(() => ({ lang, setLang: setLangState }), [lang]);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

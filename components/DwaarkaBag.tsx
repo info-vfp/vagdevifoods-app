@@ -147,14 +147,17 @@ const DwaarkaBag: React.FC<DwaarkaBagProps> = ({ colour, face, onFace }) => {
 
     // Half a megabyte of artwork is not worth it to someone who has asked to save data.
     const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (!connection?.saveData) loadBagArt()
+    // Wait for the page to settle first; the photograph stands in until then.
+    const idle = (fn: () => void) =>
+      typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200);
+    if (!connection?.saveData) idle(() => loadBagArt()
       .then((art) => {
         if (gone) return;
         bag = createBagRenderer(canvas, art);
         size();
         setReady(true);
       })
-      .catch(() => { /* No WebGL2, or the artwork did not arrive: the photograph stays. */ });
+      .catch(() => { /* No WebGL2, or the artwork did not arrive: the photograph stays. */ }));
 
     return () => {
       gone = true;
