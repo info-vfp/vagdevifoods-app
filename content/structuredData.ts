@@ -224,40 +224,52 @@ export const breadcrumbSchema = (path: string) => {
   };
 };
 
-/** One Product per rice variety, built from the data already rendered on /products. */
-export const productSchemas = () =>
-  RICE_VARIETIES_DATA.map((v) => ({
-    '@type': 'Product',
-    '@id': `${absoluteUrl('/products')}#${v.name.toLowerCase()}`,
-    name: `${v.name} rice (${v.altName})`,
-    description: v.description,
-    image: absoluteUrl(`/${v.imageUrl}`),
-    url: absoluteUrl('/products'),
-    category: 'Rice',
-    manufacturer: { '@id': ORGANISATION_ID },
-    countryOfOrigin: { '@type': 'Country', name: 'India' },
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Processing', value: v.types.join(', ') },
-      { '@type': 'PropertyValue', name: 'Pack sizes', value: PACK_SIZES.map((p) => p.kg).join(', ') },
-    ],
-  }));
+/**
+ * Rice we describe but do not price on the page goes in as a plain ItemList, not as Products.
+ * Google requires a Product to carry an offer (with a price), a review or a rating, and flags
+ * every one that does not as an error in Search Console; none of those can honestly be added
+ * where the page quotes no price. The Surya packs, which are priced, stay Products.
+ */
+const itemList = (id: string, name: string, items: { name: string; description: string; image?: string; url: string }[]) => ({
+  '@type': 'ItemList',
+  '@id': id,
+  name,
+  numberOfItems: items.length,
+  itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
+});
 
-/** The two export grades on /business, with the specification table as product properties. */
-export const exportSpecSchemas = () =>
-  ([
-    ['sona', 'Sona Masoori rice — export grade'],
-    ['steam', 'Steam rice — export grade'],
-  ] as const).map(([key, name]) => ({
-    '@type': 'Product',
-    '@id': `${absoluteUrl('/business')}#${key}`,
-    name,
-    description: `Indicative export specification for ${name.split(' —')[0].toLowerCase()} milled at Yadgarpally, Miryalaguda. A signed lab report accompanies every shipment; custom specifications are quoted on request.`,
-    url: absoluteUrl('/business'),
-    category: 'Rice',
-    manufacturer: { '@id': ORGANISATION_ID },
-    countryOfOrigin: { '@type': 'Country', name: 'India' },
-    additionalProperty: EXPORT_SPECS[key].map((row) => ({ '@type': 'PropertyValue', name: row.p, value: row.v })),
-  }));
+/** The rice varieties rendered on /products. */
+export const productSchemas = () => [
+  itemList(
+    `${absoluteUrl('/products')}#varieties`,
+    'Rice varieties milled by Vagdevi Food Products',
+    RICE_VARIETIES_DATA.map((v) => ({
+      name: `${v.name} rice (${v.altName})`,
+      description: `${v.description} Processing: ${v.types.join(', ')}. Pack sizes: ${PACK_SIZES.map((p) => p.kg).join(', ')}.`,
+      image: absoluteUrl(`/${v.imageUrl}`),
+      url: `${absoluteUrl('/products')}#${v.name.toLowerCase()}`,
+    })),
+  ),
+];
+
+/** The two export grades on /business, each with its specification table summarised. */
+export const exportSpecSchemas = () => [
+  itemList(
+    `${absoluteUrl('/business')}#grades`,
+    'Export grades',
+    ([
+      ['sona', 'Sona Masoori rice — export grade'],
+      ['steam', 'Steam rice — export grade'],
+    ] as const).map(([key, name]) => ({
+      name,
+      description:
+        `Indicative export specification for ${name.split(' —')[0].toLowerCase()} milled at Yadgarpally, Miryalaguda: ` +
+        `${EXPORT_SPECS[key].map((row) => `${row.p} ${row.v}`).join('; ')}. ` +
+        'A signed lab report accompanies every shipment; custom specifications are quoted on request.',
+      url: `${absoluteUrl('/business')}#${key}`,
+    })),
+  ),
+];
 
 /**
  * The Surya packs with their published prices. One ProductGroup per pack colour (the grain
@@ -285,6 +297,7 @@ export const suryaProductSchemas = (skus: SuryaSku[]) =>
         '@id': `${groupId}-${kg}kg`,
         sku: `surya-${sku.key}-${kg}kg`,
         name: `${sku.name} ${sku.variety}, ${kg} kg bag`,
+        description: `${sku.name}, ${sku.variety} rice in a ${kg} kg bag. ${sku.pitch}`,
         image: absoluteUrl(`/${sku.img}`),
         size: `${kg} kg`,
         weight: { '@type': 'QuantitativeValue', value: kg, unitCode: 'KGM' },
@@ -302,43 +315,32 @@ export const suryaProductSchemas = (skus: SuryaSku[]) =>
     };
   });
 
-/**
- * Dwaarka rice. No Offer: the page quotes no price, so the structured data must not either.
- * One Product, not two — the pink and black bags hold the same rice.
- */
-export const dwaarkaProductSchema = () => ({
-  '@type': 'Product',
-  '@id': `${absoluteUrl('/dwaarka')}#rice`,
-  name: `Dwaarka premium raw rice — ${DWAARKA_VARIETY}`,
-  description: RICE_BRANDS_DATA.find((b) => b.name === 'Dwaarka')!.description,
-  image: DWAARKA_PACKS.map((p) => absoluteUrl(`/${p.img}`)),
-  url: absoluteUrl('/dwaarka'),
-  category: 'Rice',
-  brand: { '@id': brandId('Dwaarka') },
-  manufacturer: { '@id': ORGANISATION_ID },
-  countryOfOrigin: { '@type': 'Country', name: 'India' },
-  additionalProperty: DWAARKA_SPECS.map((s) => ({ '@type': 'PropertyValue', name: s.k, value: s.v })),
-});
+/** Dwaarka's two bags (the same rice in both), with the specification in the description. */
+export const dwaarkaProductSchema = () =>
+  itemList(
+    `${absoluteUrl('/dwaarka')}#bags`,
+    `Dwaarka premium raw rice — ${DWAARKA_VARIETY}`,
+    DWAARKA_PACKS.map((p) => ({
+      name: `${p.name}, ${DWAARKA_VARIETY}`,
+      description: `${RICE_BRANDS_DATA.find((b) => b.name === 'Dwaarka')!.description} ${DWAARKA_SPECS.map((sp) => `${sp.k}: ${sp.v}`).join('; ')}.`,
+      image: absoluteUrl(`/${p.img}`),
+      url: absoluteUrl('/dwaarka'),
+    })),
+  );
 
-/**
- * Surya Festival, one Product per bag. No Offer, for the same reason as Dwaarka: the page quotes
- * no price. (A ProductGroup would need a price on every variant.)
- */
-export const festivalProductSchemas = () =>
-  FESTIVAL_PACKS.map((p) => ({
-    '@type': 'Product',
-    '@id': `${absoluteUrl('/festival')}#${p.key}`,
-    name: `${p.name}, ${p.variety} rice, 26 kg`,
-    description: p.good,
-    image: absoluteUrl(`/${p.img}`),
-    url: absoluteUrl('/festival'),
-    category: 'Rice',
-    brand: { '@id': brandId('Festival') },
-    manufacturer: { '@id': ORGANISATION_ID },
-    countryOfOrigin: { '@type': 'Country', name: 'India' },
-    size: '26 kg',
-    weight: { '@type': 'QuantitativeValue', value: 26, unitCode: 'KGM' },
-  }));
+/** Surya Festival's two 26 kg bags. */
+export const festivalProductSchemas = () => [
+  itemList(
+    `${absoluteUrl('/festival')}#bags`,
+    'Surya Festival rice',
+    FESTIVAL_PACKS.map((p) => ({
+      name: `${p.name}, ${p.variety} rice, 26 kg`,
+      description: p.good,
+      image: absoluteUrl(`/${p.img}`),
+      url: `${absoluteUrl('/festival')}#${p.key}`,
+    })),
+  ),
+];
 
 /** The Surya cooking guides, step by step. */
 export const cookingHowToSchemas = (methods: CookMethod[]) =>

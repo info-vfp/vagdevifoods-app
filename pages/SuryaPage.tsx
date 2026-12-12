@@ -17,8 +17,8 @@ import {
   buildWhatsAppLink, COMPANY_NAME, COMPANY_CONTACT_EMAIL, COMPANY_CONTACT_PHONE, COMPANY_TEL_HREF, GOOGLE_MAPS_SHARE_URL, SURYA_PRICES, inr,
 } from '../constants';
 import { SURYA_TRANSLATIONS } from '../content/suryaTranslations';
-import { BAG_MARKS, COOK_METHODS, COOK_TIPS, SURYA_BUYERS, SURYA_COLOURS, SURYA_SKUS, type CookMethod } from '../content/suryaContent';
-import { suryaProductSchemas, cookingHowToSchemas } from '../content/structuredData';
+import { BAG_MARKS, COOK_METHODS, COOK_TIPS, SURYA_BUYERS, SURYA_COLOURS, SURYA_FAQ, SURYA_SKUS, type CookMethod } from '../content/suryaContent';
+import { suryaProductSchemas, cookingHowToSchemas, faqSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
 
 type Pack = 'pink' | 'black';
@@ -61,7 +61,7 @@ const SuryaPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF7E8] text-[#3A0A22] font-body">
       <SkipLink target="top" />
-      <SEO schema={[...suryaProductSchemas(SURYA_SKUS), ...cookingHowToSchemas(COOK_METHODS)]} />
+      <SEO schema={[...suryaProductSchemas(SURYA_SKUS), ...cookingHowToSchemas(COOK_METHODS), faqSchema(SURYA_FAQ, '/surya')]} />
 
       <header className="sticky top-0 z-[80] bg-[#FFF7E8]/90 backdrop-blur-sm">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 h-[74px] flex items-center justify-between gap-3">
@@ -89,9 +89,14 @@ const SuryaPage: React.FC = () => {
         <section className={`sr-damask sr-hero relative ${pack === 'black' ? 'is-black' : ''}`}>
           <div className={`${WRAP} relative grid lg:grid-cols-[1.05fr_.95fr] gap-2 lg:gap-10 items-center pt-2 sm:pt-8 lg:pt-12 pb-12 lg:min-h-[calc(100dvh-74px)]`}>
             <div className="relative z-[2] text-white">
-              <p className="text-[17px] sm:text-[18px] font-medium text-[#FFE3A3] mb-4">{t.badge}</p>
-              <h1 className="font-head font-bold text-[54px] sm:text-[78px] lg:text-[92px] leading-[0.98]">
-                {t.heroA}{' '}<br /><span className="text-[#FFC83D]">{t.heroB}</span>
+              {/* The small line is part of the heading, so the page's h1 names what people search for. */}
+              <h1>
+                <span className="block font-body text-[17px] sm:text-[18px] font-medium text-[#FFE3A3] mb-4">
+                  <span lang="en">Surya rice</span> · {t.badge}
+                </span>
+                <span className="block font-head font-bold text-[54px] sm:text-[78px] lg:text-[92px] leading-[0.98]">
+                  {t.heroA}{' '}<br /><span className="text-[#FFC83D]">{t.heroB}</span>
+                </span>
               </h1>
               <p className="text-[19px] sm:text-[22px] leading-relaxed max-w-[40ch] mt-5 mb-7">{t.heroSub}</p>
 
@@ -355,6 +360,27 @@ const SuryaPage: React.FC = () => {
                     </a>
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* What people search for, answered */}
+        <section className="pb-16 sm:pb-24" aria-labelledby="sr-faq">
+          <div className={`${WRAP} !max-w-[900px]`}>
+            <h2 id="sr-faq" className={`${H2} mb-8 sm:mb-10`}>{t.faqTitle}</h2>
+            <div className="flex flex-col gap-3">
+              {SURYA_FAQ.map((f) => (
+                <details key={f.q} className="group bg-white rounded-3xl open:shadow-[0_18px_36px_-30px_rgba(94,10,51,0.6)]">
+                  <summary className="flex items-center justify-between gap-5 px-6 sm:px-8 py-5 min-h-[44px] cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2185B]">
+                    <h3 lang="en" className="font-head font-semibold text-[20px] sm:text-[22px] leading-snug text-[#3A0A22]">{f.q}</h3>
+                    <span aria-hidden="true" className="relative w-[18px] h-[18px] flex-shrink-0 text-[#C2185B] transition-transform duration-300 group-open:rotate-45">
+                      <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-current" />
+                      <span className="absolute inset-y-0 start-1/2 w-[3px] -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-current" />
+                    </span>
+                  </summary>
+                  <p lang="en" className="px-6 sm:px-8 pb-6 text-[18px] leading-relaxed text-[#4A2A38] max-w-[68ch]">{f.a}</p>
+                </details>
               ))}
             </div>
           </div>

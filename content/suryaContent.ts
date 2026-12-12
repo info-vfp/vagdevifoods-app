@@ -1,3 +1,6 @@
+import { SURYA_PRICES, inr } from '../constants';
+import type { FaqItem } from './faq';
+
 export interface SuryaSku {
   key: 'pink' | 'black';
   tag: string;
@@ -192,5 +195,33 @@ export const SURYA_BUYERS: SuryaBuyer[] = [
     img: 'images/shoot/truck_gate.webp', alt: 'A lorry loaded with sacks at the Vagdevi Food Products gate',
     cta: 'Talk about stocking',
     waMessage: "Hello, I'd like to become a Surya dealer.\n• City / territory: \n• Existing business: \n• Monthly volume: ",
+  },
+];
+
+/**
+ * What people search for about Surya, answered on the page. Search Console shows most visits
+ * come from price and "where to buy" searches. Every answer here is rendered on /surya, and the
+ * FAQPage structured data is built from this same array.
+ */
+export const SURYA_FAQ: FaqItem[] = [
+  {
+    q: 'What is the price of Surya rice?',
+    a: `${inr(SURYA_PRICES.bag30)} for a 30 kg bag and ${inr(SURYA_PRICES.bag26)} for a 26 kg bag, about ${inr(SURYA_PRICES.perKg)} a kilo. The price is the same for pink JSR and black HMT. For dealer and bulk orders, message us on WhatsApp.`,
+  },
+  {
+    q: 'Where can I buy Surya rice?',
+    a: 'Ask for Surya at your kirana shop by the colour of the bag. If your shop does not stock it yet, message us on WhatsApp with your city: we will tell you the nearest shop, or supply you direct.',
+  },
+  {
+    q: 'What is the difference between Surya pink and black?',
+    a: 'Pink is JSR Lachkari Kolam, a medium, slender grain that cooks fluffy and separate, for pulao, jeera rice and everyday meals. Black is HMT boiled rice, short and fine, soft and light, for sambar, rasam and curd rice.',
+  },
+  {
+    q: 'Which bag sizes does Surya come in?',
+    a: 'Pink and black come in 10, 26 and 30 kg bags. The other colours come in 26 and 30 kg bags.',
+  },
+  {
+    q: 'How do I cook Surya rice in a pressure cooker?',
+    a: 'Rinse 1 cup (200 g) of rice, add 2 cups (400 ml) of water and cook on a medium flame. Turn off the stove after 3 whistles and wait 15 minutes before opening. One cup serves two or three.',
   },
 ];

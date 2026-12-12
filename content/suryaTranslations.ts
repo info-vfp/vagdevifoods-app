@@ -11,7 +11,7 @@ export interface SuryaTranslation {
   play: string; whistle: string; stoveOff: string; wait: string; ready: string; spedUp: string; again: string; sound: string;
   rangeTitle: string; rangeSub: string; sizes: string;
   trustTitle: string; trustBody: string; trustCta: string; trustChips: string[]; directions: string;
-  buyersTitle: string;
+  buyersTitle: string; faqTitle: string;
   endTitle: string; endSub: string; endCta: string;
 }
 
@@ -61,6 +61,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     sizes: 'Packs',
     directions: 'Get directions',
     buyersTitle: 'Who buys Surya',
+    faqTitle: 'Questions people ask about Surya',
   },
   hi: {
     navCta: 'डीलर खोजें',
@@ -107,6 +108,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     sizes: 'पैक',
     directions: 'रास्ता देखें',
     buyersTitle: 'सूर्य कौन खरीदता है',
+    faqTitle: 'सूर्य के बारे में आम सवाल',
   },
   te: {
     navCta: 'డీలర్ కోసం',
@@ -153,6 +155,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     sizes: 'ప్యాక్‌లు',
     directions: 'దారి చూడండి',
     buyersTitle: 'సూర్య ఎవరు కొంటారు',
+    faqTitle: 'సూర్య గురించి తరచుగా అడిగే ప్రశ్నలు',
   },
   ta: {
     navCta: 'டீலரைத் தேடு',
@@ -199,6 +202,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     sizes: 'பொதிகள்',
     directions: 'வழி காட்டு',
     buyersTitle: 'சூர்யாவை யார் வாங்குகிறார்கள்',
+    faqTitle: 'சூர்யா பற்றி அடிக்கடி கேட்கப்படும் கேள்விகள்',
   },
   kn: {
     navCta: 'ಡೀಲರ್ ಹುಡುಕಿ',
@@ -245,6 +249,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     sizes: 'ಪ್ಯಾಕ್‌ಗಳು',
     directions: 'ದಾರಿ ನೋಡಿ',
     buyersTitle: 'ಸೂರ್ಯ ಯಾರು ಕೊಳ್ಳುತ್ತಾರೆ',
+    faqTitle: 'ಸೂರ್ಯ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು',
   },
   // Urdu. Right-to-left: LanguageContext sets dir="rtl" for this code, which flips the
   // layout's logical properties. Machine-translated and not yet checked by a native
@@ -294,5 +299,6 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     sizes: 'پیکنگ',
     directions: 'راستہ دیکھیں',
     buyersTitle: 'Surya کون خریدتا ہے',
+    faqTitle: 'Surya کے بارے میں عام سوالات',
   },
 };

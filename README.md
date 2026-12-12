@@ -174,11 +174,16 @@ with stable `@id`s so every page describes the same entities:
 |---|---|
 | Every page | WebSite · Organization + LocalBusiness (legal name, address, geo, hours, Maps listing, certificates with issuers, contact points, areas served) · the Surya, Dwaarka and Festival Brands · the page (WebPage / AboutPage / ContactPage / CollectionPage) · BreadcrumbList |
 | Home | FAQPage — from `content/faq.ts`, the same array the FAQ section renders |
-| Products | a Product per rice variety |
-| Exports | a Product per export grade, with the specification table as properties |
-| Dwaarka | a Product with no Offer, because the page quotes no price (trade enquiries only) |
-| Festival | a Product for each bag (pink JSR and black HMT, 26 kg), also without an Offer |
-| Surya | a ProductGroup per pack with 26 kg and 30 kg variants and their prices (from `SURYA_PRICES`) · a HowTo per cooking method |
+| Products | an ItemList of the rice varieties |
+| Exports | an ItemList of the export grades, with each specification table summarised |
+| Dwaarka | an ItemList of the two bags (trade enquiries only, no price) |
+| Festival | an ItemList of the two 26 kg bags |
+| Surya | a ProductGroup per pack with 26 kg and 30 kg variants, their prices (from `SURYA_PRICES`) and descriptions · a HowTo per cooking method · FAQPage from `SURYA_FAQ` |
+
+**Only priced things are Products.** Google requires every Product to carry an offer with a
+price, a review or a rating, and reports each one that does not as an error in Search Console
+(it did, for the three varieties on /products). None of those can honestly be added where the
+page quotes no price, so unpriced rice is described as a plain ItemList instead.
 
 The rule that keeps it trustworthy: **nothing goes in structured data that a visitor cannot
 read on that page.** That is why the FAQ answers and the Surya offers are built from the same

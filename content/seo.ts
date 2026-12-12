@@ -128,12 +128,14 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: '/surya',
-    title: 'Surya Rice — Pink JSR & Black HMT Bags | Vagdevi Foods',
+    // Most of the site's search traffic is people asking for Surya's price ("surya rice 30kg
+    // price", "surya rice price"), so the title answers it. Prices come from SURYA_PRICES so the
+    // snippet can never quote an old one.
+    title: `Surya Rice Price — 30 kg ${inr(SURYA_PRICES.bag30)}, 26 kg ${inr(SURYA_PRICES.bag26)} | Vagdevi`,
     label: 'Surya Rice',
-    // Prices come from SURYA_PRICES so the snippet can never quote an old price.
     description:
-      `Surya rice: pink JSR Lachkari Kolam and black HMT boiled. ${inr(SURYA_PRICES.bag26)} per 26 kg bag, ` +
-      `${inr(SURYA_PRICES.bag30)} per 30 kg. Milled in Miryalaguda, Telangana.`,
+      `Surya rice price: ${inr(SURYA_PRICES.bag30)} per 30 kg bag, ${inr(SURYA_PRICES.bag26)} per 26 kg. ` +
+      'Pink JSR Lachkari Kolam and black HMT boiled rice, milled in Miryalaguda. Order on WhatsApp.',
     type: 'CollectionPage',
     lastModified: '2026-12-12',
     image: '/og/surya.jpg',
