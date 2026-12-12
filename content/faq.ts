@@ -59,7 +59,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'How do I get a bulk rice quote?',
-    a: `WhatsApp or call the sales desk on ${COMPANY_CONTACT_PHONE}, Monday to Saturday, 9 am to 6 pm IST, with the variety, quantity and delivery city. The reply comes with a price, a lab report and a dispatch date. You can also email ${COMPANY_CONTACT_EMAIL}.`,
+    a: `WhatsApp or call the sales desk on ${COMPANY_CONTACT_PHONE} with the variety, quantity and delivery city; the mill is open 24 hours, every day. The reply comes with a price, a lab report and a dispatch date. You can also email ${COMPANY_CONTACT_EMAIL}.`,
   },
   {
     q: 'Can buyers visit the mill?',

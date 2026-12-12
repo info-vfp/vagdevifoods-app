@@ -45,7 +45,7 @@ const keyFacts = list([
   `Mill and works: ${F.MILL_ADDRESS_LINES.join(' ')}, India`,
   `Coordinates: ${F.GEO_COORDINATES.lat}° N, ${F.GEO_COORDINATES.lng}° E — ${F.GOOGLE_MAPS_PLACE_URL}`,
   `Registered office: ${F.REGISTERED_OFFICE_LINES.join(' ')}`,
-  `Sales (call or WhatsApp): ${F.COMPANY_CONTACT_PHONE}, Monday–Saturday 09:00–18:00 IST`,
+  `Sales (call or WhatsApp): ${F.COMPANY_CONTACT_PHONE}; the mill is open 24 hours, every day`,
   `Email: ${F.COMPANY_CONTACT_EMAIL}`,
   `Farmer paddy payments: ${F.FARMER_PAYMENTS_PHONE_FORMATTED}`,
   `Products: JSR (Lachkari Kolam), HMT (Sona Masoori / Ponni type) and RNR (Telangana Sona) rice, steam or double boiled; rice bran, broken rice, husk`,

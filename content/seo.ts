@@ -120,7 +120,7 @@ export const ROUTES: RouteMeta[] = [
     title: 'Contact the Rice Mill in Miryalaguda | Vagdevi Foods',
     label: 'Contact',
     description:
-      'WhatsApp or call +91 90004 16808, Mon–Sat 9 am–6 pm IST. Rice mill on Vijayawada Road, Yadgarpally, Miryalaguda, Telangana 508207. Buyer visits welcome.',
+      'WhatsApp or call +91 90004 16808. Rice mill on Vijayawada Road, Yadgarpally, Miryalaguda, Telangana 508207, open 24 hours. Buyer visits welcome.',
     type: 'ContactPage',
     lastModified: '2026-10-21',
     image: '/og/contact.jpg',

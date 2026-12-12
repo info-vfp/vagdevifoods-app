@@ -55,12 +55,12 @@ const POSTAL_ADDRESS = {
   addressCountry: 'IN',
 };
 
-/** Mon–Sat, 9am–6pm IST — the hours stated on the contact page and in the footer. */
+/** Open 24 hours, every day — as in the footer and on the Google Business Profile. */
 const OPENING_HOURS = {
   '@type': 'OpeningHoursSpecification',
-  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-  opens: '09:00',
-  closes: '18:00',
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+  opens: '00:00',
+  closes: '23:59',
 };
 
 const LANGUAGES = ['English', 'Hindi', 'Telugu', 'Tamil', 'Kannada', 'Urdu'];
