@@ -53,6 +53,9 @@ export const WHATSAPP_DWAARKA_LINK = buildWhatsAppLink(
 export const WHATSAPP_FESTIVAL_LINK = buildWhatsAppLink(
   "Hello Vagdevi Food Products, I'd like to ask about Festival rice.\n• JSR Lachkari Kolam or HMT: \n• Number of 26 kg bags: \n• Delivery city: "
 );
+export const WHATSAPP_TAMIL_EXPRESS_LINK = buildWhatsAppLink(
+  "Hello Vagdevi Food Products, I'd like to order Tamil Express Akshaya Ponni rice.\n• Number of 26 kg bags: \n• Delivery city: "
+);
 
 export const WHATSAPP_HELLO_LINK = buildWhatsAppLink("Hello Vagdevi Foods!");
 
@@ -88,6 +91,8 @@ export const DWAARKA_PACK_BLACK_URL = "images/products/dwaarka/pack_black_jsr.we
 export const DWAARKA_PACK_PINK_URL = "images/products/dwaarka/pack_pink_jsr.webp";
 
 export const FESTIVAL_LOGO_URL = "images/logos/festival_logo.webp";
+export const TAMIL_EXPRESS_LOGO_URL = "images/logos/tamil_express_logo.webp";
+export const TAMIL_EXPRESS_PACK_URL = "images/products/tamil-express/pack_ponni.webp";
 export const FESTIVAL_PACK_PINK_URL = "images/products/festival/pack_pink_jsr.webp";
 export const FESTIVAL_PACK_BLACK_URL = "images/products/festival/pack_black_hmt.webp";
 
@@ -103,11 +108,12 @@ export const NAV_LINKS: NavLink[] = [
   { labelKey: "navContact", path: "/contact" },
 ];
 
-/** The three brands, for the nav menu and the footer. */
+/** The brands, for the nav menu and the footer. */
 export const BRAND_LINKS = [
   { name: "Surya", path: "/surya", logo: "images/logos/surya_brand_logo.webp", line: "For every day" },
   { name: "Dwaarka", path: "/dwaarka", logo: DWAARKA_MEDALLION_URL, line: "Premium raw rice" },
   { name: "Festival", path: "/festival", logo: FESTIVAL_LOGO_URL, line: "For the big days" },
+  { name: "Tamil Express", path: "/tamil-express", logo: TAMIL_EXPRESS_LOGO_URL, line: "Aged Akshaya Ponni" },
 ];
 
 export const RICE_VARIETIES_DATA: RiceVarietyInfo[] = [
@@ -171,6 +177,16 @@ export const RICE_BRANDS_DATA: RiceBrandInfo[] = [
       FESTIVAL_PACK_BLACK_URL,
     ]
   },
+  {
+    name: "Tamil Express",
+    path: "/tamil-express",
+    logoUrl: TAMIL_EXPRESS_LOGO_URL,
+    tagline: "From the house of Vagdevi's Surya.",
+    description: "Aged Akshaya Ponni rice: soft, fragrant and a little sweet, Sortex-cleaned and packed in 26 kg bags.",
+    packagingImageUrls: [
+      TAMIL_EXPRESS_PACK_URL,
+    ]
+  },
 ];
 
 export const BYPRODUCTS_DATA: ByProductInfo[] = [
@@ -199,7 +215,7 @@ export const CERTIFICATIONS: CertificationInfo[] = [
 
 export const EXPORT_PROPS: PillarInfo[] = [
   { t: "Checked before it ships", d: "We test moisture, whiteness, broken grain and length in our own lab, and a signed report travels with every lot." },
-  { t: "Your name on the bag", d: "We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka and Festival." },
+  { t: "Your name on the bag", d: "We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka, Festival and Tamil Express." },
   { t: "Easy to reach, easy to ship", d: "We’re on the Vijayawada highway with the railhead close by, and dry ports within reach for containers." },
 ];
 

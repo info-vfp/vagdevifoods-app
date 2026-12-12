@@ -218,6 +218,7 @@ const FestivalPage: React.FC = () => {
             <Link to="/" className="min-h-[44px] inline-flex items-center hover:underline">Vagdevi Foods</Link>
             <Link to="/surya" className="min-h-[44px] inline-flex items-center hover:underline">Surya</Link>
             <Link to="/dwaarka" className="min-h-[44px] inline-flex items-center hover:underline">Dwaarka</Link>
+            <Link to="/tamil-express" className="min-h-[44px] inline-flex items-center hover:underline">Tamil Express</Link>
             <span lang="en" className="min-h-[44px] inline-flex items-center">FSSAI 13618008000475</span>
           </div>
         </div>

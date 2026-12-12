@@ -163,6 +163,17 @@ export const ROUTES: RouteMeta[] = [
     image: '/og/festival.jpg',
     imageAlt: 'Surya Festival rice, pink JSR and black HMT 26 kg bags',
   },
+  {
+    path: '/tamil-express',
+    title: 'Tamil Express Akshaya Ponni Rice, 26 kg | Vagdevi Foods',
+    label: 'Tamil Express Rice',
+    description:
+      'Tamil Express aged Akshaya Ponni rice from the house of Surya: soft, fragrant and Sortex-cleaned, in 26 kg bags. Milled in Miryalaguda, Telangana.',
+    type: 'CollectionPage',
+    lastModified: '2026-12-12',
+    image: '/og/tamil-express.jpg',
+    imageAlt: 'Tamil Express Akshaya Ponni rice, black and gold 26 kg bag',
+  },
 ];
 
 /** All canonical paths, used by the prerender and sitemap scripts. */

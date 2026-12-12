@@ -25,6 +25,7 @@ const SSR_ENTRY = path.join(ROOT, 'dist-ssr', 'entry-server.js');
 const {
   ROUTES, SITE_URL, SITE_NAME, SITE_FACTS: F, MILL_STAGES, MILL_MACHINERY, SURYA_SKUS, SURYA_COLOURS,
   COOK_METHODS, DWAARKA_SPECS, DWAARKA_COOKING, RICE_PROCESSES, DWAARKA_STEPS, FESTIVAL_PACKS, FESTIVAL_DAYS, FAQ_ITEMS,
+  TE_COACHES, TE_STOPS, TE_DEPARTURES,
 } = await import(pathToFileURL(SSR_ENTRY).href);
 
 const url = (p) => `${SITE_URL}${p === '/' ? '/' : p}`;
@@ -37,7 +38,7 @@ const summary =
   `district of Telangana, India. Paddy is bought directly from farmers in the surrounding mandals ` +
   `and dried, milled, graded, colour-sorted and packed on a single ISO 22000:2018 certified site. ` +
   `The company supplies bulk buyers, private-label brands and export customers, and sells under ` +
-  `its own Surya, Dwaarka and Festival brands.`;
+  `its own Surya, Dwaarka, Festival and Tamil Express brands.`;
 
 const keyFacts = list([
   `Legal name: ${F.COMPANY_NAME} (trading as ${SITE_NAME} / ${F.SHORT_COMPANY_NAME})`,
@@ -180,6 +181,22 @@ ${list(FESTIVAL_PACKS.map((p) => `**${p.name}** (${p.variety}, 26 kg): ${p.good}
 #### What is cooked for which festival
 
 ${list(FESTIVAL_DAYS.map((d) => `**${d.name}** (${d.when}): ${d.dish}, with ${FESTIVAL_PACKS.find((p) => p.key === d.pack).variety}`))}
+
+### Tamil Express — "${F.RICE_BRANDS_DATA[3].tagline}"
+
+${F.RICE_BRANDS_DATA[3].description}
+
+${list(TE_COACHES.map((c) => `**${c.t}.** ${c.d}`))}
+- Pack: 26 kg
+- Price: on request
+
+#### From paddy to plate
+
+${TE_STOPS.map((s, i) => `${i + 1}. **${s.t}.** ${s.d}`).join('\n')}
+
+#### Dishes it is cooked for
+
+${list(TE_DEPARTURES.map((d) => `${d.en} (${d.ta})`))}
 
 ## Exports
 

@@ -419,6 +419,7 @@ const SuryaPage: React.FC = () => {
             <Link to="/" className="min-h-[44px] inline-flex items-center hover:underline">Vagdevi Foods</Link>
             <Link to="/festival" className="min-h-[44px] inline-flex items-center hover:underline">Surya Festival</Link>
             <Link to="/dwaarka" className="min-h-[44px] inline-flex items-center hover:underline">Dwaarka</Link>
+            <Link to="/tamil-express" className="min-h-[44px] inline-flex items-center hover:underline">Tamil Express</Link>
           </div>
         </div>
         <div lang="en" className="max-w-[1240px] mx-auto px-5 sm:px-8 pb-8 flex flex-wrap gap-3 justify-between text-[15px] text-white/90">

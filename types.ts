@@ -15,6 +15,8 @@ export interface RiceVarietyInfo {
 
 export interface RiceBrandInfo {
   name: string;
+  /** The brand page, when it is not simply "/" + the lower-cased name. */
+  path?: string;
   logoUrl: string;
   tagline: string;
   description: string;

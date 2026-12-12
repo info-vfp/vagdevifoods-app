@@ -39,11 +39,13 @@ const ContactPage = lazyPage(() => import('./pages/ContactPage'));
 const SuryaPage = lazyPage(() => import('./pages/SuryaPage'));
 const DwaarkaPage = lazyPage(() => import('./pages/DwaarkaPage'));
 const FestivalPage = lazyPage(() => import('./pages/FestivalPage'));
+const TamilExpressPage = lazyPage(() => import('./pages/TamilExpressPage'));
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'));
 
 const PAGES: Record<string, Page> = {
   '/': HomePage, '/about': AboutPage, '/mill': MillPage, '/products': ProductsPage, '/business': BusinessPage,
   '/contact': ContactPage, '/surya': SuryaPage, '/dwaarka': DwaarkaPage, '/festival': FestivalPage,
+  '/tamil-express': TamilExpressPage,
 };
 
 /** Loads the code for the page at `pathname`, so React can hydrate it without suspending. */
@@ -136,6 +138,14 @@ export const AppRoutes: React.FC = () => (
         element={
           <Suspense fallback={<RouteFallback />}>
             <FestivalPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/tamil-express"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <TamilExpressPage />
           </Suspense>
         }
       />

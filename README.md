@@ -68,7 +68,7 @@ provider detail in `console.error` rather than on screen: visitors cannot act on
 ## Project structure
 
 ```
-pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka, Festival, NotFound)
+pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka, Festival, Tamil Express, NotFound)
 components/   Shared UI — Navbar, Footer, Warm (buttons, muggu, photo prints), MobileActionBar, SEO, Img, …
 content/      Page copy and data, separated from layout (translations, mill journey and photo album)
 context/      LanguageContext — the EN/HI/TE/TA/KN/UR switcher
@@ -149,8 +149,10 @@ Everything in it comes from the place itself.
   asked in all six languages in turn by the man waving in the hero photograph.
 
 The brand pages are deliberately different from the main site and from each other: Surya keeps
-its pink and gold, Dwaarka its black, gold and peacock green, and Festival is white like its
-bag, with colour you throw at it yourself.
+its pink and gold, Dwaarka its black, gold and peacock green, Festival is white like its
+bag, with colour you throw at it yourself, and Tamil Express is black and gold with the bag's
+yellow skyline band and its steam engine: a journey from the mill to a Tamil kitchen, a
+departures board of dishes, and a ticket you fill in to order on WhatsApp.
 
 ## Search and AI visibility (SEO / GEO)
 
@@ -178,6 +180,7 @@ with stable `@id`s so every page describes the same entities:
 | Exports | an ItemList of the export grades, with each specification table summarised |
 | Dwaarka | an ItemList of the two bags (trade enquiries only, no price) |
 | Festival | an ItemList of the two 26 kg bags |
+| Tamil Express | an ItemList of its one 26 kg bag (the bag prints no price) |
 | Surya | a ProductGroup per pack with 26 kg and 30 kg variants, their prices (from `SURYA_PRICES`) and descriptions · a HowTo per cooking method · FAQPage from `SURYA_FAQ` |
 
 **Only priced things are Products.** Google requires every Product to carry an offer with a

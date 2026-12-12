@@ -5,7 +5,7 @@ export interface MainTranslation {
   enquire: string; specsTitle: string; visitCta: string; call: string; explore: string;
   compliance: string; getInTouch: string; hours: string; skip: string; menuOpen: string;
   menuClose: string; ctaWhatsapp: string; suryaCta: string; dwaarkaCta: string; navAbout: string;
-  navProducts: string; navBrands: string; festivalCta: string; heroTitle: string; heroSub: string;
+  navProducts: string; navBrands: string; festivalCta: string; tamilCta: string; heroTitle: string; heroSub: string;
   ctaFind: string; storyTitle: string; storySub: string; seeMill: string; peopleTitle: string;
   peopleSub: string; brandsTitle: string; doorsTitle: string; faqTitle: string; visitTitle: string;
   visitSub: string; aboutTitle: string; promise: string; millTitle: string; millSub: string;
@@ -40,6 +40,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navProducts: 'Our rice',
     navBrands: 'Brands',
     festivalCta: 'Meet Festival',
+    tamilCta: 'Meet Tamil Express',
     heroTitle: 'Have you eaten?',
     heroSub: 'Around here, that’s how we say hello. We’re Vagdevi, a rice mill in Miryalaguda, Telangana, and the rice on your plate is our way of asking.',
     ctaFind: 'Find your rice',
@@ -87,6 +88,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navProducts: 'हमारा चावल',
     navBrands: 'ब्रांड',
     festivalCta: 'फेस्टिवल पेज देखें',
+    tamilCta: 'तमिल एक्सप्रेस देखें',
     heroTitle: 'खाना खाया?',
     heroSub: 'हमारे यहाँ हाल ऐसे ही पूछते हैं। हम वाग्देवी हैं, तेलंगाना के मिरयालगुडा की एक चावल मिल, और आपकी थाली का चावल हमारा पूछने का तरीका है।',
     ctaFind: 'अपना चावल चुनें',
@@ -134,6 +136,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navProducts: 'మా బియ్యం',
     navBrands: 'బ్రాండ్లు',
     festivalCta: 'ఫెస్టివల్ పేజీ చూడండి',
+    tamilCta: 'తమిళ్ ఎక్స్‌ప్రెస్ చూడండి',
     heroTitle: 'అన్నం తిన్నారా?',
     heroSub: 'మా ఊళ్లో పలకరింపు ఇదే. మేము వాగ్దేవి, తెలంగాణ మిర్యాలగూడలోని బియ్యం మిల్లు. మీ పళ్లెంలోని అన్నమే మా పలకరింపు.',
     ctaFind: 'మీ బియ్యం ఎంచుకోండి',
@@ -181,6 +184,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navProducts: 'எங்கள் அரிசி',
     navBrands: 'பிராண்டுகள்',
     festivalCta: 'ஃபெஸ்டிவல் பக்கம்',
+    tamilCta: 'தமிழ் எக்ஸ்பிரஸ் பக்கம்',
     heroTitle: 'சாப்பிட்டீங்களா?',
     heroSub: 'எங்கள் ஊரில் நலம் விசாரிப்பது இப்படித்தான். நாங்கள் வாக்தேவி, தெலங்கானாவின் மிரியாலகுடாவில் உள்ள அரிசி ஆலை. உங்கள் தட்டில் உள்ள சோறுதான் எங்கள் விசாரிப்பு.',
     ctaFind: 'உங்கள் அரிசியைத் தேர்ந்தெடுங்கள்',
@@ -228,6 +232,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navProducts: 'ನಮ್ಮ ಅಕ್ಕಿ',
     navBrands: 'ಬ್ರಾಂಡ್‌ಗಳು',
     festivalCta: 'ಫೆಸ್ಟಿವಲ್ ಪುಟ ನೋಡಿ',
+    tamilCta: 'ತಮಿಳ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ನೋಡಿ',
     heroTitle: 'ಊಟ ಆಯ್ತಾ?',
     heroSub: 'ನಮ್ಮೂರಲ್ಲಿ ಕ್ಷೇಮ ವಿಚಾರಿಸುವುದೇ ಹೀಗೆ. ನಾವು ವಾಗ್ದೇವಿ, ತೆಲಂಗಾಣದ ಮಿರ್ಯಾಲಗುಡದ ಅಕ್ಕಿ ಮಿಲ್. ನಿಮ್ಮ ತಟ್ಟೆಯ ಅನ್ನವೇ ನಮ್ಮ ವಿಚಾರಣೆ.',
     ctaFind: 'ನಿಮ್ಮ ಅಕ್ಕಿ ಆರಿಸಿ',
@@ -276,6 +281,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navProducts: 'ہمارا چاول',
     navBrands: 'برانڈز',
     festivalCta: 'Festival کے صفحے پر جائیں',
+    tamilCta: 'Tamil Express کے صفحے پر جائیں',
     heroTitle: 'کھانا کھایا؟',
     heroSub: 'ہمارے ہاں حال یوں ہی پوچھتے ہیں۔ ہم Vagdevi ہیں، تلنگانہ کے Miryalaguda کی ایک چاول مل، اور آپ کی پلیٹ کا چاول ہمارے پوچھنے کا انداز ہے۔',
     ctaFind: 'اپنا چاول چنیں',

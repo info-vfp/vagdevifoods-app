@@ -11,6 +11,7 @@ export { MILL_STAGES, MILL_MACHINERY } from './content/millJourney';
 export { SURYA_SKUS, SURYA_COLOURS, COOK_METHODS } from './content/suryaContent';
 export { DWAARKA_SPECS, DWAARKA_COOKING, RICE_PROCESSES, DWAARKA_STEPS } from './content/dwaarkaContent';
 export { FESTIVAL_PACKS, FESTIVAL_DAYS } from './content/festivalContent';
+export { TE_COACHES, TE_STOPS, TE_DEPARTURES, TAMIL_EXPRESS_VARIETY } from './content/tamilExpressContent';
 export { FAQ_ITEMS } from './content/faq';
 
 /**

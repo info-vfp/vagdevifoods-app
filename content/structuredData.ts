@@ -37,12 +37,13 @@ import type { FaqItem } from './faq';
 import { FESTIVAL_PACKS } from './festivalContent';
 import { DWAARKA_PACKS, DWAARKA_SPECS, DWAARKA_VARIETY } from './dwaarkaContent';
 import type { CookMethod, SuryaSku } from './suryaContent';
+import { TAMIL_EXPRESS_BAG_KG, TAMIL_EXPRESS_PACK, TAMIL_EXPRESS_VARIETY, TE_COACHES } from './tamilExpressContent';
 
 /** Stable identifiers, so separate nodes are understood as the same real-world entity. */
 export const ORGANISATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const LOGO_ID = `${SITE_URL}/#logo`;
-const brandId = (name: string) => `${SITE_URL}/#brand-${name.toLowerCase()}`;
+const brandId = (name: string) => `${SITE_URL}/#brand-${name.toLowerCase().replace(/\s+/g, '-')}`;
 const pageId = (path: string) => `${absoluteUrl(path)}#webpage`;
 const breadcrumbId = (path: string) => `${absoluteUrl(path)}#breadcrumb`;
 
@@ -74,7 +75,7 @@ export const brandSchemas = () =>
     slogan: b.tagline,
     description: b.description,
     logo: absoluteUrl(`/${b.logoUrl}`),
-    url: absoluteUrl(`/${b.name.toLowerCase()}`),
+    url: absoluteUrl(b.path ?? `/${b.name.toLowerCase()}`),
   }));
 
 export const organizationSchema = () => ({
@@ -97,7 +98,7 @@ export const organizationSchema = () => ({
   },
   image: [absoluteUrl('/images/mill/gate_sign.webp'), absoluteUrl('/images/mill/plant_silos.webp')],
   description:
-    'ISO 22000:2018 certified rice mill and APEDA-registered exporter at Yadgarpally, Miryalaguda, Telangana. Mills, packs and exports JSR, HMT and RNR rice — steam and double boiled — for bulk, private-label and export buyers, and under its own Surya, Dwaarka and Festival brands.',
+    'ISO 22000:2018 certified rice mill and APEDA-registered exporter at Yadgarpally, Miryalaguda, Telangana. Mills, packs and exports JSR, HMT and RNR rice — steam and double boiled — for bulk, private-label and export buyers, and under its own Surya, Dwaarka, Festival and Tamil Express brands.',
   slogan: 'Milled where the paddy is grown.',
   foundingDate: '2017-09-15',
   address: POSTAL_ADDRESS,
@@ -341,6 +342,19 @@ export const festivalProductSchemas = () => [
     })),
   ),
 ];
+
+/** Tamil Express, one 26 kg bag of aged Akshaya Ponni. An ItemList: the bag carries no price. */
+export const tamilExpressSchema = () =>
+  itemList(
+    `${absoluteUrl('/tamil-express')}#bag`,
+    `Tamil Express — ${TAMIL_EXPRESS_VARIETY} rice`,
+    [{
+      name: `Tamil Express ${TAMIL_EXPRESS_VARIETY} rice, ${TAMIL_EXPRESS_BAG_KG} kg`,
+      description: `${RICE_BRANDS_DATA.find((b) => b.name === 'Tamil Express')!.description} ${TE_COACHES.map((c) => `${c.t}: ${c.d}`).join(' ')}`,
+      image: absoluteUrl(`/${TAMIL_EXPRESS_PACK}`),
+      url: absoluteUrl('/tamil-express'),
+    }],
+  );
 
 /** The Surya cooking guides, step by step. */
 export const cookingHowToSchemas = (methods: CookMethod[]) =>

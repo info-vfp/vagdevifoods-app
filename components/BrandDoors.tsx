@@ -4,11 +4,12 @@ import Arrow from './Arrow';
 import Img from './Img';
 import {
   DWAARKA_MEDALLION_URL, DWAARKA_PACK_BLACK_URL, FESTIVAL_LOGO_URL, FESTIVAL_PACK_PINK_URL, SURYA_PACK_PINK_URL,
+  TAMIL_EXPRESS_LOGO_URL, TAMIL_EXPRESS_PACK_URL,
 } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
 
-/** The three brands as three coloured doors, each with its bag standing in it. */
+/** The brands as coloured doors, each with its bag standing in it. */
 const BrandDoors: React.FC = () => {
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
@@ -24,6 +25,11 @@ const BrandDoors: React.FC = () => {
       door: 'bg-[linear-gradient(165deg,#FFE27A,#FBC24B_50%,#F59A2E)] text-brand-dark', ring: 'bg-white/50',
     },
     {
+      path: '/tamil-express', name: 'Tamil Express', logo: TAMIL_EXPRESS_LOGO_URL, pack: TAMIL_EXPRESS_PACK_URL, packSm: 'images/products/tamil-express/pack_ponni-sm.webp', cta: t.tamilCta,
+      line: 'Aged Akshaya Ponni: soft, fragrant and a little sweet, from the house of Surya.',
+      door: 'bg-[linear-gradient(165deg,#2A2418,#0F0F0F)] text-white', ring: 'bg-[#FFC72C]/25',
+    },
+    {
       path: '/dwaarka', name: 'Dwaarka', logo: DWAARKA_MEDALLION_URL, pack: DWAARKA_PACK_BLACK_URL, packSm: 'images/products/dwaarka/pack_black_jsr-sm.webp', cta: t.dwaarkaCta,
       line: 'Our premium raw rice, kept for a small circle of traders.',
       door: 'bg-[linear-gradient(165deg,#12493D,#071210)] text-white', ring: 'bg-[#F6CF63]/25',
@@ -31,12 +37,12 @@ const BrandDoors: React.FC = () => {
   ];
 
   return (
-    <div className="grid md:grid-cols-3 gap-5 pt-16 sm:pt-24 gap-y-24">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-16 sm:pt-24 gap-y-24">
       {brands.map((b) => (
         <Link key={b.path} to={b.path} className={`group relative rounded-[36px] px-7 pb-8 flex flex-col items-center text-center ${b.door}`}>
           <span className="relative -mt-16 sm:-mt-24 h-[290px] sm:h-[340px] w-full grid place-items-center">
             <span aria-hidden="true" className={`absolute w-[210px] h-[210px] rounded-full top-1/2 -translate-y-1/3 ${b.ring}`} />
-            <Img src={b.pack} srcSet={b.packSm ? `/${b.packSm} 300w, /${b.pack} 640w` : undefined} sizes="220px" alt={`${b.name} rice bag`} className="relative h-[290px] sm:h-[340px] w-auto drop-shadow-[0_22px_26px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:rotate-2" />
+            <Img src={b.pack} srcSet={b.packSm ? `/${b.packSm} 300w, /${b.pack} ${b.path === '/tamil-express' ? 733 : 640}w` : undefined} sizes="220px" alt={`${b.name} rice bag`} className="relative h-[290px] sm:h-[340px] w-auto drop-shadow-[0_22px_26px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:rotate-2" />
           </span>
           <span className="h-[84px] grid place-items-center my-4">
             <Img src={b.logo} alt={b.name} className="max-h-[84px] max-w-[190px] w-auto h-auto" />
