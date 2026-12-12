@@ -200,6 +200,15 @@ the pink artwork and turns it black itself, so a reprint means replacing `bag_fr
 `bag_back.webp` (800 × 1450) and nothing else. The packshot photograph is what gets pre-rendered,
 and what stays on screen without WebGL2 or with data saving on.
 
+**The Surya page reads its bag too.** `public/images/surya/bag_front.webp` and `bag_back.webp`
+are cut from the 30 kg pink bag's print file (the back is the back panel plus the strip of seam
+flap that shows beside it), and `bag_cooking.webp` is the cooking box from the back. The numbered
+dots on the bag, and what each mark means, live in `BAG_MARKS` in `content/suryaContent.ts`, with
+positions in percent of the image; after a reprint, check they still sit on their marks. The first
+three cooking guides in `COOK_METHODS` are exactly what the bag prints for a 200 g cup, so change
+them with the print. The shelf bags (`shelf_*.webp`) are the flat colour artworks bent into a
+filled-bag shape, so all eight match the pink and black packshots.
+
 **Tabbed content is all in the HTML.** The mill stages, export-spec grades and Surya cooking
 methods render every panel and hide the inactive ones (`hidden` on a plain wrapper — a
 `grid` class on the same element would override it). Rendering only the selected panel meant

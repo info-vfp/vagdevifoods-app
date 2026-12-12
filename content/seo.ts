@@ -135,7 +135,7 @@ export const ROUTES: RouteMeta[] = [
       `Surya rice: pink JSR Lachkari Kolam and black HMT boiled. ${inr(SURYA_PRICES.bag26)} per 26 kg bag, ` +
       `${inr(SURYA_PRICES.bag30)} per 30 kg. Milled in Miryalaguda, Telangana.`,
     type: 'CollectionPage',
-    lastModified: '2026-10-21',
+    lastModified: '2026-12-12',
     image: '/og/surya.jpg',
     imageAlt: 'Surya rice — pink JSR and black HMT packs. Love in every bite.',
   },
