@@ -29,6 +29,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
   'images/logos/festival_logo.webp': { w: 760, h: 371 },
   'images/logos/surya_brand_logo.webp': { w: 600, h: 402 },
   'images/logos/surya_logo_sm.webp': { w: 240, h: 161 },
+  'images/logos/tamil_express_logo.webp': { w: 559, h: 260 },
   'images/logos/vagdevi_footer_logo.webp': { w: 600, h: 177 },
   'images/logos/vagdevi_mark.webp': { w: 197, h: 177 },
   'images/logos/vagdevi_nav_logo.webp': { w: 600, h: 177 },
@@ -84,6 +85,9 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
   'images/products/other/rice_bran.webp': { w: 1200, h: 1200, v: [400, 800] },
   'images/products/surya/pack_black_hmt.webp': { w: 399, h: 626 },
   'images/products/surya/pack_pink_jsr.webp': { w: 399, h: 626 },
+  'images/products/tamil-express/pack_ponni-480.webp': { w: 480, h: 909 },
+  'images/products/tamil-express/pack_ponni-sm.webp': { w: 300, h: 568 },
+  'images/products/tamil-express/pack_ponni.webp': { w: 733, h: 1388 },
   'images/products/varieties/hmt_rice.webp': { w: 469, h: 446 },
   'images/products/varieties/jsr_rice.webp': { w: 480, h: 409 },
   'images/products/varieties/rnr_rice.webp': { w: 532, h: 594 },
@@ -136,4 +140,5 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
   'images/surya/shelf_pink.webp': { w: 226, h: 440 },
   'images/surya/shelf_red.webp': { w: 226, h: 440 },
   'images/surya/shelf_silver.webp': { w: 226, h: 440 },
+  'images/tamil-express/bowl.webp': { w: 300, h: 220 },
 };
