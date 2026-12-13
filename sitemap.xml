@@ -17,6 +17,7 @@
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/pair.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_black_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/arrival.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
@@ -69,6 +70,7 @@
     <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/rnr_rice.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_black_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr-sm.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_fall.webp</image:loc></image:image>
@@ -127,5 +129,16 @@
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr-sm.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/tamil-express</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/arrival.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/stack.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/carry.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/silos.webp</image:loc></image:image>
   </url>
 </urlset>

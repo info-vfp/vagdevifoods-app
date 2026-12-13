@@ -1,6 +1,6 @@
 # Vagdevi Food Products Private Limited — complete reference
 
-> Vagdevi Food Products Private Limited is a rice miller and exporter at Yadgarpally, Miryalaguda, in the Nalgonda district of Telangana, India. Paddy is bought directly from farmers in the surrounding mandals and dried, milled, graded, colour-sorted and packed on a single ISO 22000:2018 certified site. The company supplies bulk buyers, private-label brands and export customers, and sells under its own Surya, Dwaarka and Festival brands.
+> Vagdevi Food Products Private Limited is a rice miller and exporter at Yadgarpally, Miryalaguda, in the Nalgonda district of Telangana, India. Paddy is bought directly from farmers in the surrounding mandals and dried, milled, graded, colour-sorted and packed on a single ISO 22000:2018 certified site. The company supplies bulk buyers, private-label brands and export customers, and sells under its own Surya, Dwaarka, Festival and Tamil Express brands.
 
 Source: https://vagdevifoods.com. Generated from the website's own content on every deploy.
 
@@ -148,12 +148,41 @@ Surya Festival is for the days the whole family comes home. JSR Lachkari Kolam i
 - **Christmas** (December): Biryani, with JSR Lachkari Kolam
 - **Weddings** (All year round): Biryani, pulao, bagara annam, with JSR Lachkari Kolam
 
+### Tamil Express — "From the house of Vagdevi's Surya."
+
+Aged Akshaya Ponni rice: soft, fragrant and a little sweet, Sortex-cleaned and packed in 26 kg bags.
+
+- **Aged crop.** Stored after harvest and allowed to age, so it cooks softer and the grains stay separate.
+- **Sortex rice.** Every grain passes our Sortex colour sorters, which pick out discoloured and damaged grains.
+- **Rich aroma.** A gentle Ponni fragrance that fills the kitchen while the rice cooks.
+- **Sweet taste.** A mild, natural sweetness that sits well with sambar, rasam and curd.
+- **Less than 1%.** Fat, sugar, cholesterol and saturated fat, and gluten free, as printed on every bag.
+- Pack: 26 kg
+- Price: on request
+
+#### From paddy to plate
+
+1. **Paddy comes in.** Paddy arrives from farmers at our mill in Miryalaguda, Telangana, and every load is tested for moisture before it is taken in.
+2. **Left to age.** The crop is stored and given time. Aged rice absorbs water evenly and cooks soft without turning sticky.
+3. **Milled and Sortex-cleaned.** Milled, graded, then passed through Sortex colour sorters that take out stones, husk and discoloured grains.
+4. **Packed in 26 kg.** Weighed into the black-and-gold Tamil Express bag, with the batch number and packing date on every one.
+5. **Arrives at your kitchen.** Soft, fragrant and a little sweet: rice for sambar, rasam, curd rice and a pot of pongal.
+
+#### Dishes it is cooked for
+
+- Ven pongal (வெண் பொங்கல்)
+- Sambar sadam (சாம்பார் சாதம்)
+- Rasam sadam (ரசம் சாதம்)
+- Thayir sadam (தயிர் சாதம்)
+- Elumichai sadam (எலுமிச்சை சாதம்)
+- Puliyodarai (புளியோதரை)
+
 ## Exports
 
 Registered with APEDA as a Manufacturer Exporter of rice (RCMC 221976, IEC AAGCV1018C).
 
 - **Checked before it ships.** We test moisture, whiteness, broken grain and length in our own lab, and a signed report travels with every lot.
-- **Your name on the bag.** We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka and Festival.
+- **Your name on the bag.** We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka, Festival and Tamil Express.
 - **Easy to reach, easy to ship.** We’re on the Vijayawada highway with the railhead close by, and dry ports within reach for containers.
 
 ### Export specification — Sona Masoori (premium)
@@ -313,7 +342,7 @@ Three varieties, each available as steam rice or double boiled rice: JSR (Lachka
 
 ### Do you pack rice under a private label?
 
-Yes. Vagdevi Food Products prints your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack its own Surya, Dwaarka and Festival brands.
+Yes. Vagdevi Food Products prints your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack its own Surya, Dwaarka, Festival and Tamil Express brands.
 
 ### Is the mill certified?
 
@@ -354,3 +383,4 @@ Farmers bring paddy straight to the procurement hall at the mill. Weight, moistu
 - [Surya Rice](https://vagdevifoods.com/surya): Surya rice price: ₹3,460 per 30 kg bag, ₹3,000 per 26 kg. Pink JSR Lachkari Kolam and black HMT boiled rice, milled in Miryalaguda. Order on WhatsApp.
 - [Dwaarka Rice](https://vagdevifoods.com/dwaarka): Dwaarka premium raw rice: JSR Lachkari Wada Kolam in 26 kg bags, milled in Miryalaguda, Telangana and supplied to select traders. Trade enquiries on WhatsApp.
 - [Festival Rice](https://vagdevifoods.com/festival): Surya Festival rice for weddings and festivals: JSR Lachkari Kolam and HMT in 26 kg bags, milled in Miryalaguda, Telangana. Work out how much rice your feast needs.
+- [Tamil Express Rice](https://vagdevifoods.com/tamil-express): Tamil Express aged Akshaya Ponni rice from the house of Surya: soft, fragrant and Sortex-cleaned, in 26 kg bags. Milled in Miryalaguda, Telangana.
