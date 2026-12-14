@@ -4,6 +4,7 @@ import WhatsAppIcon from './WhatsAppIcon';
 import { COMPANY_CONTACT_PHONE, COMPANY_TEL_HREF } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 interface MobileActionBarProps {
   /** WhatsApp deep link, pre-filled with a message appropriate to the page. */
@@ -21,6 +22,7 @@ interface MobileActionBarProps {
  */
 const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsappLabel }) => {
   const { lang } = useLanguage();
+  const wa = useWa();
   const t = MAIN_TRANSLATIONS[lang];
 
   return (
@@ -31,7 +33,7 @@ const MobileActionBar: React.FC<MobileActionBarProps> = ({ whatsappLink, whatsap
                  pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
     >
       <a
-        href={whatsappLink}
+        href={wa(whatsappLink)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full

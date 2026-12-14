@@ -18,6 +18,7 @@ import { TAMIL_EXPRESS_PACK, TE_COACHES, TE_STOPS } from '../content/tamilExpres
 import { TAMIL_EXPRESS_TRANSLATIONS } from '../content/tamilExpressTranslations';
 import { tamilExpressSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const H2 = 'font-head font-bold text-[36px] sm:text-[52px] leading-[1.05]';
 const BTN = 'inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 rounded-full text-[17px] font-semibold transition-colors';
@@ -40,6 +41,7 @@ const COACH_ICONS: Record<string, React.ReactNode> = {
  * Tamil kitchen, ending with a ticket you fill in to order.
  */
 const TamilExpressPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = TAMIL_EXPRESS_TRANSLATIONS[lang];
 
@@ -60,7 +62,7 @@ const TamilExpressPage: React.FC = () => {
           </Link>
           <div className="lg:flex-1 flex items-center justify-end gap-2.5 min-w-[72px]">
             <LanguageSwitcher className="hidden lg:inline-flex" />
-            <a href={WHATSAPP_TAMIL_EXPRESS_LINK} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-[#FFC72C] hover:bg-[#FFD65C] text-[#0F0F0F] px-5 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors">
+            <a href={wa(WHATSAPP_TAMIL_EXPRESS_LINK)} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-[#FFC72C] hover:bg-[#FFD65C] text-[#0F0F0F] px-5 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors">
               {t.navCta}
             </a>
           </div>
@@ -87,7 +89,7 @@ const TamilExpressPage: React.FC = () => {
               </h1>
               <p className="text-[19px] sm:text-[21px] leading-relaxed max-w-[40ch] mt-5 mb-8 text-[#E8DCC0]">{t.heroSub}</p>
               <div className="flex flex-wrap gap-3">
-                <a href={WHATSAPP_TAMIL_EXPRESS_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
+                <a href={wa(WHATSAPP_TAMIL_EXPRESS_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
                 <a href="#route" className={`${BTN} border-2 border-[#FFC72C]/50 text-[#FFC72C] hover:border-[#FFC72C]`}>{t.journeyCta} <span aria-hidden="true">↓</span></a>
               </div>
             </div>
@@ -206,7 +208,7 @@ const TamilExpressPage: React.FC = () => {
             <h2 className={`${H2} text-white mb-5`}>{t.endTitle}</h2>
             <p className="text-[19px] sm:text-[22px] leading-relaxed max-w-[44ch] mx-auto mb-9 text-[#E8DCC0]">{t.endSub}</p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href={WHATSAPP_TAMIL_EXPRESS_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.endCta}</a>
+              <a href={wa(WHATSAPP_TAMIL_EXPRESS_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.endCta}</a>
               <a href={COMPANY_TEL_HREF} className={BTN_GOLD}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
             </div>
           </div>

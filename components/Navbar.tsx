@@ -8,8 +8,10 @@ import { useLanguage } from '../context/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import LanguageStrip from './LanguageStrip';
 import WhatsAppIcon from './WhatsAppIcon';
+import { useWa } from '../context/useWa';
 
 const Navbar: React.FC = () => {
+  const wa = useWa();
   const [isOpen, setIsOpen] = useState(false);
   const [brandsOpen, setBrandsOpen] = useState(false);
   // The phone menu is folded to zero height, not removed, so its brand logos would otherwise
@@ -101,7 +103,7 @@ const Navbar: React.FC = () => {
           <div className={`hidden lg:flex items-center gap-2.5 flex-shrink-0 ${fullMenu ? '' : 'lg:ms-auto'}`}>
             <LanguageSwitcher />
             <a
-              href={WHATSAPP_BULK_QUOTE_LINK}
+              href={wa(WHATSAPP_BULK_QUOTE_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.wa}

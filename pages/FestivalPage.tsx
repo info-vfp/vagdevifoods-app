@@ -18,6 +18,7 @@ import { BAG_KG, FESTIVAL_DAYS, FESTIVAL_PACKS, GRAMS_PER_GUEST } from '../conte
 import { FESTIVAL_TRANSLATIONS } from '../content/festivalTranslations';
 import { festivalProductSchemas } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 /**
  * The bags appear three times on this page: in the hero, in the two cards and as the bag
@@ -34,6 +35,7 @@ const INK = '#2B1A5E'; // the deep indigo that outlines the Festival lettering
  * White like the bag, and you can throw colour at it.
  */
 const FestivalPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = FESTIVAL_TRANSLATIONS[lang];
   const [guests, setGuests] = useState(200);
@@ -64,7 +66,7 @@ const FestivalPage: React.FC = () => {
           </Link>
           <div className="lg:flex-1 flex items-center justify-end gap-2.5 min-w-[72px]">
             <LanguageSwitcher className="hidden lg:inline-flex" />
-            <a href={WHATSAPP_FESTIVAL_LINK} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-[#C8106C] hover:bg-[#A30C58] text-white px-5 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors">
+            <a href={wa(WHATSAPP_FESTIVAL_LINK)} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-[#C8106C] hover:bg-[#A30C58] text-white px-5 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors">
               {t.navCta}
             </a>
           </div>
@@ -85,7 +87,7 @@ const FestivalPage: React.FC = () => {
               </h1>
               <p className="text-[20px] sm:text-[22px] leading-relaxed max-w-[38ch] mt-5 mb-8">{t.heroSub}</p>
               <div className="flex flex-wrap gap-3">
-                <a href={WHATSAPP_FESTIVAL_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
+                <a href={wa(WHATSAPP_FESTIVAL_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
                 <a href="#feast" className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 rounded-full text-[17px] font-semibold border-2 border-[#2B1A5E]/25 text-[#2B1A5E] hover:border-[#2B1A5E] transition-colors">{t.plan} <span aria-hidden="true">↓</span></a>
               </div>
               <p aria-hidden="true" className="mt-8 inline-flex items-center gap-2 text-[16px] font-medium text-[#7B3FB5]"><span className="fe-dot" />{t.tap}</p>
@@ -154,7 +156,7 @@ const FestivalPage: React.FC = () => {
                     ))}
                     {bags > 16 && <span className="self-center font-head font-bold text-[22px]">+{bags - 16}</span>}
                   </div>
-                  <a href={orderLink} target="_blank" rel="noopener noreferrer" className={`${BTN_CHAT} w-full`}><WhatsAppIcon className="w-5 h-5" />{t.feastCta}</a>
+                  <a href={wa(orderLink)} target="_blank" rel="noopener noreferrer" className={`${BTN_CHAT} w-full`}><WhatsAppIcon className="w-5 h-5" />{t.feastCta}</a>
                 </div>
               </div>
               <p className="text-[16px] text-[#6B5A80] mt-6">{t.feastNote}</p>
@@ -195,7 +197,7 @@ const FestivalPage: React.FC = () => {
                     <h3 className="font-head font-bold text-[30px] leading-tight mb-1">{p.variety}</h3>
                     <p className="text-[17px] font-semibold text-white mb-4">{p.name} · 26 kg</p>
                     <p className="text-[19px] leading-relaxed mb-6">{p.good}</p>
-                    <a href={buildWhatsAppLink(`Hello, I'd like to order ${p.name} (${p.variety}, 26 kg).\n• Number of bags: \n• Delivery town: `)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[50px] px-6 rounded-full bg-white text-[#2B1A5E] text-[17px] font-semibold">
+                    <a href={wa(buildWhatsAppLink(`Hello, I'd like to order ${p.name} (${p.variety}, 26 kg).\n• Number of bags: \n• Delivery town: `))} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[50px] px-6 rounded-full bg-white text-[#2B1A5E] text-[17px] font-semibold">
                       {t.heroCta} <Arrow />
                     </a>
                   </div>
@@ -211,7 +213,7 @@ const FestivalPage: React.FC = () => {
             <h2 className={`${H2} mb-5`}>{t.endTitle}</h2>
             <p className="text-[20px] sm:text-[22px] leading-relaxed max-w-[44ch] mx-auto mb-9">{t.endSub}</p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href={WHATSAPP_FESTIVAL_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
+              <a href={wa(WHATSAPP_FESTIVAL_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
               <a href={COMPANY_TEL_HREF} className={BTN_QUIET}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
             </div>
           </div>

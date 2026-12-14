@@ -25,10 +25,19 @@ export const LANGUAGE_OPTIONS: { value: LangCode; label: string }[] = [
 export const RTL_LANGUAGES: ReadonlySet<LangCode> = new Set<LangCode>(['ur']);
 
 const STORAGE_KEY = 'vf_lang';
+/** Set once the visitor has answered (or closed) the first-visit language question. */
+const ASKED_KEY = 'vf_lang_asked';
 
 interface LanguageContextValue {
   lang: LangCode;
+  /** Switch language. Called by the visitor, so it is remembered and ends the first-visit question. */
   setLang: (lang: LangCode) => void;
+  /** True on a first visit until the visitor picks a language or closes the question. */
+  askLanguage: boolean;
+  /** The phone's own language, if it is one of ours: offered first in the question. */
+  suggestedLang: LangCode | null;
+  /** Close the first-visit question without choosing; it is not asked again. */
+  dismissLanguageQuestion: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
@@ -55,6 +64,23 @@ const SCRIPT_FONTS: Partial<Record<LangCode, string>> = {
 
 const loadedScripts = new Set<LangCode>();
 
+/** The first of the phone's preferred languages that the site speaks, other than English. */
+const phoneLanguage = (): LangCode | null => {
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const code = tag.toLowerCase().split('-')[0];
+    if (code !== 'en' && isLangCode(code)) return code;
+  }
+  return null;
+};
+
+const remember = (key: string, value: string) => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* Private mode or storage full: the choice lasts for this visit only. */
+  }
+};
+
 /** Appends the script's font stylesheet once, the first time that language is selected. */
 const ensureScriptFont = (lang: LangCode) => {
   const family = SCRIPT_FONTS[lang];
@@ -68,42 +94,58 @@ const ensureScriptFont = (lang: LangCode) => {
 };
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Always start from 'en' so the client's first render matches the pre-rendered HTML.
   // Reading localStorage during initialisation would produce a hydration mismatch for
   // anyone who had previously chosen another language.
   const [lang, setLangState] = useState<LangCode>('en');
-  const [hydrated, setHydrated] = useState(false);
+  const [askLanguage, setAskLanguage] = useState(false);
+  const [suggestedLang, setSuggestedLang] = useState<LangCode | null>(null);
 
-  // Restore the saved choice after mount, once hydration is safely done.
+  // Restore the saved choice after mount, once hydration is safely done. On a first visit
+  // (nothing chosen, never asked) offer the languages instead of assuming English.
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    let stored: string | null = null;
+    let asked: string | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+      asked = window.localStorage.getItem(ASKED_KEY);
+    } catch {
+      /* Storage blocked: treat as a first visit. */
+    }
     // Deliberate: localStorage only exists in the browser, and reading it during the first
     // render would make hydration disagree with the pre-rendered page.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    /* eslint-disable react-hooks/set-state-in-effect */
     if (isLangCode(stored)) setLangState(stored);
-    setHydrated(true);
+    else if (!asked) {
+      setSuggestedLang(phoneLanguage());
+      setAskLanguage(true);
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  // Don't write on the first pass, or we'd overwrite the stored value with the 'en' default.
-  useEffect(() => {
-    if (hydrated) window.localStorage.setItem(STORAGE_KEY, lang);
-  }, [lang, hydrated]);
-
-  // Pull in the script's webfont the first time it is actually needed, and keep <html lang>
-  // honest — screen readers choose a pronunciation from it, so leaving it at "en" while the
-  // page shows Telugu makes the site unusable with assistive tech.
   useEffect(() => {
     ensureScriptFont(lang);
-    // English is tagged as Indian English, matching the pre-rendered pages and og:locale.
     document.documentElement.lang = lang === 'en' ? 'en-IN' : lang;
-    // Urdu is right-to-left. Setting `dir` flips the logical CSS properties the layout is
-    // built from, so the page mirrors without a second stylesheet.
     document.documentElement.dir = RTL_LANGUAGES.has(lang) ? 'rtl' : 'ltr';
   }, [lang]);
 
-  // Memoised so that only a real change of language re-renders the page. A new object on
-  // every render meant even the `hydrated` flag flipping updated every consumer.
-  const value = useMemo(() => ({ lang, setLang: setLangState }), [lang]);
+  const value = useMemo<LanguageContextValue>(
+    () => ({
+      lang,
+      setLang: (next) => {
+        setLangState(next);
+        setAskLanguage(false);
+        remember(STORAGE_KEY, next);
+        remember(ASKED_KEY, '1');
+      },
+      askLanguage,
+      suggestedLang,
+      dismissLanguageQuestion: () => {
+        setAskLanguage(false);
+        remember(ASKED_KEY, '1');
+      },
+    }),
+    [lang, askLanguage, suggestedLang],
+  );
 
   return (
     <LanguageContext.Provider value={value}>

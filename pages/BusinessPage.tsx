@@ -7,6 +7,7 @@ import { EXPORT_PROPS, EXPORT_SPECS, WHATSAPP_BULK_QUOTE_LINK, buildWhatsAppLink
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { exportSpecSchemas } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const SPEC_TABS: { key: 'sona' | 'steam'; label: string }[] = [
   { key: 'sona', label: 'Sona Masoori' },
@@ -16,6 +17,7 @@ const SPEC_TABS: { key: 'sona' | 'steam'; label: string }[] = [
 const LAB_REPORT_LINK = buildWhatsAppLink('Please send the Vagdevi Foods export specification sheet and a recent lab report.');
 
 const BusinessPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
   const [spec, setSpec] = useState<'sona' | 'steam'>('sona');
@@ -30,7 +32,7 @@ const BusinessPage: React.FC = () => {
           <p className={`${LEAD} max-w-[46ch] mb-8`}>
             We’re a registered rice exporter. Tell us what you need and where it’s going, and we’ll send back a price, a lab report and a date.
           </p>
-          <a href={WHATSAPP_BULK_QUOTE_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.enquire}</a>
+          <a href={wa(WHATSAPP_BULK_QUOTE_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.enquire}</a>
         </div>
         <div className="rounded-[36px] overflow-hidden aspect-[4/3] lg:aspect-[4/5]">
           <Img src="images/shoot/warehouse.webp" loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 800px, 95vw" alt="Jute sacks and a mountain of paddy inside the mill’s godown" className="vf-settle w-full h-full object-cover" />
@@ -92,7 +94,7 @@ const BusinessPage: React.FC = () => {
             <p className="text-[19px] leading-relaxed text-text-body max-w-[52ch] mb-7">
               Every truck is sampled at the gate for moisture and quality, and anything that isn’t right goes back. Once it’s milled we test it again for whiteness, length and broken grain before a single bag is stitched.
             </p>
-            <a href={LAB_REPORT_LINK} target="_blank" rel="noopener noreferrer" className={BTN_MAIN}>Ask for a lab report</a>
+            <a href={wa(LAB_REPORT_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_MAIN}>Ask for a lab report</a>
           </div>
         </div>
       </section>

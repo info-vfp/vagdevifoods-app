@@ -4,6 +4,7 @@ import { TAMIL_EXPRESS_BAG_KG, TAMIL_EXPRESS_VARIETY, TE_DEPARTURES } from '../c
 import type { TamilExpressTranslation } from '../content/tamilExpressTranslations';
 import { Stage } from './DwaarkaScenes';
 import WhatsAppIcon from './WhatsAppIcon';
+import { useWa } from '../context/useWa';
 
 const GOLD = '#F2B21B';
 const INK = '#0F0F0F';
@@ -260,6 +261,7 @@ export const TeStationBoard: React.FC<{ en: string; other: { lang: string; text:
    ------------------------------------------------------------------------------------------ */
 
 export const TeTicket: React.FC<{ t: TamilExpressTranslation }> = ({ t }) => {
+  const wa = useWa();
   const [city, setCity] = useState('');
   const [bags, setBags] = useState(10);
   const clamp = (n: number) => Math.min(500, Math.max(1, Math.round(n) || 1));
@@ -320,7 +322,7 @@ export const TeTicket: React.FC<{ t: TamilExpressTranslation }> = ({ t }) => {
         </dl>
 
         <a
-          href={link}
+          href={wa(link)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 rounded-full bg-brand-whatsapp hover:bg-[#076B34] text-white text-[17px] font-semibold transition-colors w-full sm:w-auto"

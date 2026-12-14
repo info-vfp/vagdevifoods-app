@@ -13,6 +13,7 @@ import { BLOG_TRANSLATIONS } from '../content/blog/blogTranslations';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { blogPostingSchema, faqSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** '2026-12-14' -> '14 December 2026', spelled out the same on the server and in every browser. */
@@ -28,6 +29,7 @@ const longDate = (iso: string) => {
  * mill directly, and further reading.
  */
 const BlogPostPage: React.FC<{ slug: string; body: string }> = ({ slug, body }) => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = BLOG_TRANSLATIONS[lang];
   const post = getPost(slug)!;
@@ -114,7 +116,7 @@ const BlogPostPage: React.FC<{ slug: string; body: string }> = ({ slug, body }) 
               <p className="text-[17px] leading-relaxed text-white/85">{t.askSub}</p>
             </div>
             <a
-              href={ask}
+              href={wa(ask)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-[#076B34] text-white min-h-[52px] px-6 rounded-full text-[18px] font-semibold transition-colors"

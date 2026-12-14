@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import WhatsAppFAB from './components/WhatsAppFAB';
 import MobileActionBar from './components/MobileActionBar';
 import SkipLink from './components/SkipLink';
+import LanguagePrompt from './components/LanguagePrompt';
 import { LanguageProvider } from './context/LanguageContext';
 import { WHATSAPP_BULK_QUOTE_LINK } from './constants';
 import { BLOG_POSTS, loadPostBody } from './content/blog/posts';
@@ -185,6 +186,8 @@ export const AppRoutes: React.FC = () => (
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    {/* Asked once, on a first visit, on every page including the brand sites. */}
+    <LanguagePrompt />
   </LanguageProvider>
 );
 

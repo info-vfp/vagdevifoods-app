@@ -8,6 +8,7 @@ import { BLOG_CATEGORIES, BLOG_POSTS } from '../content/blog/posts';
 import { BLOG_TRANSLATIONS } from '../content/blog/blogTranslations';
 import { blogSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const CARD_SIZES = '(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw';
 
@@ -17,6 +18,7 @@ const CARD_SIZES = '(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw';
  * JavaScript see them all.
  */
 const BlogIndexPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = BLOG_TRANSLATIONS[lang];
   const [category, setCategory] = useState<string | null>(null);
@@ -65,7 +67,7 @@ const BlogIndexPage: React.FC = () => {
               <p className="text-[18px] leading-relaxed text-white/85">{t.askSub}</p>
             </div>
             <a
-              href={WHATSAPP_HELLO_LINK}
+              href={wa(WHATSAPP_HELLO_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-[#076B34] text-white min-h-[52px] px-7 rounded-full text-[18px] font-semibold transition-colors"

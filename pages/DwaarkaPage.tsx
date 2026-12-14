@@ -24,6 +24,7 @@ import {
 } from '../content/dwaarkaContent';
 import { dwaarkaProductSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const KICKER = 'text-[12px] font-extrabold tracking-[0.26em] uppercase mb-4';
 const H2 = 'font-display text-[32px] sm:text-5xl leading-[1.06] tracking-tight';
@@ -44,6 +45,7 @@ const POSES: { face: BagFace; colour?: DwaarkaPack['key'] }[] = [
  * logo becomes the story of how raw rice is milled; the lace edges the sections.
  */
 const DwaarkaPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = DWAARKA_TRANSLATIONS[lang];
   const [colour, setColour] = useState<DwaarkaPack['key']>('black');
@@ -98,7 +100,7 @@ const DwaarkaPage: React.FC = () => {
             <LanguageSwitcher className="hidden lg:inline-flex" />
             {/* Hidden on phones, where the sticky action bar carries the same CTA. */}
             <a
-              href={WHATSAPP_DWAARKA_LINK}
+              href={wa(WHATSAPP_DWAARKA_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-2 bg-[#F6CF63] hover:bg-white text-[#071210] px-[18px] py-3 rounded-full text-[12.5px] font-extrabold tracking-[0.11em] uppercase transition-colors duration-300"
@@ -160,7 +162,7 @@ const DwaarkaPage: React.FC = () => {
                 <p className="font-serif text-[21px] sm:text-2xl leading-relaxed text-white/85 max-w-lg mb-8">{t.heroSub}</p>
                 <div className="flex flex-wrap gap-x-5 gap-y-3 items-center">
                   <a
-                    href={WHATSAPP_DWAARKA_LINK}
+                    href={wa(WHATSAPP_DWAARKA_LINK)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 bg-[#F6CF63] text-[#071210] px-8 py-[19px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-1"
@@ -207,7 +209,7 @@ const DwaarkaPage: React.FC = () => {
                   ))}
                 </dl>
                 <a
-                  href={buildWhatsAppLink(`Hello, I'm a trader and would like to know about Dwaarka in the ${colour} bag (${DWAARKA_VARIETY}, raw).\n• City: \n• Firm name: \n• Monthly volume: `)}
+                  href={wa(buildWhatsAppLink(`Hello, I'm a trader and would like to know about Dwaarka in the ${colour} bag (${DWAARKA_VARIETY}, raw).\n• City: \n• Firm name: \n• Monthly volume: `))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="self-start inline-flex items-center gap-2 min-h-[44px] text-[12px] font-extrabold tracking-[0.1em] uppercase text-[#F6CF63] hover:text-white"
@@ -293,7 +295,7 @@ const DwaarkaPage: React.FC = () => {
               </ol>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-16 sm:mb-24">
-                <a href={WHATSAPP_DWAARKA_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 bg-[#071210] hover:bg-brand-whatsapp text-white px-8 py-[18px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-colors duration-300">
+                <a href={wa(WHATSAPP_DWAARKA_LINK)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 bg-[#071210] hover:bg-brand-whatsapp text-white px-8 py-[18px] rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-colors duration-300">
                   <WhatsAppIcon className="w-4 h-4" />
                   {t.heroCta}
                 </a>
@@ -332,7 +334,7 @@ const DwaarkaPage: React.FC = () => {
             <p className="font-serif text-xl sm:text-2xl leading-relaxed mb-9 max-w-lg mx-auto">{t.endSub}</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <a
-                href={WHATSAPP_DWAARKA_LINK}
+                href={wa(WHATSAPP_DWAARKA_LINK)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-[#071210] text-white px-8 py-5 rounded-full text-[13px] font-extrabold tracking-[0.12em] uppercase transition-transform duration-300 hover:-translate-y-1"
@@ -357,7 +359,7 @@ const DwaarkaPage: React.FC = () => {
           </div>
           <div className="flex flex-col gap-2.5">
             <div className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-[#F6CF63] mb-1">Trade enquiries</div>
-            <a href={WHATSAPP_DWAARKA_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm text-white font-semibold hover:text-[#F6CF63]">WhatsApp · {COMPANY_CONTACT_PHONE}</a>
+            <a href={wa(WHATSAPP_DWAARKA_LINK)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm text-white font-semibold hover:text-[#F6CF63]">WhatsApp · {COMPANY_CONTACT_PHONE}</a>
             <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className="inline-flex items-center min-h-[44px] text-[13.5px] hover:text-[#F6CF63]">{COMPANY_CONTACT_EMAIL}</a>
           </div>
           <div className="flex flex-col gap-2.5">

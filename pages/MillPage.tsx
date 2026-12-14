@@ -7,8 +7,10 @@ import { GOOGLE_MAPS_SHARE_URL, WHATSAPP_MILL_VISIT_LINK } from '../constants';
 import { MILL_STAGES, MILL_MACHINERY, MILL_ALBUM } from '../content/millJourney';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const MillPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
 
@@ -76,7 +78,7 @@ const MillPage: React.FC = () => {
           <h2 className={`${H2} mb-4`}>{t.visitTitle}</h2>
           <p className={`${LEAD} !text-brand-dark max-w-[44ch] mx-auto mb-8`}>{t.visitSub}</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <a href={WHATSAPP_MILL_VISIT_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.visitCta}</a>
+            <a href={wa(WHATSAPP_MILL_VISIT_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.visitCta}</a>
             <a href={GOOGLE_MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer" className={BTN_QUIET}>Get directions</a>
           </div>
         </div>

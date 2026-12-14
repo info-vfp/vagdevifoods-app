@@ -8,11 +8,13 @@ import {
 } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 const LINK = 'inline-flex items-center min-h-[40px] text-[17px] text-white/90 hover:text-haldi transition-colors duration-200';
 
 /** Every page ends at the painted wall by the mill gate. */
 const Footer: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
 
@@ -37,7 +39,7 @@ const Footer: React.FC = () => {
           </nav>
 
           <div className="flex flex-col">
-            <a href={WHATSAPP_BULK_QUOTE_LINK} target="_blank" rel="noopener noreferrer" className={LINK}>{t.wa}</a>
+            <a href={wa(WHATSAPP_BULK_QUOTE_LINK)} target="_blank" rel="noopener noreferrer" className={LINK}>{t.wa}</a>
             <a href={COMPANY_TEL_HREF} className={LINK}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
             <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className={LINK}>{COMPANY_CONTACT_EMAIL}</a>
             <p className="text-[16px] leading-relaxed text-white/80 mt-2">{t.hours}</p>

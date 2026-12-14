@@ -11,6 +11,7 @@ import {
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { useLanguage } from '../context/LanguageContext';
 import { PaperAirplaneIcon } from '@heroicons/react/24/outline';
+import { useWa } from '../context/useWa';
 
 // Field names double as the EmailJS template's variables — renaming one silently drops it
 // from the email the sales desk receives.
@@ -32,6 +33,7 @@ const FIELD_ORDER: (keyof FormFields)[] = ['name', 'email', 'phone', 'company', 
 const ENQUIRY_TOPICS = ['Buying rice', 'Stocking your rice', 'Bulk or export', 'My own brand', 'Visiting the mill', 'Samples'];
 
 const ContactPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = MAIN_TRANSLATIONS[lang];
 
@@ -151,7 +153,7 @@ const ContactPage: React.FC = () => {
           <h1 className={`${H1} mb-5`}>{t.contactTitle}</h1>
           <p className={`${LEAD} max-w-[40ch] mb-8`}>{t.contactIntro}</p>
           <div className="flex flex-wrap gap-3">
-            <a href={WHATSAPP_HELLO_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.ctaWhatsapp}</a>
+            <a href={wa(WHATSAPP_HELLO_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.ctaWhatsapp}</a>
             <a href={COMPANY_TEL_HREF} className={BTN_QUIET}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
           </div>
         </div>
@@ -240,7 +242,7 @@ const ContactPage: React.FC = () => {
                       <p className="mt-1">Reach us directly and we will reply the same working day.</p>
                       <div className="mt-4 flex flex-wrap gap-2.5">
                         <a
-                          href={WHATSAPP_BULK_QUOTE_LINK}
+                          href={wa(WHATSAPP_BULK_QUOTE_LINK)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={BTN_CHAT}

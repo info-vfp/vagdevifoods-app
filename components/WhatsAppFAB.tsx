@@ -1,5 +1,6 @@
 import React from 'react';
 import WhatsAppIcon from './WhatsAppIcon';
+import { useWa } from '../context/useWa';
 
 interface WhatsAppFABProps {
   link: string;
@@ -7,10 +8,11 @@ interface WhatsAppFABProps {
 
 // Hidden on phones — MobileActionBar covers that case with larger, thumb-reachable targets.
 const WhatsAppFAB: React.FC<WhatsAppFABProps> = ({ link }) => {
+  const wa = useWa();
   return (
     <aside aria-label="WhatsApp">
     <a
-      href={link}
+      href={wa(link)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp the sales desk"
