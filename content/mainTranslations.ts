@@ -10,7 +10,7 @@ export interface MainTranslation {
   peopleSub: string; brandsTitle: string; doorsTitle: string; faqTitle: string; visitTitle: string;
   visitSub: string; aboutTitle: string; promise: string; millTitle: string; millSub: string;
   albumTitle: string; productsTitle: string; productsSub: string; exportsTitle: string;
-  contactTitle: string; navBlog: string;
+  contactTitle: string; navBlog: string; contactIntro: string;
 }
 
 // The non-English copy is machine-assisted and has not been read by a native speaker yet. The
@@ -22,6 +22,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navExports: 'Exports',
     navContact: 'Contact',
     navBlog: 'Blog',
+    contactIntro: 'WhatsApp is the quickest way to reach us. We’re open 24 hours, every day.',
     navMill: 'The mill',
     enquire: 'Ask on WhatsApp',
     specsTitle: 'Export specifications',
@@ -71,6 +72,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navExports: 'निर्यात',
     navContact: 'संपर्क',
     navBlog: 'ब्लॉग',
+    contactIntro: 'हम तक पहुँचने का सबसे तेज़ तरीका WhatsApp है। हम हर दिन, 24 घंटे खुले रहते हैं।',
     navMill: 'मिल',
     enquire: 'व्हाट्सएप पर पूछें',
     specsTitle: 'निर्यात विवरण',
@@ -120,6 +122,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navExports: 'ఎగుమతులు',
     navContact: 'సంప్రదించండి',
     navBlog: 'బ్లాగ్',
+    contactIntro: 'మమ్మల్ని చేరుకోవడానికి WhatsApp వేగవంతమైన మార్గం. మేము ప్రతి రోజు 24 గంటలు తెరిచి ఉంటాము.',
     navMill: 'మిల్లు',
     enquire: 'వాట్సాప్‌లో అడగండి',
     specsTitle: 'ఎగుమతి ప్రమాణాలు',
@@ -169,6 +172,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navExports: 'ஏற்றுமதி',
     navContact: 'தொடர்பு',
     navBlog: 'வலைப்பதிவு',
+    contactIntro: 'எங்களைத் தொடர்புகொள்ள WhatsApp தான் விரைவான வழி. நாங்கள் ஒவ்வொரு நாளும் 24 மணி நேரமும் திறந்திருக்கிறோம்.',
     navMill: 'ஆலை',
     enquire: 'வாட்ஸ்ஆப்பில் கேளுங்கள்',
     specsTitle: 'ஏற்றுமதி விவரக்குறிப்புகள்',
@@ -218,6 +222,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navExports: 'ರಫ್ತು',
     navContact: 'ಸಂಪರ್ಕ',
     navBlog: 'ಬ್ಲಾಗ್',
+    contactIntro: 'ನಮ್ಮನ್ನು ತಲುಪಲು WhatsApp ಅತ್ಯಂತ ವೇಗದ ದಾರಿ. ನಾವು ಪ್ರತಿದಿನ 24 ಗಂಟೆ ತೆರೆದಿರುತ್ತೇವೆ.',
     navMill: 'ಮಿಲ್',
     enquire: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ',
     specsTitle: 'ರಫ್ತು ವಿಶೇಷಣಗಳು',
@@ -268,6 +273,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navExports: 'برآمدات',
     navContact: 'رابطہ کریں',
     navBlog: 'بلاگ',
+    contactIntro: 'ہم تک پہنچنے کا سب سے تیز طریقہ WhatsApp ہے۔ ہم ہر دن، 24 گھنٹے کھلے رہتے ہیں۔',
     navMill: 'مل',
     enquire: 'واٹس ایپ پر معلومات حاصل کریں',
     specsTitle: 'ایکسپورٹ کی تفصیلات',

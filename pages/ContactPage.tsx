@@ -149,7 +149,7 @@ const ContactPage: React.FC = () => {
       <section className={`${WRAP} pt-10 sm:pt-16 pb-14 sm:pb-20 grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16 items-center`}>
         <div>
           <h1 className={`${H1} mb-5`}>{t.contactTitle}</h1>
-          <p className={`${LEAD} max-w-[40ch] mb-8`}>WhatsApp is the quickest way to reach us. We’re around Monday to Saturday, nine in the morning to six in the evening.</p>
+          <p className={`${LEAD} max-w-[40ch] mb-8`}>{t.contactIntro}</p>
           <div className="flex flex-wrap gap-3">
             <a href={WHATSAPP_HELLO_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.ctaWhatsapp}</a>
             <a href={COMPANY_TEL_HREF} className={BTN_QUIET}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
