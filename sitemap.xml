@@ -22,6 +22,8 @@
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/arrival.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/hut.webp</image:loc></image:image>
   </url>
   <url>
@@ -72,7 +74,6 @@
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/dwaarka/pack_black_jsr.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr-sm.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_fall.webp</image:loc></image:image>
   </url>
   <url>
@@ -128,7 +129,6 @@
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_black_hmt.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
-    <image:image><image:loc>https://vagdevifoods.com/images/products/festival/pack_pink_jsr-sm.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/tamil-express</loc>
@@ -140,5 +140,250 @@
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/carry.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/silos.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/rnr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/furnace.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/stack.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_cooking.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands_pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/carry.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_back.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/warehouse_yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/gallery/husk_belt.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lift.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/ponni-rice-guide</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands_pour.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/raw-vs-steam-vs-boiled-rice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/furnace.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands_pour.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/rnr-15048-telangana-sona</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/rnr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/sona-masoori-vs-jsr-vs-hmt</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/what-is-double-boiled-rice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/furnace.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands_pour.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/what-is-hmt-rice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_cooking.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/what-is-jsr-rice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/best-rice-for-biryani-and-pulao</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/jsr_rice.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/rice-quantity-per-person-for-functions</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/how-to-store-rice-at-home</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/stack.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_back.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/pressure-cooker-rice-water-ratio</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_cooking.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/grain_heap.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/telangana-festival-rice-dishes</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/tamil-express/bowl.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/varieties/hmt_rice.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/best-rice-for-idli-and-dosa</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/hands_pour.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/furnace.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/why-aged-rice-cooks-better</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/stack.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/products/tamil-express/pack_ponni.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/which-rice-bag-size-to-buy</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/carry.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/stack.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/festival/scene.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/bulk-rice-buying-guide</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/furnace.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/how-to-check-rice-quality</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_back.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/reading-a-rice-lab-report</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/kharif-vs-rabi-rice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/warehouse_yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/private-label-rice-packing</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_back.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/rice-bag-label-guide</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_back.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/stack.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/how-a-rice-mill-works</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/gallery/husk_belt.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/miryalaguda-rice-hub</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/warehouse_yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/yard.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/rice-by-products-bran-husk-broken</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/gallery/husk_belt.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/boiler_14ton.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/what-is-sortex-rice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/sorter.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/grain_samples.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/iso-22000-rice-mill</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/polishers.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vagdevifoods.com/blog/rice-export-documents-india</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lift.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/mill/quality_lab.webp</image:loc></image:image>
+    <image:image><image:loc>https://vagdevifoods.com/images/shoot/range.webp</image:loc></image:image>
   </url>
 </urlset>
