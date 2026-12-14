@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import BlogCard from './BlogCard';
 import { H2, LEAD, LINK, WRAP } from './Warm';
 import { getPost, type BlogPostMeta } from '../content/blog/posts';

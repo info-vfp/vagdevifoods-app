@@ -1,7 +1,8 @@
 import React from 'react';
 import { IMAGE_SIZES } from '../content/imageSizes';
 
-type ImgProps = React.ImgHTMLAttributes<HTMLImageElement> & { src: string };
+/** `alt` is required: pass a description, or "" for a purely decorative image. */
+type ImgProps = React.ImgHTMLAttributes<HTMLImageElement> & { src: string; alt: string };
 
 /**
  * An <img> that knows its own intrinsic size and, where they exist, offers smaller variants.
@@ -19,7 +20,7 @@ type ImgProps = React.ImgHTMLAttributes<HTMLImageElement> & { src: string };
  * Defaults to lazy loading. Anything above the fold must opt out with `loading="eager"`;
  * lazy-loading the LCP image delays it, which is the opposite of what we want.
  */
-const Img: React.FC<ImgProps> = ({ src, width, height, loading, decoding, srcSet, sizes, ...rest }) => {
+const Img: React.FC<ImgProps> = ({ src, alt, width, height, loading, decoding, srcSet, sizes, ...rest }) => {
   // Markup references images without a leading slash ('images/mill/…'); tolerate both.
   const key = src.replace(/^\//, '');
   const entry = IMAGE_SIZES[key];
@@ -42,6 +43,7 @@ const Img: React.FC<ImgProps> = ({ src, width, height, loading, decoding, srcSet
   return (
     <img
       src={url}
+      alt={alt}
       srcSet={resolvedSrcSet}
       sizes={resolvedSrcSet ? sizes ?? '100vw' : undefined}
       width={width ?? entry?.w}

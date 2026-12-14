@@ -1,6 +1,6 @@
 import React from 'react';
 import Arrow from '../components/Arrow';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
 import ScrollReveal from '../components/ScrollReveal';

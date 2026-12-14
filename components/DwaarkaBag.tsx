@@ -27,8 +27,10 @@ const DwaarkaBag: React.FC<DwaarkaBagProps> = ({ colour, face, onFace }) => {
 
   // The animation loop reads these, so a change of props steers the running loop rather than
   // tearing it down.
+  // Updated after each render (effects run in order, so before the wake-up below), never
+  // during one: React may render without committing.
   const want = useRef({ colour, face, onFace });
-  want.current = { colour, face, onFace };
+  useEffect(() => { want.current = { colour, face, onFace }; });
   const wake = useRef<() => void>(() => {});
   useEffect(() => wake.current(), [colour, face]);
 

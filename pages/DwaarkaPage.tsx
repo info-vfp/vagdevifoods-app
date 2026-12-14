@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Arrow from '../components/Arrow';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
 import ScrollReveal from '../components/ScrollReveal';
@@ -68,6 +68,9 @@ const DwaarkaPage: React.FC = () => {
   }, []);
 
   const panel = (i: number) => ({
+    // A callback ref: it runs when React attaches the element, not during render. The rule
+    // cannot tell a ref callback built by a helper from a read during render.
+    // eslint-disable-next-line react-hooks/refs
     ref: (el: HTMLDivElement | null) => { panels.current[i] = el; },
     className: 'flex flex-col justify-center py-10 lg:py-16 lg:min-h-[calc(100dvh-72px)]',
   });

@@ -79,7 +79,7 @@ const SuryaCooker: React.FC<{ t: Labels }> = ({ t }) => {
   const timers = useRef<number[]>([]);
   const audio = useRef<AudioContext | null>(null);
   const soundRef = useRef(sound);
-  soundRef.current = sound;
+  useEffect(() => { soundRef.current = sound; }, [sound]);
 
   const clear = () => {
     timers.current.forEach((id) => window.clearTimeout(id));

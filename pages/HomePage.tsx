@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Arrow from '../components/Arrow';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
 import ScrollReveal from '../components/ScrollReveal';
@@ -109,7 +109,10 @@ const HomePage: React.FC = () => {
             </div>
           </ScrollReveal>
         </div>
-        {/* scroll-ps matches the padding: without it, snapping scrolls the padding out of view. */}
+        {/* scroll-ps matches the padding: without it, snapping scrolls the padding out of view.
+            The list scrolls sideways, so it must take keyboard focus to be scrolled without a
+            mouse (WCAG 2.1.1; axe's scrollable-region-focusable). */}
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
         <ol tabIndex={0} aria-label={t.storyTitle} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-jaju flex xl:grid xl:grid-cols-5 xl:max-w-[1240px] xl:mx-auto gap-5 sm:gap-6 overflow-x-auto xl:overflow-visible no-scrollbar snap-x snap-mandatory px-5 sm:px-8 scroll-ps-5 sm:scroll-ps-8 pb-2">
           {STORY.map((s, i) => (
             <li key={s.src} className={`snap-start flex-shrink-0 w-[74vw] sm:w-[300px] xl:w-auto ${i % 2 ? 'xl:mt-12' : ''}`}>

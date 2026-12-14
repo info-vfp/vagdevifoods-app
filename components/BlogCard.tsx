@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Img from './Img';
 import { isBagPicture, type BlogPostMeta } from '../content/blog/posts';
 import type { BlogTranslation } from '../content/blog/blogTranslations';

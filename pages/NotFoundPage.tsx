@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import Img from '../components/Img';

@@ -77,6 +77,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Restore the saved choice after mount, once hydration is safely done.
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
+    // Deliberate: localStorage only exists in the browser, and reading it during the first
+    // render would make hydration disagree with the pre-rendered page.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isLangCode(stored)) setLangState(stored);
     setHydrated(true);
   }, []);

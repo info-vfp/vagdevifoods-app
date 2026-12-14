@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Arrow from '../components/Arrow';
 import SEO from '../components/SEO';
 import Img from '../components/Img';

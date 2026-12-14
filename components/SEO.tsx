@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { GEO_COORDINATES } from '../constants';
 import { SITE_NAME, DEFAULT_SHARE_IMAGE, absoluteUrl, getRouteMeta } from '../content/seo';
 import {

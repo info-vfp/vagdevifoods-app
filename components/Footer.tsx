@@ -1,6 +1,6 @@
 import React from 'react';
 import Img from './Img';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Wall } from './Warm';
 import {
   NAV_LINKS, BRAND_LINKS, SHORT_COMPANY_NAME, COMPANY_NAME, FOOTER_LOGO_URL, COMPANY_CONTACT_EMAIL,

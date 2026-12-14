@@ -31,7 +31,7 @@ const {
 const url = (p) => `${SITE_URL}${p === '/' ? '/' : p}`;
 const list = (items) => items.map((i) => `- ${i}`).join('\n');
 const and = (xs) => `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
-const [iso, fssai, apeda] = F.CERTIFICATIONS;
+const [, fssai, apeda] = F.CERTIFICATIONS;
 
 const summary =
   `${F.COMPANY_NAME} is a rice miller and exporter at Yadgarpally, Miryalaguda, in the Nalgonda ` +

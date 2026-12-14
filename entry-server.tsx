@@ -1,5 +1,5 @@
 import { prerenderToNodeStream } from 'react-dom/static';
-import { StaticRouter } from 'react-router-dom/server';
+import { StaticRouter } from 'react-router';
 import { AppRoutes } from './App';
 
 // Re-exported so the build scripts read routes — and, for llms.txt / llms-full.txt, the

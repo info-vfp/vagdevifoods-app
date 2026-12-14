@@ -32,7 +32,6 @@ const decode = (s) =>
   s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 const headOf = (html) => html.slice(0, html.indexOf('</head>'));
-const count = (s, re) => (s.match(re) || []).length;
 
 /** Every `{"@id": …}` reference in the graph must point at a node defined in the same graph. */
 function checkGraph(where, graph) {

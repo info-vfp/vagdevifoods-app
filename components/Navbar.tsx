@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Img from './Img';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { Bars3Icon, XMarkIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { NAV_LINKS, BRAND_LINKS, SHORT_COMPANY_NAME, NAV_LOGO_URL, WHATSAPP_BULK_QUOTE_LINK } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
@@ -33,7 +33,14 @@ const Navbar: React.FC = () => {
     };
   }, [isOpen, brandsOpen]);
 
-  useEffect(() => { setIsOpen(false); setBrandsOpen(false); }, [location.pathname]);
+  // Close both menus when the page changes. Adjusting state while rendering, rather than in
+  // an effect, avoids a render with the old menu still open on the new page.
+  const [shownPath, setShownPath] = useState(location.pathname);
+  if (shownPath !== location.pathname) {
+    setShownPath(location.pathname);
+    setIsOpen(false);
+    setBrandsOpen(false);
+  }
 
   // The logo is the way home on a desktop; only the phone menu spells it out.
   const links = NAV_LINKS.filter((link) => link.path !== '/');
