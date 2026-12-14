@@ -153,6 +153,8 @@
 /* Nastaliq hangs far above and below the line; the tight leading the Latin headings use
    makes Urdu lines collide. */
 html[lang='ur'] .font-head { line-height: 1.65 !important; }
+/* English set inside an Urdu page (blog posts are written in English) keeps English spacing. */
+html[lang='ur'] [lang='en'] .font-head, html[lang='ur'] .font-head[lang='en'] { line-height: 1.15 !important; }
 
 .vf-muggu path {
   stroke-dasharray: 1;

@@ -16,6 +16,8 @@ interface SEOProps {
     schema?: (object | null)[];
     /** Keep this page out of search results (the 404 page). */
     noindex?: boolean;
+    /** For a blog post: its dates and section, as Open Graph article tags. Sets og:type to article. */
+    article?: { published: string; modified: string; section: string };
 }
 
 /**
@@ -45,6 +47,7 @@ const SEO: React.FC<SEOProps> = ({
     type = 'website',
     schema = [],
     noindex = false,
+    article,
 }) => {
     const { pathname } = useLocation();
     // Normalise "/mill/" -> "/mill" so the canonical never varies by trailing slash.
@@ -91,7 +94,10 @@ const SEO: React.FC<SEOProps> = ({
             <meta name="ICBM" content={`${GEO_COORDINATES.lat}, ${GEO_COORDINATES.lng}`} />
 
             {/* Open Graph */}
-            <meta property="og:type" content={type} />
+            <meta property="og:type" content={article ? 'article' : type} />
+            {article && <meta property="article:published_time" content={`${article.published}T00:00:00+05:30`} />}
+            {article && <meta property="article:modified_time" content={`${article.modified}T00:00:00+05:30`} />}
+            {article && <meta property="article:section" content={article.section} />}
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={resolvedDescription} />
             <meta property="og:image" content={resolvedImage} />

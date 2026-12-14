@@ -105,6 +105,7 @@ export const NAV_LINKS: NavLink[] = [
   { labelKey: "navMill", path: "/mill" },
   { labelKey: "navProducts", path: "/products" },
   { labelKey: "navExports", path: "/business" },
+  { labelKey: "navBlog", path: "/blog" },
   { labelKey: "navContact", path: "/contact" },
 ];
 

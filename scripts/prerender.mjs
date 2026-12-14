@@ -69,6 +69,8 @@ for (const route of ROUTES) {
     //   dist/mill/index.html  -> directory-index hosts serve this for /mill/
     // Emitting both means /mill resolves at 200 without a redirect, so the served URL
     // matches the canonical exactly. The duplication costs ~25KB per route.
+    // Nested routes (/blog/<post>) need their parent folder before the .html can be written.
+    await mkdir(path.dirname(path.join(DIST, `${slug}.html`)), { recursive: true });
     await writeFile(path.join(DIST, `${slug}.html`), page);
     await mkdir(path.join(DIST, slug), { recursive: true });
     await writeFile(path.join(DIST, slug, 'index.html'), page);

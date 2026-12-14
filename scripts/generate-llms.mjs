@@ -15,7 +15,7 @@
  *
  * Runs after the SSR build.
  */
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -25,7 +25,7 @@ const SSR_ENTRY = path.join(ROOT, 'dist-ssr', 'entry-server.js');
 const {
   ROUTES, SITE_URL, SITE_NAME, SITE_FACTS: F, MILL_STAGES, MILL_MACHINERY, SURYA_SKUS, SURYA_COLOURS,
   COOK_METHODS, DWAARKA_SPECS, DWAARKA_COOKING, RICE_PROCESSES, DWAARKA_STEPS, FESTIVAL_PACKS, FESTIVAL_DAYS, FAQ_ITEMS,
-  TE_COACHES, TE_STOPS, TE_DEPARTURES,
+  TE_COACHES, TE_STOPS, TE_DEPARTURES, BLOG_POSTS,
 } = await import(pathToFileURL(SSR_ENTRY).href);
 
 const url = (p) => `${SITE_URL}${p === '/' ? '/' : p}`;
@@ -56,7 +56,27 @@ const keyFacts = list([
   `Surya rice price: ${F.inr(F.SURYA_PRICES.bag26)} per 26 kg bag, ${F.inr(F.SURYA_PRICES.bag30)} per 30 kg bag (about ${F.inr(F.SURYA_PRICES.perKg)} per kg)`,
 ]);
 
-const pages = ROUTES.map((r) => `- [${r.label}](${url(r.path)}): ${r.description}`).join('\n');
+// Blog posts get their own section below, with the short answer rather than the meta description.
+const pages = ROUTES.filter((r) => !r.path.startsWith('/blog/'))
+  .map((r) => `- [${r.label}](${url(r.path)}): ${r.description}`)
+  .join('\n');
+const blogList = BLOG_POSTS.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.summary}`).join('\n');
+
+// The full text of every post, for llms-full.txt: front matter off, headings shifted down
+// a level so each post sits under its own "##" title.
+const POSTS_DIR = path.join(ROOT, 'content', 'blog', 'posts');
+const blogFull = (
+  await Promise.all(
+    BLOG_POSTS.map(async (p) => {
+      const md = (await readFile(path.join(POSTS_DIR, `${p.slug}.md`), 'utf8')).replace(/^---\n[\s\S]*?\n---\n/, '');
+      return `## ${p.title}\n\n${url(`/blog/${p.slug}`)} · ${p.category} · updated ${p.updated}\n\n**Short answer:** ${p.summary}\n\n${md
+        .replace(/^### /gm, '#### ')
+        .replace(/^## /gm, '### ')
+        .replace(/\]\(\//g, `](${SITE_URL}/`)
+        .trim()}`;
+    }),
+  )
+).join('\n\n');
 
 const llms = `# ${F.COMPANY_NAME}
 
@@ -68,9 +88,14 @@ ${keyFacts}
 
 ${pages}
 
+## Blog: rice guides from the mill
+
+${blogList}
+
 ## Full reference
 
-- [Complete site content as Markdown](${SITE_URL}/llms-full.txt): every product, specification, mill stage, cooking guide and FAQ in one file
+- [Complete site content as Markdown](${SITE_URL}/llms-full.txt): every product, specification, mill stage, cooking guide, FAQ and blog post in one file
+- [Blog feed (RSS)](${SITE_URL}/blog/rss.xml)
 
 ## Optional
 
@@ -230,9 +255,17 @@ ${cooking}
 
 ${faq}
 
+# Blog: rice guides from the mill
+
+${blogFull}
+
 ## Pages
 
 ${pages}
+
+## Blog posts
+
+${blogList}
 `;
 
 await writeFile(path.join(ROOT, 'dist', 'llms.txt'), llms);

@@ -7,6 +7,7 @@ import ScrollReveal from '../components/ScrollReveal';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import BrandDoors from '../components/BrandDoors';
 import FaqSection from '../components/FaqSection';
+import BlogTeaser from '../components/BlogTeaser';
 import { BTN_CHAT, BTN_MAIN, BTN_QUIET, H2, LEAD, LINK, Muggu, Print, Wall, WRAP } from '../components/Warm';
 import {
   WHATSAPP_FIND_SHOP_LINK, WHATSAPP_HELLO_LINK, WHATSAPP_MILL_VISIT_LINK, GOOGLE_MAPS_SHARE_URL,
@@ -176,6 +177,8 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <BlogTeaser />
 
       <FaqSection items={FAQ_ITEMS} title={t.faqTitle} />
 

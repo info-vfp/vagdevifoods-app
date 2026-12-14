@@ -14,6 +14,7 @@
  */
 
 import { SURYA_PRICES, inr } from '../constants';
+import { BLOG_POSTS } from './blog/postIndex';
 
 export const SITE_URL = 'https://vagdevifoods.com';
 export const SITE_NAME = 'Vagdevi Food Products';
@@ -174,6 +175,32 @@ export const ROUTES: RouteMeta[] = [
     image: '/og/tamil-express.jpg',
     imageAlt: 'Tamil Express Akshaya Ponni rice, black and gold 26 kg bag',
   },
+  {
+    path: '/blog',
+    title: 'Rice Guides: Varieties, Cooking, Buying & Export | Vagdevi',
+    label: 'Blog',
+    description:
+      'Straight answers about rice from a Telangana mill: JSR, HMT and Sona Masoori compared, cooking and storage, buying in bulk, private label and export.',
+    type: 'CollectionPage',
+    lastModified: BLOG_POSTS.reduce((latest, p) => (p.updated > latest ? p.updated : latest), '2026-12-14'),
+    image: '/og/blog.jpg',
+    imageAlt: 'Rice notes from the Vagdevi mill in Miryalaguda',
+  },
+  // One route per post, from the posts' own front matter (content/blog/posts/*.md). Must come
+  // after /blog: the pre-render writes dist/blog/ for the index first.
+  ...BLOG_POSTS.map(
+    (p): RouteMeta => ({
+      path: `/blog/${p.slug}`,
+      // The brand is appended only where it still fits in a search result.
+      title: `${p.title} | Vagdevi Foods`.length <= 65 ? `${p.title} | Vagdevi Foods` : p.title,
+      label: p.title,
+      description: p.description,
+      type: 'WebPage',
+      lastModified: p.updated,
+      image: `/og/blog/${p.slug}.jpg`,
+      imageAlt: p.imageAlt,
+    }),
+  ),
 ];
 
 /** All canonical paths, used by the prerender and sitemap scripts. */

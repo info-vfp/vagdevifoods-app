@@ -1,7 +1,7 @@
 
 export interface NavLink {
   /** Key into MainTranslation for the visible label. */
-  labelKey: 'navHome' | 'navAbout' | 'navMill' | 'navProducts' | 'navExports' | 'navContact';
+  labelKey: 'navHome' | 'navAbout' | 'navMill' | 'navProducts' | 'navExports' | 'navBlog' | 'navContact';
   path: string;
 }
 

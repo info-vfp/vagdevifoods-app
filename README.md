@@ -19,6 +19,7 @@ Live at **[vagdevifoods.com](https://vagdevifoods.com)**.
 | Preview the production build | `npm run preview` |
 | Optimize newly added images | `npm run images` |
 | Measure images + emit responsive variants | `npm run manifest` |
+| Re-index blog posts and draw missing share cards | `npm run blog` |
 | Rebuild sitemap only | `npm run sitemap` |
 | Rebuild llms.txt / llms-full.txt only | `npm run llms` |
 | Everything CI runs: typecheck → styles → build → SEO | `npm run check` |
@@ -240,6 +241,53 @@ not use IndexNow; it reads the sitemap.
 **Outside the code** (account work, not commits): verify the site in Bing Webmaster Tools
 (it can import the Google Search Console property), submit `sitemap.xml` in both, and keep the
 Google Business Profile's name, address, phone and hours identical to the footer.
+
+## The blog
+
+`/blog` holds plain-English guides about rice: varieties, cooking and storage, buying in bulk,
+the mill and export. They exist to answer what buyers search for and what AI assistants get
+asked, so each post leads with a short answer, keeps a "Questions people ask" section, and
+links to the brand and product pages.
+
+**Adding a post** is one file. Copy any post in `content/blog/posts/`, rename it (the file name
+becomes the URL, `/blog/<file-name>`), and edit the front matter and the Markdown:
+
+```markdown
+---
+title: What Is JSR Rice? Lachkari Kolam Explained        # 65 characters at most
+description: The search-result snippet, 110–165 characters.
+category: Rice varieties          # Rice varieties · Cooking & storage · Buying & business · Inside the mill · Export
+image: images/shoot/grain_heap.webp
+imageAlt: What the photograph shows
+summary: The direct answer, two or three sentences. Shown first and quoted by AI search.
+related: sona-masoori-vs-jsr-vs-hmt, best-rice-for-biryani-and-pulao
+published: 2027-01-10             # optional; updated: is optional too
+---
+
+Opening paragraph…
+
+## A section
+
+## Questions people ask
+
+### A question?
+
+Its answer.
+```
+
+Write values containing `: ` in double quotes. The posts support `##`/`###` headings,
+paragraphs, `-` and `1.` lists, `| tables |`, `> quotes`, `**bold**` and `[links](/path)`.
+
+`npm run build` (and `npm run check`) then does the rest: `scripts/generate-blog-index.mjs`
+checks every post (missing fields, over-long titles, descriptions Google would cut off,
+related posts or images that do not exist) and fails with the file name if anything is
+wrong; writes `content/blog/postIndex.ts`; and draws a share card into `public/og/blog/` for
+any post that has none (delete a card to redraw it). The post then appears in the route list,
+the pre-rendered HTML, `sitemap.xml`, `blog/rss.xml`, `llms.txt` and `llms-full.txt`.
+
+**Facts:** posts state the mill's own facts (certificates, specifications, cooking methods)
+as they are on the rest of the site. Keep them in step when those change, and keep health
+claims cautious: no rice is a medicine.
 
 ## Working with images
 

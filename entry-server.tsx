@@ -13,6 +13,7 @@ export { DWAARKA_SPECS, DWAARKA_COOKING, RICE_PROCESSES, DWAARKA_STEPS } from '.
 export { FESTIVAL_PACKS, FESTIVAL_DAYS } from './content/festivalContent';
 export { TE_COACHES, TE_STOPS, TE_DEPARTURES, TAMIL_EXPRESS_VARIETY } from './content/tamilExpressContent';
 export { FAQ_ITEMS } from './content/faq';
+export { BLOG_POSTS } from './content/blog/postIndex';
 
 /**
  * Renders one route to static HTML at build time.

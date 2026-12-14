@@ -7,6 +7,7 @@ import MobileActionBar from './components/MobileActionBar';
 import SkipLink from './components/SkipLink';
 import { LanguageProvider } from './context/LanguageContext';
 import { WHATSAPP_BULK_QUOTE_LINK } from './constants';
+import { BLOG_POSTS, loadPostBody } from './content/blog/posts';
 
 // One chunk per route. Previously every visitor downloaded all seven pages up front —
 // someone landing on the home page was paying for the contact form's EmailJS client and the
@@ -41,11 +42,28 @@ const DwaarkaPage = lazyPage(() => import('./pages/DwaarkaPage'));
 const FestivalPage = lazyPage(() => import('./pages/FestivalPage'));
 const TamilExpressPage = lazyPage(() => import('./pages/TamilExpressPage'));
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'));
+const BlogIndexPage = lazyPage(() => import('./pages/BlogIndexPage'));
+
+/**
+ * One page per blog post, each loading the post layout and that post's Markdown together.
+ * Loading the body here, rather than inside the page, is what lets preloadRoute fetch both
+ * before React hydrates, so a pre-rendered post is never swapped for a blank fallback.
+ */
+const BLOG_POST_PAGES: Record<string, Page> = Object.fromEntries(
+  BLOG_POSTS.map((post) => [
+    `/blog/${post.slug}`,
+    lazyPage(() =>
+      Promise.all([import('./pages/BlogPostPage'), loadPostBody(post.slug)]).then(([m, body]) => ({
+        default: () => <m.default slug={post.slug} body={body} />,
+      })),
+    ),
+  ]),
+);
 
 const PAGES: Record<string, Page> = {
   '/': HomePage, '/about': AboutPage, '/mill': MillPage, '/products': ProductsPage, '/business': BusinessPage,
   '/contact': ContactPage, '/surya': SuryaPage, '/dwaarka': DwaarkaPage, '/festival': FestivalPage,
-  '/tamil-express': TamilExpressPage,
+  '/tamil-express': TamilExpressPage, '/blog': BlogIndexPage, ...BLOG_POST_PAGES,
 };
 
 /** Loads the code for the page at `pathname`, so React can hydrate it without suspending. */
@@ -156,6 +174,10 @@ export const AppRoutes: React.FC = () => (
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/business" element={<BusinessPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/blog" element={<BlogIndexPage />} />
+        {Object.entries(BLOG_POST_PAGES).map(([path, PostPage]) => (
+          <Route key={path} path={path} element={<PostPage />} />
+        ))}
         {/* A real "not found" page rather than a silent redirect to Home. GitHub Pages serves
             404.html for unknown paths with an HTTP 404 status, so this is a true 404 to search
             engines (not a soft one), and a visitor following a stale link learns why they are

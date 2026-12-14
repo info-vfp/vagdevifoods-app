@@ -10,7 +10,7 @@ export interface MainTranslation {
   peopleSub: string; brandsTitle: string; doorsTitle: string; faqTitle: string; visitTitle: string;
   visitSub: string; aboutTitle: string; promise: string; millTitle: string; millSub: string;
   albumTitle: string; productsTitle: string; productsSub: string; exportsTitle: string;
-  contactTitle: string;
+  contactTitle: string; navBlog: string;
 }
 
 // The non-English copy is machine-assisted and has not been read by a native speaker yet. The
@@ -21,6 +21,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navHome: 'Home',
     navExports: 'Exports',
     navContact: 'Contact',
+    navBlog: 'Blog',
     navMill: 'The mill',
     enquire: 'Ask on WhatsApp',
     specsTitle: 'Export specifications',
@@ -69,6 +70,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navHome: 'होम',
     navExports: 'निर्यात',
     navContact: 'संपर्क',
+    navBlog: 'ब्लॉग',
     navMill: 'मिल',
     enquire: 'व्हाट्सएप पर पूछें',
     specsTitle: 'निर्यात विवरण',
@@ -117,6 +119,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navHome: 'హోమ్',
     navExports: 'ఎగుమతులు',
     navContact: 'సంప్రదించండి',
+    navBlog: 'బ్లాగ్',
     navMill: 'మిల్లు',
     enquire: 'వాట్సాప్‌లో అడగండి',
     specsTitle: 'ఎగుమతి ప్రమాణాలు',
@@ -165,6 +168,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navHome: 'முகப்பு',
     navExports: 'ஏற்றுமதி',
     navContact: 'தொடர்பு',
+    navBlog: 'வலைப்பதிவு',
     navMill: 'ஆலை',
     enquire: 'வாட்ஸ்ஆப்பில் கேளுங்கள்',
     specsTitle: 'ஏற்றுமதி விவரக்குறிப்புகள்',
@@ -213,6 +217,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navHome: 'ಮುಖಪುಟ',
     navExports: 'ರಫ್ತು',
     navContact: 'ಸಂಪರ್ಕ',
+    navBlog: 'ಬ್ಲಾಗ್',
     navMill: 'ಮಿಲ್',
     enquire: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ',
     specsTitle: 'ರಫ್ತು ವಿಶೇಷಣಗಳು',
@@ -262,6 +267,7 @@ export const MAIN_TRANSLATIONS: Record<LangCode, MainTranslation> = {
     navHome: 'ہوم',
     navExports: 'برآمدات',
     navContact: 'رابطہ کریں',
+    navBlog: 'بلاگ',
     navMill: 'مل',
     enquire: 'واٹس ایپ پر معلومات حاصل کریں',
     specsTitle: 'ایکسپورٹ کی تفصیلات',

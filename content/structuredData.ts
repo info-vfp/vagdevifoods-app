@@ -34,6 +34,7 @@ import {
 } from '../constants';
 import { SITE_URL, SITE_NAME, SITE_LOCALE, absoluteUrl, getRouteMeta } from './seo';
 import type { FaqItem } from './faq';
+import type { BlogPostMeta } from './blog/postIndex';
 import { FESTIVAL_PACKS } from './festivalContent';
 import { DWAARKA_PACKS, DWAARKA_SPECS, DWAARKA_VARIETY } from './dwaarkaContent';
 import type { CookMethod, SuryaSku } from './suryaContent';
@@ -212,7 +213,13 @@ export const webPageSchema = (path: string) => {
 /** Trail from Home to the current page — drives breadcrumb display and states hierarchy. */
 export const breadcrumbSchema = (path: string) => {
   const items = [{ name: 'Home', path: '/' }];
-  if (path !== '/') items.push({ name: getRouteMeta(path)?.label ?? path, path });
+  // Every ancestor that is itself a page (/blog for /blog/<post>), then the page.
+  const parts = path.split('/').filter(Boolean);
+  parts.forEach((_, i) => {
+    const at = `/${parts.slice(0, i + 1).join('/')}`;
+    const meta = getRouteMeta(at);
+    if (meta || at === path) items.push({ name: meta?.label ?? at, path: at });
+  });
   return {
     '@type': 'BreadcrumbList',
     '@id': breadcrumbId(path),
@@ -392,3 +399,53 @@ export const buildGraph = (...nodes: (object | null)[]) => ({
   '@context': 'https://schema.org',
   '@graph': nodes.filter(Boolean),
 });
+
+const BLOG_ID = `${SITE_URL}/blog#blog`;
+
+/** The blog itself, listing its posts. */
+export const blogSchema = (posts: readonly BlogPostMeta[]) => ({
+  '@type': 'Blog',
+  '@id': BLOG_ID,
+  url: absoluteUrl('/blog'),
+  name: 'Rice notes from the Vagdevi mill',
+  description: getRouteMeta('/blog')?.description,
+  inLanguage: SITE_LOCALE,
+  publisher: { '@id': ORGANISATION_ID },
+  isPartOf: { '@id': WEBSITE_ID },
+  // Each post in brief. Its full BlogPosting node lives on the post's own page.
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    '@id': `${absoluteUrl(`/blog/${p.slug}`)}#article`,
+    headline: p.title,
+    url: absoluteUrl(`/blog/${p.slug}`),
+    datePublished: p.published,
+    dateModified: p.updated,
+    articleSection: p.category,
+  })),
+});
+
+/**
+ * One post. Written by the company rather than a named person: the posts are the mill's
+ * collective knowledge, and inventing an author would be worse for trust than none.
+ */
+export const blogPostingSchema = (post: BlogPostMeta) => {
+  const path = `/blog/${post.slug}`;
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${absoluteUrl(path)}#article`,
+    mainEntityOfPage: { '@id': pageId(path) },
+    isPartOf: { '@type': 'Blog', '@id': BLOG_ID, name: 'Rice notes from the Vagdevi mill', url: absoluteUrl('/blog') },
+    headline: post.title,
+    description: post.description,
+    abstract: post.summary,
+    articleSection: post.category,
+    inLanguage: SITE_LOCALE,
+    wordCount: post.words,
+    timeRequired: `PT${post.minutes}M`,
+    datePublished: post.published,
+    dateModified: post.updated,
+    author: { '@id': ORGANISATION_ID },
+    publisher: { '@id': ORGANISATION_ID },
+    image: [absoluteUrl(`/og/blog/${post.slug}.jpg`), absoluteUrl(`/${post.image}`)],
+  };
+};
