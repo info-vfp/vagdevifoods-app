@@ -13,7 +13,8 @@
  * 2. The photography is capped at 1600px so it holds up on a desktop grid, but the same file
  *    is often shown in a card a few hundred pixels wide — and the certificate scans render as
  *    a 96px strip on a phone. This audience is largely on metered mobile data, so each large
- *    image also gets 400px and 800px siblings and Img serves whichever the device needs.
+ *    image also gets 400, 800 and 1200px siblings (logos get 200 and 400) and Img serves
+ *    whichever the device needs.
  *
  * A variant is only written when it is meaningfully smaller than the source (see
  * MIN_SHRINK_FACTOR) — a 990px file gains nothing from an 800px copy.
@@ -32,19 +33,38 @@ const OUT = path.join(ROOT, 'content', 'imageSizes.ts');
 
 const MEASURABLE = new Set(['.webp', '.png', '.jpg', '.jpeg', '.avif', '.gif']);
 
-const VARIANT_WIDTHS = [400, 800];
 /**
- * Leave small sources alone entirely. Logos and packshots are already well under 100KB, and
- * giving them a srcset means every call site has to describe its rendered width or the
- * browser assumes full-viewport and fetches the *larger* file — a net loss for no gain.
+ * Which copies each folder gets.
+ *
+ * Photographs get 400 and 800 for phones and cards, and 1200 for phones with 3x screens and
+ * 2x laptops: a photo 350 CSS px wide on a 3x phone needs 1050 real pixels, and with only 400
+ * and 800 on offer the browser jumped to the 1600px original, about twice the bytes.
+ *
+ * Logos and packshots are stored large for the brand pages' headers and heroes, but menus,
+ * doors, cards and the festival bag counter draw them 40–220px wide, so they get small copies
+ * too. Logos are encoded at a higher quality: flat colour and hard edges show artefacts.
+ *
+ * A srcset never costs more than the plain file, because the original is always its largest
+ * candidate. But a call site that draws an image small must pass `sizes`, or the browser
+ * assumes the image fills the viewport and takes the original anyway.
  */
-const MIN_SOURCE_WIDTH = 900;
-/** Only emit a variant if the source is at least this many times wider — otherwise it is churn. */
-const MIN_SHRINK_FACTOR = 1.3;
-const QUALITY = 80;
+const DEFAULT_RULE = { widths: [400, 800, 1200], minSource: 900, quality: 80 };
+const RULES_BY_DIR = {
+  logos: { widths: [200, 400], minSource: 0, quality: 88 },
+  products: { widths: [240, 400, 800, 1200], minSource: 0, quality: 82 },
+};
+/** Only emit a copy at least this much narrower than its source: 15% narrower is ~30% fewer bytes. */
+const MIN_SHRINK_FACTOR = 1.15;
+/** Hand-made sizes ('pack_ponni-sm', 'pack_ponni-480') are measured but get no copies of their own. */
+const HAND_SIZED_RE = /-(sm|\d+)$/;
 
+const ALL_WIDTHS = [...new Set([DEFAULT_RULE, ...Object.values(RULES_BY_DIR)].flatMap((r) => r.widths))];
 const variantName = (stem, width) => `${stem}-${width}.webp`;
-const VARIANT_RE = new RegExp(`-(${VARIANT_WIDTHS.join('|')})$`);
+const VARIANT_RE = new RegExp(`-(${ALL_WIDTHS.join('|')})$`);
+
+const ruleFor = (filePath) => RULES_BY_DIR[path.relative(IMAGE_DIR, filePath).split(path.sep)[0]] ?? DEFAULT_RULE;
+const variantsFor = (width, stem, rule) =>
+  width < rule.minSource || HAND_SIZED_RE.test(stem) ? [] : rule.widths.filter((w) => width >= w * MIN_SHRINK_FACTOR);
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -80,8 +100,8 @@ for await (const filePath of walk(IMAGE_DIR)) {
     continue;
   }
 
-  const variants =
-    width < MIN_SOURCE_WIDTH ? [] : VARIANT_WIDTHS.filter((w) => width >= w * MIN_SHRINK_FACTOR);
+  const rule = ruleFor(filePath);
+  const variants = variantsFor(width, stem, rule);
 
   for (const w of variants) {
     const variantPath = path.join(path.dirname(filePath), variantName(stem, w));
@@ -89,7 +109,7 @@ for await (const filePath of walk(IMAGE_DIR)) {
 
     await sharp(filePath)
       .resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: QUALITY, effort: 5 })
+      .webp({ quality: rule.quality, alphaQuality: 100, effort: 6 })
       .toFile(variantPath);
     generated++;
   }
