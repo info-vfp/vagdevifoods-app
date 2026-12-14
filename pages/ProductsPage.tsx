@@ -2,9 +2,9 @@ import React from 'react';
 import Arrow from '../components/Arrow';
 import SEO from '../components/SEO';
 import Img from '../components/Img';
-import BrandDoors from '../components/BrandDoors';
+import BrandDoors, { doorPackSizes } from '../components/BrandDoors';
 import { H1, H2, LEAD, LINK, WRAP } from '../components/Warm';
-import { RICE_VARIETIES_DATA, PACK_SIZES, BYPRODUCTS_DATA, buildVarietyQuoteLink } from '../constants';
+import { RICE_VARIETIES_DATA, PACK_SIZES, BYPRODUCTS_DATA, FESTIVAL_PACK_PINK_URL, buildVarietyQuoteLink } from '../constants';
 import { MAIN_TRANSLATIONS } from '../content/mainTranslations';
 import { productSchemas } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
@@ -30,12 +30,12 @@ const ProductsPage: React.FC = () => {
           <p className={`${LEAD} mb-10 sm:mb-14`}>{t.productsSub}</p>
 
           <div className="grid md:grid-cols-3 gap-5">
-            {RICE_VARIETIES_DATA.map((v) => (
+            {RICE_VARIETIES_DATA.map((v, i) => (
               <div key={v.name} className="bg-white rounded-[32px] overflow-hidden flex flex-col">
                 {/* The rice in a round plate, half over the edge of the card. */}
                 <div className="bg-haldi-soft pt-9 pb-7 grid place-items-center">
                   <div className="w-[210px] h-[210px] rounded-full overflow-hidden border-[10px] border-white shadow-[0_14px_26px_-10px_rgba(58,27,18,0.35)]">
-                    <Img src={v.imageUrl} alt={`${v.name} rice, close up`} sizes="320px" className="w-full h-full object-cover" />
+                    <Img src={v.imageUrl} alt={`${v.name} rice, close up`} sizes="200px" loading={i === 0 ? 'eager' : undefined} fetchPriority={i === 0 ? 'high' : undefined} className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="p-7 flex flex-col flex-1">
@@ -69,7 +69,7 @@ const ProductsPage: React.FC = () => {
           <div className="flex items-end justify-center gap-5 sm:gap-10">
             {PACK_SIZES.map((pk, i) => (
               <div key={pk.kg} className="text-center w-[30%] max-w-[180px]">
-                <Img src="images/products/festival/pack_pink_jsr-sm.webp" alt="" className="mx-auto h-auto drop-shadow-[0_14px_16px_rgba(58,27,18,0.28)]" style={{ width: `${[62, 88, 98][i]}%` }} />
+                <Img src={FESTIVAL_PACK_PINK_URL} alt="" sizes={doorPackSizes(FESTIVAL_PACK_PINK_URL)} className="mx-auto h-auto drop-shadow-[0_14px_16px_rgba(58,27,18,0.28)]" style={{ width: `${[62, 88, 98][i]}%` }} />
                 <div className="font-head font-semibold text-[28px] sm:text-[34px] leading-none text-brand-dark mt-5 mb-1.5">{pk.kg}</div>
                 <div className="text-[16px] sm:text-[17px] leading-snug text-text-body">{pk.use}</div>
               </div>

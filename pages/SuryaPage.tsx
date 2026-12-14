@@ -71,7 +71,7 @@ const SuryaPage: React.FC = () => {
             <span className="hidden sm:inline">Vagdevi Foods</span>
           </Link>
           <Link to="/surya" className="flex items-center min-h-[44px]">
-            <Img src="images/logos/surya_logo_sm.webp" alt="Vagdevi's Surya" loading="eager" className="h-[50px] w-auto" />
+            <Img src="images/logos/surya_logo_sm.webp" alt="Vagdevi's Surya" loading="eager" sizes="96px" className="h-[50px] w-auto" />
           </Link>
           <div className="lg:flex-1 flex items-center justify-end gap-2.5 min-w-[72px]">
             <LanguageSwitcher className="hidden lg:inline-flex" />
@@ -157,7 +157,7 @@ const SuryaPage: React.FC = () => {
               {SURYA_SKUS.map((s) => (
                 <article key={s.key} className={`sr-card sr-card-${s.key} relative overflow-hidden rounded-[36px] p-7 sm:p-9 text-white flex flex-col`}>
                   <div className="relative flex items-center gap-5 sm:gap-7 mb-6">
-                    <Img src={s.img} alt={`${s.name}, ${s.variety} rice`} sizes="160px" className="w-[112px] sm:w-[150px] h-auto flex-shrink-0 drop-shadow-[0_18px_22px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-rotate-3 hover:-translate-y-1.5" />
+                    <Img src={s.img} alt={`${s.name}, ${s.variety} rice`} className="w-[112px] sm:w-[150px] h-auto flex-shrink-0 drop-shadow-[0_18px_22px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-rotate-3 hover:-translate-y-1.5" />
                     <div>
                       <p lang="en" className="text-[16px] font-semibold text-[#FFE3A3] mb-1">{s.tag}</p>
                       <h3 className="font-head font-bold text-[34px] sm:text-[40px] leading-[1.05]">{s.key === 'pink' ? t.pink : t.black}</h3>
@@ -392,7 +392,7 @@ const SuryaPage: React.FC = () => {
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(94,10,51,0.55),rgba(94,10,51,0.85))]" />
           <div aria-hidden="true" className="sr-sun sr-sun-set"><div className="sr-rays" /></div>
           <div className={`${WRAP} relative py-24 sm:py-32 text-center`}>
-            <Img src="images/logos/surya_brand_logo.webp" alt="Vagdevi's Surya" className="h-20 sm:h-24 w-auto mx-auto mb-7 drop-shadow-[0_10px_26px_rgba(0,0,0,0.35)]" />
+            <Img src="images/logos/surya_brand_logo.webp" alt="Vagdevi's Surya" sizes="(min-width: 640px) 143px, 119px" className="h-20 sm:h-24 w-auto mx-auto mb-7 drop-shadow-[0_10px_26px_rgba(0,0,0,0.35)]" />
             <h2 className="font-head font-bold text-[38px] sm:text-[60px] leading-[1.05] mb-5">{t.endTitle}</h2>
             <p className="text-[19px] sm:text-[22px] leading-relaxed max-w-[44ch] mx-auto mb-9">{t.endSub}</p>
             <div className="flex flex-wrap gap-3 justify-center">
@@ -407,7 +407,7 @@ const SuryaPage: React.FC = () => {
         <div aria-hidden="true" className="sr-band" />
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-12 grid gap-8 md:grid-cols-[1.3fr_1fr_1fr]">
           <div lang="en">
-            <Img src="images/logos/surya_logo_sm.webp" alt="Vagdevi's Surya" className="h-16 w-auto mb-4" />
+            <Img src="images/logos/surya_logo_sm.webp" alt="Vagdevi's Surya" sizes="96px" className="h-16 w-auto mb-4" />
             <p className="text-[17px] leading-relaxed max-w-[40ch]">Surya is a brand of {COMPANY_NAME}, milled at Yadgarpally, Miryalaguda, Telangana.</p>
           </div>
           <div className="flex flex-col gap-1 text-[17px]">

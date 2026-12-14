@@ -19,6 +19,13 @@ import { FESTIVAL_TRANSLATIONS } from '../content/festivalTranslations';
 import { festivalProductSchemas } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
 
+/**
+ * The bags appear three times on this page: in the hero, in the two cards and as the bag
+ * counter. One size hint for all of them, taken from the largest (the hero), means the
+ * browser picks the same file each time and downloads it once.
+ */
+const BAG_SIZES_HINT = '(min-width: 640px) 380px, 190px';
+
 const H2 = 'font-head font-bold text-[36px] sm:text-[52px] leading-[1.05] text-[#2B1A5E]';
 const INK = '#2B1A5E'; // the deep indigo that outlines the Festival lettering
 
@@ -53,7 +60,7 @@ const FestivalPage: React.FC = () => {
             <span className="hidden sm:inline">Vagdevi Foods</span>
           </Link>
           <Link to="/festival" className="flex items-center min-h-[44px]">
-            <Img src={FESTIVAL_LOGO_URL} alt="Surya Festival" loading="eager" className="h-[50px] w-auto" />
+            <Img src={FESTIVAL_LOGO_URL} alt="Surya Festival" loading="eager" sizes="100px" className="h-[50px] w-auto" />
           </Link>
           <div className="lg:flex-1 flex items-center justify-end gap-2.5 min-w-[72px]">
             <LanguageSwitcher className="hidden lg:inline-flex" />
@@ -73,7 +80,7 @@ const FestivalPage: React.FC = () => {
           <div className={`${WRAP} relative grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-center pt-8 sm:pt-12 pb-12 lg:min-h-[calc(100dvh-74px)]`}>
             <div className="relative">
               <h1>
-                <Img src={FESTIVAL_LOGO_URL} alt="Surya Festival" loading="eager" fetchPriority="high" className="fe-pop w-[min(520px,92%)] h-auto -ms-3 mb-5" />
+                <Img src={FESTIVAL_LOGO_URL} alt="Surya Festival" loading="eager" fetchPriority="high" sizes="(min-width: 640px) 520px, 92vw" className="fe-pop w-[min(520px,92%)] h-auto -ms-3 mb-5" />
                 <span className="block font-head font-bold text-[38px] sm:text-[56px] leading-[1.05]" style={{ color: INK }}>{t.heroTitle}</span>
               </h1>
               <p className="text-[20px] sm:text-[22px] leading-relaxed max-w-[38ch] mt-5 mb-8">{t.heroSub}</p>
@@ -84,8 +91,8 @@ const FestivalPage: React.FC = () => {
               <p aria-hidden="true" className="mt-8 inline-flex items-center gap-2 text-[16px] font-medium text-[#7B3FB5]"><span className="fe-dot" />{t.tap}</p>
             </div>
             <div className="relative h-[420px] sm:h-[560px] lg:h-[620px]">
-              <Img src={FESTIVAL_PACKS[1].img} alt={`${FESTIVAL_PACKS[1].name}, ${FESTIVAL_PACKS[1].variety} rice, 26 kg`} sizes="340px" className="fe-bag-back absolute end-[4%] top-[2%] h-[82%] w-auto drop-shadow-[0_24px_30px_rgba(43,26,94,0.3)]" />
-              <Img src={FESTIVAL_PACKS[0].img} alt={`${FESTIVAL_PACKS[0].name}, ${FESTIVAL_PACKS[0].variety} rice, 26 kg`} loading="eager" sizes="380px" className="fe-bag-front absolute start-[2%] bottom-0 h-[88%] w-auto drop-shadow-[0_30px_36px_rgba(43,26,94,0.35)]" />
+              <Img src={FESTIVAL_PACKS[1].img} alt={`${FESTIVAL_PACKS[1].name}, ${FESTIVAL_PACKS[1].variety} rice, 26 kg`} loading="eager" sizes={BAG_SIZES_HINT} className="fe-bag-back absolute end-[4%] top-[2%] h-[82%] w-auto drop-shadow-[0_24px_30px_rgba(43,26,94,0.3)]" />
+              <Img src={FESTIVAL_PACKS[0].img} alt={`${FESTIVAL_PACKS[0].name}, ${FESTIVAL_PACKS[0].variety} rice, 26 kg`} loading="eager" sizes={BAG_SIZES_HINT} className="fe-bag-front absolute start-[2%] bottom-0 h-[88%] w-auto drop-shadow-[0_30px_36px_rgba(43,26,94,0.35)]" />
             </div>
           </div>
         </section>
@@ -143,7 +150,7 @@ const FestivalPage: React.FC = () => {
                   <p className="text-[19px] font-semibold mb-5"><span className="font-head text-[30px] text-[#E4187C]">{bags}</span> {bags === 1 ? t.bag : t.bags}</p>
                   <div aria-hidden="true" className="flex flex-wrap justify-center gap-1.5 mb-6 min-h-[64px]">
                     {Array.from({ length: Math.min(bags, 16) }, (_, i) => (
-                      <Img key={`${pack}-${i}`} src={chosen.img.replace('.webp', '-sm.webp')} alt="" className="fe-drop h-[64px] w-auto" style={{ animationDelay: `${i * 40}ms` }} />
+                      <Img key={`${pack}-${i}`} src={chosen.img} sizes={BAG_SIZES_HINT} alt="" className="fe-drop h-[64px] w-auto" style={{ animationDelay: `${i * 40}ms` }} />
                     ))}
                     {bags > 16 && <span className="self-center font-head font-bold text-[22px]">+{bags - 16}</span>}
                   </div>
@@ -183,7 +190,7 @@ const FestivalPage: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-6">
               {FESTIVAL_PACKS.map((p) => (
                 <div key={p.key} className={`rounded-[36px] p-7 sm:p-10 flex flex-col sm:flex-row items-center gap-7 ${p.key === 'pink' ? 'bg-[#E6007E] text-white' : 'bg-[#1C1A22] text-white'}`}>
-                  <Img src={p.img} alt={`${p.name}, 26 kg bag`} sizes="220px" className="w-[180px] sm:w-[40%] h-auto flex-shrink-0 drop-shadow-[0_20px_26px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-rotate-3 hover:-translate-y-2" />
+                  <Img src={p.img} alt={`${p.name}, 26 kg bag`} sizes={BAG_SIZES_HINT} className="w-[180px] sm:w-[40%] h-auto flex-shrink-0 drop-shadow-[0_20px_26px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-rotate-3 hover:-translate-y-2" />
                   <div>
                     <h3 className="font-head font-bold text-[30px] leading-tight mb-1">{p.variety}</h3>
                     <p className="text-[17px] font-semibold text-white mb-4">{p.name} · 26 kg</p>

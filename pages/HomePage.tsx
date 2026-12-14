@@ -134,10 +134,10 @@ const HomePage: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
             <Print className="col-span-2 lg:col-span-7" src={`${S}crew.webp`} alt="The mill crew around a heap of paddy, one of them waving" caption="The paddy crew. Yes, he’s waving at you." tilt={-1.2} sizes="(min-width: 1024px) 720px, 95vw" ratio="aspect-[3/2]" />
-            <Print className="lg:col-span-5 lg:-ms-6 lg:mt-16" src={`${S}elder.webp`} alt="A man in a red turban sitting among jute sacks" caption="A quiet minute among the sacks" tilt={2} pos="30% center" />
-            <Print className="lg:col-span-4" src={`${S}guard.webp`} alt="The security guard smiling beside the mill’s signboard" caption="The first face at our gate" tilt={1.6} pos="85% center" />
-            <Print className="lg:col-span-4 lg:-mt-10" src={`${S}friends.webp`} alt="Four young men in Vagdevi T-shirts giving a thumbs up" caption="Some of the gang" tilt={-2} />
-            <Print className="lg:col-span-4" src={`${S}pair.webp`} alt="Two mill workers smiling beside a heap of paddy" caption="Partners in paddy" tilt={1} pos="72% center" />
+            <Print className="lg:col-span-5 lg:-ms-6 lg:mt-16" src={`${S}elder.webp`} sizes="(min-width: 1024px) 560px, 48vw" alt="A man in a red turban sitting among jute sacks" caption="A quiet minute among the sacks" tilt={2} pos="30% center" />
+            <Print className="lg:col-span-4" src={`${S}guard.webp`} sizes="(min-width: 1024px) 400px, 48vw" alt="The security guard smiling beside the mill’s signboard" caption="The first face at our gate" tilt={1.6} pos="85% center" />
+            <Print className="lg:col-span-4 lg:-mt-10" src={`${S}friends.webp`} sizes="(min-width: 1024px) 400px, 48vw" alt="Four young men in Vagdevi T-shirts giving a thumbs up" caption="Some of the gang" tilt={-2} />
+            <Print className="lg:col-span-4" src={`${S}pair.webp`} sizes="(min-width: 1024px) 400px, 48vw" alt="Two mill workers smiling beside a heap of paddy" caption="Partners in paddy" tilt={1} pos="72% center" />
           </div>
         </div>
       </section>

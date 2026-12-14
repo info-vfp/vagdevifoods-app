@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-14 pb-10">
         <div className="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_.8fr_.8fr_1.2fr] gap-10 mb-12">
           <div>
-            <Img src={FOOTER_LOGO_URL} alt={`${SHORT_COMPANY_NAME} Logo`} className="h-14 w-auto brightness-0 invert mb-5" />
+            <Img src={FOOTER_LOGO_URL} sizes="190px" alt={`${SHORT_COMPANY_NAME} Logo`} className="h-14 w-auto brightness-0 invert mb-5" />
             <p lang="en" className="text-[18px] leading-relaxed text-white/90 max-w-xs">
               A rice mill in Yadgarpally, just outside Miryalaguda. Feeding people since 2017.
             </p>

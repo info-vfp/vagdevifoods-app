@@ -56,7 +56,7 @@ const TamilExpressPage: React.FC = () => {
             <span className="hidden sm:inline">Vagdevi Foods</span>
           </Link>
           <Link to="/tamil-express" className="flex items-center min-h-[44px]">
-            <Img src={TAMIL_EXPRESS_LOGO_URL} alt="Tamil Express" loading="eager" className="h-[50px] w-auto" />
+            <Img src={TAMIL_EXPRESS_LOGO_URL} alt="Tamil Express" loading="eager" sizes="108px" className="h-[50px] w-auto" />
           </Link>
           <div className="lg:flex-1 flex items-center justify-end gap-2.5 min-w-[72px]">
             <LanguageSwitcher className="hidden lg:inline-flex" />
@@ -78,11 +78,11 @@ const TamilExpressPage: React.FC = () => {
           <div className={`${WRAP} relative grid lg:grid-cols-[1.1fr_.9fr] gap-6 lg:gap-10 items-center pt-8 sm:pt-12 pb-40 sm:pb-48`}>
             <div className="relative z-[2]">
               <p className="inline-flex items-center gap-2.5 mb-6 px-4 py-2 rounded-full border border-[#FFC72C]/40 text-[16px] font-medium text-[#FFC72C]">
-                <Img src="images/logos/surya_logo_sm.webp" alt="" className="h-6 w-auto" />
+                <Img src="images/logos/surya_logo_sm.webp" alt="" loading="eager" sizes="40px" className="h-6 w-auto" />
                 {t.badge}
               </p>
               <h1>
-                <Img src={TAMIL_EXPRESS_LOGO_URL} alt="Tamil Express" loading="eager" fetchPriority="high" className="te-pop w-[min(380px,84%)] h-auto mb-5" />
+                <Img src={TAMIL_EXPRESS_LOGO_URL} alt="Tamil Express" loading="eager" fetchPriority="high" sizes="(min-width: 640px) 380px, 84vw" className="te-pop w-[min(380px,84%)] h-auto mb-5" />
                 <span className="block font-head font-bold text-[34px] sm:text-[46px] leading-[1.08] text-white">{t.heroTitle}</span>
               </h1>
               <p className="text-[19px] sm:text-[21px] leading-relaxed max-w-[40ch] mt-5 mb-8 text-[#E8DCC0]">{t.heroSub}</p>
@@ -188,7 +188,7 @@ const TamilExpressPage: React.FC = () => {
         <section className="bg-[#FFF6DC] text-[#1A1410] py-16 sm:py-24">
           <div className={`${WRAP} grid lg:grid-cols-[1fr_.9fr] gap-12 items-center`}>
             <div>
-              <Img src="images/logos/surya_logo_sm.webp" alt="Vagdevi's Surya" className="h-16 w-auto mb-6" />
+              <Img src="images/logos/surya_logo_sm.webp" alt="Vagdevi's Surya" sizes="96px" className="h-16 w-auto mb-6" />
               <h2 className={`${H2} text-[#1A1410] mb-5`}>{t.trustTitle}</h2>
               <p className="text-[19px] sm:text-[21px] leading-relaxed text-[#4A3B26] mb-8">{t.trustBody}</p>
               <div className="flex flex-wrap gap-3">

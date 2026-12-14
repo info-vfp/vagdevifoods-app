@@ -349,7 +349,7 @@ const DwaarkaPage: React.FC = () => {
       <footer className="bg-[#071210] text-white/75 py-14 px-4 sm:px-6">
         <div className="max-w-[1300px] mx-auto flex flex-wrap gap-8 items-start justify-between">
           <div className="max-w-[340px] flex flex-col gap-3.5">
-            <Img src="images/logos/vagdevi_footer_logo.webp" alt="Vagdevi Food Products" className="h-[42px] w-auto brightness-0 invert opacity-85 self-start" />
+            <Img src="images/logos/vagdevi_footer_logo.webp" alt="Vagdevi Food Products" sizes="150px" className="h-[42px] w-auto brightness-0 invert opacity-85 self-start" />
             <p className="font-serif text-lg leading-relaxed">Dwaarka is a brand of Vagdevi Food Products Private Limited — milled at Yadgarpally, Miryalaguda, Telangana.</p>
           </div>
           <div className="flex flex-col gap-2.5">

@@ -12,6 +12,9 @@ import WhatsAppIcon from './WhatsAppIcon';
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [brandsOpen, setBrandsOpen] = useState(false);
+  // The phone menu is folded to zero height, not removed, so its brand logos would otherwise
+  // download on every page load for a menu most visitors never open. Draw them once it opens.
+  const [menuOpened, setMenuOpened] = useState(false);
   const brandsRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { lang } = useLanguage();
@@ -44,7 +47,7 @@ const Navbar: React.FC = () => {
       <header className="sticky top-0 z-[80] bg-brand-bg/95 backdrop-blur-sm">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 flex items-center gap-4 h-[74px]">
           <Link to="/" aria-label={`${SHORT_COMPANY_NAME}, home`} className="flex items-center min-h-[44px] flex-shrink-0">
-            <Img src={NAV_LOGO_URL} loading="eager" alt={`${SHORT_COMPANY_NAME} Logo`} className="h-10 md:h-11 w-auto" />
+            <Img src={NAV_LOGO_URL} sizes="150px" loading="eager" alt={`${SHORT_COMPANY_NAME} Logo`} className="h-10 md:h-11 w-auto" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5 ms-auto">
@@ -67,7 +70,7 @@ const Navbar: React.FC = () => {
                 {BRAND_LINKS.map((b) => (
                   <Link key={b.path} to={b.path} className="flex items-center gap-4 p-2.5 rounded-2xl hover:bg-haldi-soft/60 transition-colors">
                     <span className="w-[74px] h-[62px] flex-shrink-0 grid place-items-center">
-                      <Img src={b.logo} alt="" className="max-w-full max-h-full w-auto h-auto" />
+                      <Img src={b.logo} sizes="74px" alt="" className="max-w-full max-h-full w-auto h-auto" />
                     </span>
                     <span>
                       <span className="block font-head font-semibold text-[20px] leading-tight text-brand-dark">{b.name}</span>
@@ -94,7 +97,7 @@ const Navbar: React.FC = () => {
           </div>
 
           <button
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => { setIsOpen(!isOpen); setMenuOpened(true); }}
             type="button"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
@@ -131,7 +134,7 @@ const Navbar: React.FC = () => {
               <div className="grid grid-cols-3 gap-2.5 mt-4">
                 {BRAND_LINKS.map((b) => (
                   <Link key={b.path} to={b.path} className="bg-white rounded-2xl p-3 grid place-items-center gap-1.5 text-center">
-                    <span className="h-[58px] grid place-items-center"><Img src={b.logo} alt="" className="max-w-full max-h-[58px] w-auto h-auto" /></span>
+                    <span className="h-[58px] grid place-items-center">{menuOpened && <Img src={b.logo} sizes="100px" alt="" className="max-w-full max-h-[58px] w-auto h-auto" />}</span>
                     <span className="text-[15px] font-semibold text-brand-dark">{b.name}</span>
                   </Link>
                 ))}
