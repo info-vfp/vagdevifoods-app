@@ -5,6 +5,9 @@ Yadgarpally, Miryalaguda, Telangana.
 
 Live at **[vagdevifoods.com](https://vagdevifoods.com)**.
 
+How to make a change: [CONTRIBUTING.md](CONTRIBUTING.md). How the site is kept safe, and how to
+report a problem: [SECURITY.md](SECURITY.md).
+
 ---
 
 ## Quick reference
@@ -13,6 +16,8 @@ Live at **[vagdevifoods.com](https://vagdevifoods.com)**.
 |---|---|
 | Run the site locally | `npm run dev` |
 | Check types | `npm run typecheck` |
+| Lint the code (TypeScript, React hooks, accessibility) | `npm run lint` |
+| Run the unit tests | `npm test` |
 | Check style rules (opacity steps, RTL-safe classes) | `npm run lint:styles` |
 | Check the built site's SEO (after a build) | `npm run check:seo` |
 | Build for production | `npm run build` |
@@ -22,7 +27,7 @@ Live at **[vagdevifoods.com](https://vagdevifoods.com)**.
 | Re-index blog posts and draw missing share cards | `npm run blog` |
 | Rebuild sitemap only | `npm run sitemap` |
 | Rebuild llms.txt / llms-full.txt only | `npm run llms` |
-| Everything CI runs: typecheck → styles → build → SEO | `npm run check` |
+| Everything CI runs: typecheck → lint → styles → tests → build → SEO | `npm run check` |
 | Publish manually (fallback) | `npm run deploy` |
 
 ---
@@ -69,14 +74,24 @@ provider detail in `console.error` rather than on screen: visitors cannot act on
 ## Project structure
 
 ```
-pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka, Festival, Tamil Express, NotFound)
-components/   Shared UI — Navbar, Footer, Warm (buttons, muggu, photo prints), MobileActionBar, SEO, Img, …
-content/      Page copy and data, separated from layout (translations, mill journey and photo album)
+pages/        One component per route (Home, About, Mill, Products, Exports, Contact, Surya, Dwaarka,
+              Festival, Tamil Express, Blog index, Blog post, NotFound)
+components/   Shared UI — Navbar, Footer, Warm (buttons, muggu, photo prints), MobileActionBar, SEO, Img,
+              Markdown, BlogCard, …
+content/      Page copy and data, separated from layout (translations, mill journey, structured data,
+              the route registry in seo.ts); content/blog/ holds the blog posts and their tooling
 context/      LanguageContext — the EN/HI/TE/TA/KN/UR switcher
 constants.ts  Company details, contact numbers, certifications, product data, Surya prices
-scripts/      Maintenance tooling (image optimization, image manifest, prerender, sitemap)
-public/       Static assets served as-is: images/, og/ (share cards), icons/, CNAME
+scripts/      Build and maintenance tooling (images, blog index, prerender with CSP, sitemap, feed,
+              llms.txt, SEO and style checks)
+tests/        Unit tests (Vitest) for parsing, image hints, routes and structured data
+public/       Static assets served as-is: images/, og/ (share cards), icons/, .well-known/, CNAME
+.github/      CI (ci.yml), deploy (deploy.yml), Dependabot and the pull request template
 ```
+
+Source files sit at the repository root rather than in `src/`, as the project was generated.
+Moving them is a mechanical change (every path in the build scripts and docs) best done on
+its own, between feature branches.
 
 ### Routing and pre-rendering
 
@@ -429,16 +444,12 @@ and every one of those PRs runs the Check workflow. Majors arrive one at a time.
 
 **Held on purpose** (and excluded from Dependabot's major updates):
 
-- **Tailwind CSS 3.** `npm audit` reports advisories in its file-watching and glob libraries
-  (`braces`, `micromatch`, `chokidar`). They run only at build time over this repository's own
-  files, so there is no untrusted input to exploit. The fix is Tailwind 4 — a rewrite of the
-  config and of several utilities this design leans on — which deserves its own change with a
-  visual review, not a dependency bump.
-- **React Router 6** (`react-router-dom`, kept on the latest patched 6.30.x). The two
-  advisories fixed only in v7 do not apply here: one needs links built from untrusted input
-  (every link on this site is a fixed path), the other affects the data-router hydration mode
-  this site does not use. v7 also adds about 6KB gzipped to every page. Revisit if links ever
-  take user input, or when v6 stops receiving security fixes.
+- **Tailwind CSS 3.** Tailwind 4 is a rewrite of the config and of several utilities this
+  design leans on, which deserves its own change with a visual review, not a dependency bump.
+  Tailwind runs only at build time over this repository's own files.
+
+React Router moved to v7 (the `react-router` package) in December 2026, when v6 stopped
+receiving fixes for its advisories, including a slow-matching (ReDoS) issue in route matching.
 
 ### Share cards and icons
 
@@ -466,7 +477,7 @@ the second line in the logo orange).
 
 ## Tech stack
 
-React 19 · TypeScript · Vite 6 · Tailwind CSS 3 · React Router 6 · EmailJS
+React 19 · TypeScript · Vite 6 · Tailwind CSS 3 · React Router 7 · EmailJS · ESLint · Vitest
 
 Tailwind is compiled at build time via PostCSS. It is deliberately **not** loaded from the CDN:
 the CDN build compiles styles in the browser, which costs an extra download and shows a flash
