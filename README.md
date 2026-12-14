@@ -574,6 +574,16 @@ reader decodes instantly, which buys width for the five endonyms.
 still has `or` saved in their browser, which `LanguageContext` no longer recognises, so they
 fall back to English rather than to a broken state.
 
+### Header menu width
+
+From 1024px wide the header shows the full menu (Home, Our story, The mill, Our rice, Exports,
+Blog, Contact, Brands) beside the logo, the language picker and WhatsApp. It has 960px to work
+with at 1024px and 1,176px at most. Measured with the current labels, every language fits
+except Tamil (about 1,210px needed at 1024px, 1,420px at 1280px), so in Tamil the links stay
+behind the menu button at every width (`fullMenu` in `components/Navbar.tsx`). Telugu is the
+tightest of the rest (948 of 960px). If you add a menu item or lengthen a label, check every
+language at 1024px and 1280px.
+
 ### Urdu is right-to-left
 
 `LanguageContext` sets `document.documentElement.dir` from `RTL_LANGUAGES`, and the layout is

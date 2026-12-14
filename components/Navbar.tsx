@@ -42,8 +42,17 @@ const Navbar: React.FC = () => {
     setBrandsOpen(false);
   }
 
-  // The logo is the way home on a desktop; only the phone menu spells it out.
-  const links = NAV_LINKS.filter((link) => link.path !== '/');
+  // Home is spelled out as well as being behind the logo: not every visitor knows the logo
+  // is a link.
+  const links = NAV_LINKS;
+  // Tamil's menu words are long: the full menu needs about 1,210px at laptop width and
+  // 1,420px at desktop width, more than the header ever has (960 and 1,176). In Tamil the
+  // links stay behind the menu button at every width; every other language fits from 1024px.
+  // Re-measure if menu labels change (see "Header menu width" in the README).
+  const fullMenu = lang !== 'ta';
+  // A blog post keeps "Blog" highlighted; Home only on the home page itself.
+  const isCurrent = (path: string) =>
+    location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`));
   const linkClass = (active: boolean) =>
     `inline-flex items-center gap-1 px-2.5 xl:px-3.5 min-h-[44px] rounded-full text-[16px] xl:text-[17px] font-medium whitespace-nowrap transition-colors duration-200 ${
       active ? 'bg-haldi-soft text-jaju-dark' : 'text-brand-dark hover:bg-haldi-soft/70'
@@ -57,13 +66,13 @@ const Navbar: React.FC = () => {
             <Img src={NAV_LOGO_URL} sizes="150px" loading="eager" alt={`${SHORT_COMPANY_NAME} Logo`} className="h-10 md:h-11 w-auto" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5 ms-auto">
+          <nav className={`hidden ${fullMenu ? 'lg:flex' : ''} items-center gap-0.5 ms-auto`}>
             {links.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                aria-current={location.pathname === link.path ? 'page' : undefined}
-                className={linkClass(location.pathname === link.path)}
+                aria-current={location.pathname === link.path ? 'page' : isCurrent(link.path) ? 'true' : undefined}
+                className={linkClass(isCurrent(link.path))}
               >
                 {t[link.labelKey]}
               </Link>
@@ -89,7 +98,7 @@ const Navbar: React.FC = () => {
             </div>
           </nav>
 
-          <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+          <div className={`hidden lg:flex items-center gap-2.5 flex-shrink-0 ${fullMenu ? '' : 'lg:ms-auto'}`}>
             <LanguageSwitcher />
             <a
               href={WHATSAPP_BULK_QUOTE_LINK}
@@ -109,7 +118,7 @@ const Navbar: React.FC = () => {
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             aria-label={isOpen ? t.menuClose : t.menuOpen}
-            className="lg:hidden ms-auto min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-full bg-haldi-soft text-brand-dark"
+            className={`${fullMenu ? 'lg:hidden' : 'lg:ms-0'} ms-auto min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-full bg-haldi-soft text-brand-dark`}
           >
             {isOpen ? <XMarkIcon className="h-7 w-7" aria-hidden="true" /> : <Bars3Icon className="h-7 w-7" aria-hidden="true" />}
           </button>
@@ -120,11 +129,11 @@ const Navbar: React.FC = () => {
             out of the tab order and away from screen readers. */}
         <div
           id="mobile-menu"
-          className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+          className={`${fullMenu ? 'lg:hidden' : ''} grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
           inert={!isOpen}
         >
           <div className="overflow-hidden">
-            <div className="px-4 pb-6 max-h-[calc(100dvh-150px)] overflow-y-auto">
+            <div className="px-4 lg:px-8 lg:max-w-[1240px] lg:mx-auto pb-6 max-h-[calc(100dvh-150px)] overflow-y-auto">
               {/* The strip under the header scrolls away with the page, so the menu, which is
                   always one tap from the sticky bar, carries the same choices. */}
               <LanguageStrip className="pb-3" chipClassName="text-brand-dark" activeChipClassName="bg-haldi text-brand-dark" />
@@ -132,13 +141,13 @@ const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  aria-current={location.pathname === link.path ? 'page' : undefined}
-                  className={`block px-4 py-2.5 rounded-2xl font-head text-[24px] font-semibold ${location.pathname === link.path ? 'bg-haldi-soft text-jaju-dark' : 'text-brand-dark'}`}
+                  aria-current={location.pathname === link.path ? 'page' : isCurrent(link.path) ? 'true' : undefined}
+                  className={`block px-4 py-2.5 rounded-2xl font-head text-[24px] font-semibold ${isCurrent(link.path) ? 'bg-haldi-soft text-jaju-dark' : 'text-brand-dark'}`}
                 >
                   {t[link.labelKey]}
                 </Link>
               ))}
-              <div className="grid grid-cols-3 gap-2.5 mt-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
                 {BRAND_LINKS.map((b) => (
                   <Link key={b.path} to={b.path} className="bg-white rounded-2xl p-3 grid place-items-center gap-1.5 text-center">
                     <span className="h-[58px] grid place-items-center">{menuOpened && <Img src={b.logo} sizes="100px" alt="" className="max-w-full max-h-[58px] w-auto h-auto" />}</span>
