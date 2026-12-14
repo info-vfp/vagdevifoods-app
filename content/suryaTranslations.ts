@@ -12,6 +12,8 @@ export interface SuryaTranslation {
   rangeTitle: string; rangeSub: string; sizes: string;
   trustTitle: string; trustBody: string; trustCta: string; trustChips: string[]; directions: string;
   buyersTitle: string; faqTitle: string;
+  /** Short labels for the jump links under the hero. */
+  jump: { label: string; packs: string; colours: string; bag: string; cook: string; buy: string; faq: string };
   endTitle: string; endSub: string; endCta: string;
 }
 
@@ -62,6 +64,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     directions: 'Get directions',
     buyersTitle: 'Who buys Surya',
     faqTitle: 'Questions people ask about Surya',
+    jump: { label: 'On this page', packs: 'Pink or black', colours: 'All 8 bags', bag: 'Read the bag', cook: 'How to cook', buy: 'Where to buy', faq: 'Questions' },
   },
   hi: {
     navCta: 'डीलर खोजें',
@@ -109,6 +112,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     directions: 'रास्ता देखें',
     buyersTitle: 'सूर्य कौन खरीदता है',
     faqTitle: 'सूर्य के बारे में आम सवाल',
+    jump: { label: 'इस पेज पर', packs: 'गुलाबी या काला', colours: 'सभी 8 बोरियाँ', bag: 'बोरी पढ़ें', cook: 'कैसे पकाएँ', buy: 'कहाँ खरीदें', faq: 'सवाल' },
   },
   te: {
     navCta: 'డీలర్ కోసం',
@@ -156,6 +160,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     directions: 'దారి చూడండి',
     buyersTitle: 'సూర్య ఎవరు కొంటారు',
     faqTitle: 'సూర్య గురించి తరచుగా అడిగే ప్రశ్నలు',
+    jump: { label: 'ఈ పేజీలో', packs: 'పింక్ లేదా బ్లాక్', colours: 'మొత్తం 8 బస్తాలు', bag: 'బస్తా చదవండి', cook: 'ఎలా వండాలి', buy: 'ఎక్కడ కొనాలి', faq: 'ప్రశ్నలు' },
   },
   ta: {
     navCta: 'டீலரைத் தேடு',
@@ -203,6 +208,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     directions: 'வழி காட்டு',
     buyersTitle: 'சூர்யாவை யார் வாங்குகிறார்கள்',
     faqTitle: 'சூர்யா பற்றி அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    jump: { label: 'இந்தப் பக்கத்தில்', packs: 'பிங்க் அல்லது பிளாக்', colours: 'அனைத்து 8 மூட்டைகள்', bag: 'மூட்டையைப் படியுங்கள்', cook: 'எப்படி சமைப்பது', buy: 'எங்கே வாங்குவது', faq: 'கேள்விகள்' },
   },
   kn: {
     navCta: 'ಡೀಲರ್ ಹುಡುಕಿ',
@@ -250,6 +256,7 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     directions: 'ದಾರಿ ನೋಡಿ',
     buyersTitle: 'ಸೂರ್ಯ ಯಾರು ಕೊಳ್ಳುತ್ತಾರೆ',
     faqTitle: 'ಸೂರ್ಯ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು',
+    jump: { label: 'ಈ ಪುಟದಲ್ಲಿ', packs: 'ಪಿಂಕ್ ಅಥವಾ ಬ್ಲಾಕ್', colours: 'ಎಲ್ಲಾ 8 ಚೀಲಗಳು', bag: 'ಚೀಲ ಓದಿ', cook: 'ಹೇಗೆ ಬೇಯಿಸುವುದು', buy: 'ಎಲ್ಲಿ ಖರೀದಿಸಬೇಕು', faq: 'ಪ್ರಶ್ನೆಗಳು' },
   },
   // Urdu. Right-to-left: LanguageContext sets dir="rtl" for this code, which flips the
   // layout's logical properties. Machine-translated and not yet checked by a native
@@ -300,5 +307,6 @@ export const SURYA_TRANSLATIONS: Record<LangCode, SuryaTranslation> = {
     directions: 'راستہ دیکھیں',
     buyersTitle: 'Surya کون خریدتا ہے',
     faqTitle: 'Surya کے بارے میں عام سوالات',
+    jump: { label: 'اس صفحے پر', packs: 'گلابی یا کالا', colours: 'تمام 8 بوریاں', bag: 'بوری پڑھیں', cook: 'کیسے پکائیں', buy: 'کہاں خریدیں', faq: 'سوالات' },
   },
 };

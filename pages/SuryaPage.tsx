@@ -20,6 +20,7 @@ import { SURYA_TRANSLATIONS } from '../content/suryaTranslations';
 import { BAG_MARKS, COOK_METHODS, COOK_TIPS, SURYA_BUYERS, SURYA_COLOURS, SURYA_FAQ, SURYA_SKUS, type CookMethod } from '../content/suryaContent';
 import { suryaProductSchemas, cookingHowToSchemas, faqSchema } from '../content/structuredData';
 import { useLanguage } from '../context/LanguageContext';
+import { useWa } from '../context/useWa';
 
 type Pack = 'pink' | 'black';
 
@@ -44,6 +45,7 @@ const TIP_ICONS = [
  * cooker on it can be run.
  */
 const SuryaPage: React.FC = () => {
+  const wa = useWa();
   const { lang } = useLanguage();
   const t = SURYA_TRANSLATIONS[lang];
   const [pack, setPack] = useState<Pack>('pink');
@@ -75,7 +77,7 @@ const SuryaPage: React.FC = () => {
           </Link>
           <div className="lg:flex-1 flex items-center justify-end gap-2.5 min-w-[72px]">
             <LanguageSwitcher className="hidden lg:inline-flex" />
-            <a href={WA_DEALER_LINK} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-[#C2185B] hover:bg-[#9C1048] text-white px-5 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors">
+            <a href={wa(WA_DEALER_LINK)} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-[#C2185B] hover:bg-[#9C1048] text-white px-5 min-h-[46px] rounded-full text-[16px] font-semibold transition-colors">
               {t.navCta}
             </a>
           </div>
@@ -117,8 +119,11 @@ const SuryaPage: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <a href={WA_ORDER_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
-                <p className="text-[17px] font-medium text-white">{price}</p>
+                <a href={wa(WA_ORDER_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.heroCta}</a>
+                <p className="text-[17px] font-medium text-white">
+                  <span className="block">{t.sizes}: <span dir="ltr">10 · 26 · 30 kg</span></span>
+                  {price}
+                </p>
               </div>
             </div>
 
@@ -146,8 +151,19 @@ const SuryaPage: React.FC = () => {
           <div aria-hidden="true" className="sr-band" />
         </section>
 
+        {/* Jump links: the page is long on a phone, so each part is one tap away. */}
+        <nav aria-label={t.jump.label} className="bg-[#3A0A22] text-white">
+          <ul className={`${WRAP} flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]`}>
+            {([['packs', t.jump.packs], ['colours', t.jump.colours], ['bag', t.jump.bag], ['cook', t.jump.cook], ['buy', t.jump.buy], ['faq', t.jump.faq]] as const).map(([id, label]) => (
+              <li key={id} className="flex-shrink-0">
+                <a href={`#${id}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-[16px] font-semibold whitespace-nowrap">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         {/* Pink or black */}
-        <section className="py-16 sm:py-24">
+        <section id="packs" className="scroll-mt-24 py-12 sm:py-24">
           <div className={WRAP}>
             <div className="text-center max-w-[720px] mx-auto mb-10 sm:mb-14">
               <h2 className={`${H2} mb-4`}>{t.pickTitle}</h2>
@@ -185,7 +201,7 @@ const SuryaPage: React.FC = () => {
                       <span className="block text-[16px] font-medium">{inr(SURYA_PRICES.bag30)} / 30 {t.kg}</span>
                     </p>
                     <a
-                      href={buildWhatsAppLink(`Hello, I'd like to order Surya ${s.short} (${s.variety}).\n• Pack size (10 / 26 / 30 kg): \n• Quantity: \n• Delivery city: `)}
+                      href={wa(buildWhatsAppLink(`Hello, I'd like to order Surya ${s.short} (${s.variety}).\n• Pack size (10 / 26 / 30 kg): \n• Quantity: \n• Delivery city: `))}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 min-h-[52px] px-6 rounded-full bg-white text-[17px] font-semibold text-[#3A0A22] hover:bg-[#FFF3D6] transition-colors"
@@ -200,7 +216,7 @@ const SuryaPage: React.FC = () => {
         </section>
 
         {/* Read the bag */}
-        <section className="sr-damask-soft py-16 sm:py-24">
+        <section id="bag" className="scroll-mt-24 sr-damask-soft py-12 sm:py-24">
           <div className={WRAP}>
             <div className="max-w-[760px] mb-10 sm:mb-14">
               <h2 className={`${H2} mb-4`}>{t.bagTitle}</h2>
@@ -211,7 +227,7 @@ const SuryaPage: React.FC = () => {
         </section>
 
         {/* Cook it the way the bag says */}
-        <section id="cook" className="scroll-mt-24 bg-[#FFFBF3] py-16 sm:py-24">
+        <section id="cook" className="scroll-mt-24 bg-[#FFFBF3] py-12 sm:py-24">
           <div className={WRAP}>
             <div className="max-w-[760px] mb-8 sm:mb-10">
               <h2 className={`${H2} mb-4`}>{t.cookTitle}</h2>
@@ -292,17 +308,18 @@ const SuryaPage: React.FC = () => {
         </section>
 
         {/* Eight colours on the shelf */}
-        <section className="bg-[#FFEDC6] py-16 sm:py-24">
+        <section id="colours" className="scroll-mt-24 bg-[#FFEDC6] py-12 sm:py-24">
           <div className={WRAP}>
             <div className="max-w-[760px] mb-10 sm:mb-14">
               <h2 className={`${H2} mb-4`}>{t.rangeTitle}</h2>
               <p className={LEAD}>{t.rangeSub}</p>
             </div>
-            <Stage className="sr-shelf grid grid-cols-2 lg:grid-cols-4 gap-y-12">
+            {/* One sideways row on a phone (eight bags in about a screen); a shelf grid from 640px. */}
+            <Stage role="region" aria-label={t.rangeTitle} tabIndex={0} className="sr-shelf focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2185B] flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-y-12 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-5 px-5 sm:mx-0 sm:px-0 [scrollbar-width:none]">
               {SURYA_COLOURS.map((c, i) => (
-                <div key={c.name} className="sr-slot" style={{ '--i': i % 4 } as React.CSSProperties}>
+                <div key={c.name} className="sr-slot flex-shrink-0 w-[46vw] sm:w-auto snap-start" style={{ '--i': i % 4 } as React.CSSProperties}>
                   <div className="sr-plank">
-                    <Img src={c.img} alt={`Surya ${c.name} bag, ${c.variety}`} sizes="120px" className="sr-drop h-[160px] sm:h-[210px] w-auto" />
+                    <Img src={c.img} alt={`Surya ${c.name} bag, ${c.variety}`} sizes="120px" className="sr-drop h-[120px] sm:h-[210px] w-auto" />
                   </div>
                   <div className="px-3 sm:px-5 pt-5">
                     <h3 className="font-head font-bold text-[24px] sm:text-[26px] leading-tight text-[#3A0A22] flex items-center gap-2.5">
@@ -310,7 +327,8 @@ const SuryaPage: React.FC = () => {
                       <span lang="en">{c.name}</span>
                     </h3>
                     <p lang="en" className="text-[16px] font-semibold text-[#9C1048] mb-1.5">{c.variety}</p>
-                    <p lang="en" className="text-[17px] leading-snug text-[#4A2A38] mb-2">{c.d}</p>
+                    {/* The story line is for larger screens; on a phone the name, rice and sizes say enough. */}
+                    <p lang="en" className="hidden sm:block text-[17px] leading-snug text-[#4A2A38] mb-2">{c.d}</p>
                     <p className="text-[15px] text-[#6B4A58]">{t.sizes}: <span lang="en">{c.sizes}</span></p>
                   </div>
                 </div>
@@ -320,7 +338,7 @@ const SuryaPage: React.FC = () => {
         </section>
 
         {/* Where it comes from */}
-        <section className="bg-white py-16 sm:py-24">
+        <section className="bg-white py-12 sm:py-24">
           <div className={`${WRAP} grid lg:grid-cols-[1fr_1fr] gap-12 items-center`}>
             <div>
               <h2 className={`${H2} mb-5`}>{t.trustTitle}</h2>
@@ -335,7 +353,7 @@ const SuryaPage: React.FC = () => {
                 <a href={GOOGLE_MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer" className={`${BTN} border-2 border-[#5E0A33]/25 text-[#5E0A33] hover:border-[#5E0A33]`}>{t.directions}</a>
               </div>
             </div>
-            <div className="relative grid grid-cols-2 gap-4 sm:gap-5 max-w-[560px] mx-auto lg:mx-0">
+            <div className="relative hidden sm:grid grid-cols-2 gap-4 sm:gap-5 max-w-[560px] mx-auto lg:mx-0">
               <Print src="images/shoot/sorter.webp" alt="A worker at the colour sorter in the Vagdevi mill" caption="the colour sorter" tilt={-2.5} sizes="(min-width: 1024px) 270px, 45vw" className="col-span-2 sm:col-span-1" />
               <Print src="images/shoot/lab.webp" alt="Two men in hairnets testing rice samples in the mill laboratory" caption="every lot is tested" tilt={2} sizes="(min-width: 1024px) 270px, 45vw" ratio="aspect-[4/5]" />
               <Print src="images/shoot/stack.webp" alt="Sacks of paddy stacked to the roof in the mill godown" caption="paddy from nearby farms" tilt={-1.5} sizes="(min-width: 1024px) 270px, 45vw" ratio="aspect-[4/5]" className="sm:-mt-24" />
@@ -344,18 +362,18 @@ const SuryaPage: React.FC = () => {
         </section>
 
         {/* Who buys it */}
-        <section className="py-16 sm:py-24">
+        <section id="buy" className="scroll-mt-24 py-12 sm:py-24">
           <div className={WRAP}>
             <h2 className={`${H2} mb-10 sm:mb-14`}>{t.buyersTitle}</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {SURYA_BUYERS.map((b) => (
                 <article key={b.who} className="bg-white rounded-[32px] overflow-hidden flex flex-col shadow-[0_20px_40px_-34px_rgba(94,10,51,0.6)]">
-                  <Img src={b.img} alt={b.alt} sizes="(min-width: 768px) 380px, 92vw" className="w-full aspect-[16/10] object-cover" />
+                  <Img src={b.img} alt={b.alt} sizes="(min-width: 768px) 380px, 92vw" className="hidden sm:block w-full aspect-[16/10] object-cover" />
                   <div lang="en" className="p-6 sm:p-7 flex flex-col gap-3 flex-1">
                     <p className="text-[16px] font-semibold text-[#9C1048]">{b.who}</p>
                     <h3 className="font-head font-bold text-[26px] leading-tight text-[#3A0A22]">{b.t}</h3>
                     <p className="text-[17px] leading-relaxed text-[#4A2A38]">{b.d}</p>
-                    <a href={buildWhatsAppLink(b.waMessage)} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 min-h-[44px] text-[17px] font-semibold text-[#C2185B] underline underline-offset-[6px] decoration-2 decoration-[#FFC83D] hover:decoration-[#C2185B]">
+                    <a href={wa(buildWhatsAppLink(b.waMessage))} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 min-h-[44px] text-[17px] font-semibold text-[#C2185B] underline underline-offset-[6px] decoration-2 decoration-[#FFC83D] hover:decoration-[#C2185B]">
                       {b.cta} <Arrow />
                     </a>
                   </div>
@@ -366,7 +384,7 @@ const SuryaPage: React.FC = () => {
         </section>
 
         {/* What people search for, answered */}
-        <section className="pb-16 sm:pb-24" aria-labelledby="sr-faq">
+        <section id="faq" className="scroll-mt-24 pb-12 sm:pb-24" aria-labelledby="sr-faq">
           <div className={`${WRAP} !max-w-[900px]`}>
             <h2 id="sr-faq" className={`${H2} mb-8 sm:mb-10`}>{t.faqTitle}</h2>
             <div className="flex flex-col gap-3">
@@ -391,12 +409,12 @@ const SuryaPage: React.FC = () => {
           <Img src="images/shoot/sunset.webp" alt="" sizes="100vw" className="absolute inset-0 w-full h-full object-cover" />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(94,10,51,0.55),rgba(94,10,51,0.85))]" />
           <div aria-hidden="true" className="sr-sun sr-sun-set"><div className="sr-rays" /></div>
-          <div className={`${WRAP} relative py-24 sm:py-32 text-center`}>
+          <div className={`${WRAP} relative py-16 sm:py-32 text-center`}>
             <Img src="images/logos/surya_brand_logo.webp" alt="Vagdevi's Surya" sizes="(min-width: 640px) 143px, 119px" className="h-20 sm:h-24 w-auto mx-auto mb-7 drop-shadow-[0_10px_26px_rgba(0,0,0,0.35)]" />
             <h2 className="font-head font-bold text-[38px] sm:text-[60px] leading-[1.05] mb-5">{t.endTitle}</h2>
             <p className="text-[19px] sm:text-[22px] leading-relaxed max-w-[44ch] mx-auto mb-9">{t.endSub}</p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href={WA_DEALER_LINK} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.endCta}</a>
+              <a href={wa(WA_DEALER_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.endCta}</a>
               <a href={COMPANY_TEL_HREF} className={`${BTN} border-2 border-white/60 text-white hover:bg-white/10`}><span dir="ltr">{COMPANY_CONTACT_PHONE}</span></a>
             </div>
           </div>
@@ -411,7 +429,7 @@ const SuryaPage: React.FC = () => {
             <p className="text-[17px] leading-relaxed max-w-[40ch]">Surya is a brand of {COMPANY_NAME}, milled at Yadgarpally, Miryalaguda, Telangana.</p>
           </div>
           <div className="flex flex-col gap-1 text-[17px]">
-            <a href={WA_DEALER_LINK} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center font-semibold hover:underline">WhatsApp <span dir="ltr" className="ms-1.5">{COMPANY_CONTACT_PHONE}</span></a>
+            <a href={wa(WA_DEALER_LINK)} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center font-semibold hover:underline">WhatsApp <span dir="ltr" className="ms-1.5">{COMPANY_CONTACT_PHONE}</span></a>
             <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className="min-h-[44px] inline-flex items-center hover:underline">{COMPANY_CONTACT_EMAIL}</a>
             <span lang="en" className="min-h-[44px] inline-flex items-center">FSSAI 13618008000475 · ISO 22000:2018</span>
           </div>

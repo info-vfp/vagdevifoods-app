@@ -574,6 +574,24 @@ reader decodes instantly, which buys width for the five endonyms.
 still has `or` saved in their browser, which `LanguageContext` no longer recognises, so they
 fall back to English rather than to a broken state.
 
+### Built for the people who actually visit
+
+Most visitors are shopkeepers, wholesalers, caterers and households in small towns and
+villages, reading on a budget Android phone, often in Telugu, Hindi, Tamil, Kannada or Urdu.
+Pages are judged at 360px on slow mobile data first:
+
+- **The first screen sells.** Home and Our rice open with what we sell (JSR, HMT, RNR; steam or
+  double boiled; 10–50 kg bags; seven states) and an "Ask today's rate" WhatsApp button.
+  Prices are not listed: rates change every few days.
+- **Short pages.** Shared compact blocks (`components/OrderBlocks.tsx`): rice cards, a row per
+  kind of visitor (shop, caterer, bulk, home, farmer), brand tiles and four trust points.
+  Long brand pages get jump links (Surya) and drop decorative photos on phones.
+- **Language on the first visit.** `components/LanguagePrompt.tsx` asks once, at the bottom
+  of the screen, with the phone's own language first. It does not block the page.
+- **WhatsApp in the reader's language.** Every WhatsApp button passes its link through
+  `useWa()`; `content/whatsapp.ts` swaps a known English message for the chosen language
+  (`tests/whatsapp.test.ts` fails if a shared message has no translation).
+
 ### Header menu width
 
 From 1024px wide the header shows the full menu (Home, Our story, The mill, Our rice, Exports,

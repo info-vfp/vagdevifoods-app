@@ -181,6 +181,9 @@ html[lang='ur'] [lang='en'] .font-head, html[lang='ur'] .font-head[lang='en'] { 
 /* A slow settle on the big photographs, like stepping closer. */
 .vf-settle { animation: vf-settle 7s ease-out backwards; }
 @keyframes vf-settle { from { transform: scale(1.07); } }
+/* The first-visit language question slides up from the action bar. */
+.vf-rise { animation: vf-rise .45s cubic-bezier(.2,.8,.2,1) backwards .6s; }
+@keyframes vf-rise { from { opacity: 0; transform: translateY(18px); } }
 
 /* --- Dwaarka microsite ------------------------------------------------------
    Everything is cut from the bag's print artwork: the filigree ring, the lace, the
@@ -518,7 +521,7 @@ button:hover > .sr-turn-icon { transform: rotate(180deg); }
 @keyframes sr-steam { 0% { opacity: 0; transform: translateY(10px) scale(.4); } 25% { opacity: .95; } 100% { opacity: 0; transform: translateY(-34px) scale(1.6); } }
 
 /* Eight bags on wooden shelves. Neighbouring planks touch, so each row reads as one shelf. */
-.sr-plank { position: relative; height: 196px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+.sr-plank { position: relative; height: 150px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
 .sr-plank::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 16px; background: linear-gradient(#D49A5C, #A2672F 60%, #7E4C22); box-shadow: 0 12px 14px -8px rgba(90, 45, 10, .5); }
 @media (min-width: 640px) { .sr-plank { height: 250px; } }
 .sr-drop { position: relative; z-index: 1; transform-origin: 50% 100%; filter: drop-shadow(0 12px 10px rgba(80, 30, 10, .35)); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
