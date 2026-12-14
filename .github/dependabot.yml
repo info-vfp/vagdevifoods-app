@@ -16,8 +16,6 @@ updates:
       # Deliberately held back — see "Dependencies held on purpose" in the README.
       - dependency-name: tailwindcss
         update-types: [version-update:semver-major]
-      - dependency-name: react-router-dom
-        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

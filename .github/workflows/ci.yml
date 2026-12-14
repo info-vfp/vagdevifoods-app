@@ -4,8 +4,13 @@ name: Check
 # instead of on main — where Build & Deploy would publish it. Before this existed nothing ran
 # until after a merge, and the deploy itself never type-checked.
 #
-# `npm run check` = typecheck → style rules → build (pre-render, sitemap, llms.txt) → SEO
-# checks on the built HTML. The same command runs before every deploy and `npm run deploy`.
+# `npm run check` = typecheck → code lint → style rules → unit tests → build (pre-render,
+# sitemap, feed, llms.txt) → SEO checks on the built HTML. The same command runs before every
+# deploy and `npm run deploy`.
+#
+# Actions are pinned to a full commit, not a movable tag, so a compromised or re-pointed tag
+# cannot change what runs here. Dependabot still proposes updates (with the version in the
+# trailing comment).
 on:
   pull_request:
   workflow_dispatch:
@@ -24,16 +29,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      # Fails the pull request if a package the site ships to browsers has a known high or
+      # critical vulnerability. Build-only tools are reported but do not block.
+      - name: Audit production dependencies
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm audit --audit-level=high || echo "::warning title=Dev dependency advisory::npm audit reports a high-severity advisory in a build-only package."
 
       # No EmailJS variables here on purpose: pull requests from forks cannot read them,
       # and the build succeeds without them (the contact form compiles to its fallback).
