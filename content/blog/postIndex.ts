@@ -77,7 +77,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 538,
+    "words": 536,
     "minutes": 2
   },
   {
@@ -113,7 +113,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 594,
+    "words": 579,
     "minutes": 3
   },
   {
@@ -149,7 +149,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 581,
+    "words": 573,
     "minutes": 3
   },
   {
@@ -167,7 +167,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 560,
+    "words": 562,
     "minutes": 3
   },
   {
@@ -311,7 +311,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 630,
+    "words": 617,
     "minutes": 3
   },
   {
@@ -347,7 +347,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 632,
+    "words": 593,
     "minutes": 3
   },
   {
@@ -375,7 +375,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     "category": "Buying & business",
     "image": "images/shoot/range.webp",
     "imageAlt": "A row of rice bags in different brand colours",
-    "summary": "In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number and lab report.",
+    "summary": "In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number on every bag.",
     "related": [
       "bulk-rice-buying-guide",
       "rice-bag-label-guide",
@@ -383,7 +383,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 654,
+    "words": 644,
     "minutes": 3
   },
   {
@@ -401,7 +401,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 528,
+    "words": 509,
     "minutes": 2
   },
   {
@@ -419,7 +419,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 658,
+    "words": 654,
     "minutes": 3
   },
   {
@@ -491,7 +491,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
     "published": "2026-12-14",
     "updated": "2026-12-14",
-    "words": 549,
+    "words": 546,
     "minutes": 2
   },
   {

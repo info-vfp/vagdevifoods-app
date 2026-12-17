@@ -4,7 +4,7 @@ description: How private-label rice works in India: choosing the rice, bag sizes
 category: Buying & business
 image: images/shoot/range.webp
 imageAlt: A row of rice bags in different brand colours
-summary: In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number and lab report.
+summary: In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number on every bag.
 related: bulk-rice-buying-guide, rice-bag-label-guide, iso-22000-rice-mill
 ---
 
@@ -16,7 +16,7 @@ Many of the rice brands on shop shelves don't own a mill. They work with one. Th
 2. **You choose the bag:** size (10, 26, 30 or 50 kg) and material (woven PP or jute).
 3. **You supply the artwork:** your brand name, design and all the information the law requires.
 4. **The mill makes a sample**, and you approve the rice and the printed bag.
-5. **The mill packs your order**, with a lot number on every bag and a lab report for every lot.
+5. **The mill packs your order**, with a lot number on every bag.
 6. **You sell it** under your own name.
 
 ## Choosing the rice
@@ -52,7 +52,7 @@ As a brand owner selling food, you will need your own **FSSAI registration or li
 ## Why work with a certified mill
 
 - **Consistent rice** from lot to lot, because the mill controls drying, milling and sorting
-- **Traceability:** a lot number on every bag that ties back to a milling date and lab report
+- **Traceability:** a lot number on every bag that ties back to a milling date
 - **Food-safety systems** already in place. See [what ISO 22000 means](/blog/iso-22000-rice-mill)
 - **No capital** tied up in machinery
 

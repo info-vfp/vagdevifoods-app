@@ -8,7 +8,7 @@ summary: A rice lab report tells you how a lot will store, look and cook. Moistu
 related: bulk-rice-buying-guide, rice-export-documents-india, how-to-check-rice-quality
 ---
 
-A good rice mill tests every lot before it ships and sends a report with it. We do, and so should any supplier you buy from in bulk. But a report is only useful if you know what to look for.
+When you buy rice in bulk, it is worth asking the mill for the test figures of the lot. But a report is only useful if you know what to look for.
 
 ## The main lines on a rice lab report
 
@@ -95,6 +95,3 @@ It depends on the grade. Premium rice is typically under 5 percent, and top expo
 
 A reading from a whiteness meter, often made by Kett. Higher numbers mean whiter rice.
 
-### Does Vagdevi send a lab report with every lot?
-
-Yes. We test moisture, whiteness, broken grains and length in our own lab, and a signed report travels with every lot.

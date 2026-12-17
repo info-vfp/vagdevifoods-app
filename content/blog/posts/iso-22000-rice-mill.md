@@ -28,7 +28,7 @@ For a mill like ours, the system covers the whole journey of the grain:
 | Storage | Pests, moisture | Steel silos, pest control, regular checks |
 | Milling | Stones, metal, glass | Cleaners, de-stoners, magnets, colour sorting |
 | Packing | Contamination, wrong labels | Clean bags, line checks, lot numbering |
-| Dispatch | Mix-ups | Lot records that tie each bag to its milling date and lab report |
+| Dispatch | Mix-ups | Lot records that tie each bag to its milling date |
 
 ## What a certificate tells a buyer
 

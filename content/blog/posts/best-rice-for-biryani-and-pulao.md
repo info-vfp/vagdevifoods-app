@@ -32,9 +32,9 @@ JSR is a medium-fine grain that behaves very well in rice dishes:
 
 That is why our [Festival](/festival) rice, made for weddings and celebrations, is JSR in the pink bag. More in [what is JSR rice](/blog/what-is-jsr-rice).
 
-## How our kitchen cooks JSR biryani and pulao
+## A simple way to cook JSR biryani and pulao
 
-This method isn't printed on the bag; it is how we do it at home:
+This method isn't printed on the bag; it is a common home method that suits JSR:
 
 1. **Soak a full 30 minutes.** A longer soak and a shorter boil let the grain grow longer instead of breaking when you layer it.
 2. **Par-boil to about 70 percent** in plenty of salted water with a bay leaf and a few cloves. The grain should still resist at the centre.
