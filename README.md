@@ -580,12 +580,13 @@ Most visitors are shopkeepers, wholesalers, caterers and households in small tow
 villages, reading on a budget Android phone, often in Telugu, Hindi, Tamil, Kannada or Urdu.
 Pages are judged at 360px on slow mobile data first:
 
-- **The first screen sells.** Home and Our rice open with what we sell (JSR, HMT, RNR; steam or
-  double boiled; 10–50 kg bags; seven states) and an "Ask today's rate" WhatsApp button.
-  Prices are not listed: rates change every few days.
-- **Short pages.** Shared compact blocks (`components/OrderBlocks.tsx`): rice cards, a row per
-  kind of visitor (shop, caterer, bulk, home, farmer), brand tiles and four trust points.
-  Long brand pages get jump links (Surya) and drop decorative photos on phones.
+- **Same warm pages, sized for a phone.** Home and Our rice keep their look and words. Below
+  640px only the sizes change: the brand doors and the "kind of visitor" cards stand two by
+  two, the family album shows three prints, the blog picks scroll sideways in one row, and the
+  rice plates are smaller. Surya gets jump links and drops decorative photos on phones.
+- **No new prices, no hard sell.** Rates change every few days, so beyond the Surya pack
+  prices already on that page, prices are not listed, and the site does not push visitors to buy. Don't add claims the owner hasn't confirmed (for example,
+  promising a lab report with every lot).
 - **Language on the first visit.** `components/LanguagePrompt.tsx` asks once, at the bottom
   of the screen, with the phone's own language first. It does not block the page.
 - **WhatsApp in the reader's language.** Every WhatsApp button passes its link through

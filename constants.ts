@@ -42,14 +42,6 @@ export const buildWhatsAppLink = (message: string): string =>
 export const buildVarietyQuoteLink = (varietyName: string): string =>
   buildWhatsAppLink(`Hello Vagdevi Food Products, I would like a quote for ${varietyName}.\n• Steam / Double boiled: \n• Quantity: \n• Delivery city: `);
 
-/** "Please send today's rate": the order button for a rice, since rates change every few days. */
-export const buildRateLink = (variety: string): string =>
-  buildWhatsAppLink(`Hello Vagdevi Foods, please send today's rate for ${variety}.\n• Bag size: \n• Number of bags: \n• Delivery city: `);
-
-export const WHATSAPP_CATERER_LINK = buildWhatsAppLink(
-  "Hello, I'm a caterer and need rice for an event.\n• Event date: \n• Number of guests: \n• Delivery city: "
-);
-
 export const WHATSAPP_BULK_QUOTE_LINK = buildWhatsAppLink(
   "Hello Vagdevi Food Products, I'd like a bulk rice quote for:\n• Variety: \n• Quantity: \n• Delivery city: "
 );
