@@ -46,13 +46,13 @@ const AboutPage: React.FC = () => {
       <section className="py-16 sm:py-28">
         <div className={`${WRAP} grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-20 items-center`}>
           <div className="lg:order-2">
-            <Print src={`${S}inspect.webp`} alt="A man in a white shirt studying a handful of rice beside the milling machines" caption="The machines are good. A second look is better." tilt={1.5} sizes="(min-width: 1024px) 560px, 92vw" />
+            <Print src={`${S}inspect.webp`} alt="A man in a white shirt studying a handful of rice beside the milling machines" caption="A handful, held to the light" tilt={1.5} sizes="(min-width: 1024px) 560px, 92vw" />
           </div>
           <div>
-            <h2 className={`${H2} mb-5`}>We still look at the rice ourselves</h2>
+            <h2 className={`${H2} mb-5`}>Milled, sorted and packed right here</h2>
             <div className="flex flex-col gap-4">
-              <p className={P}>Our mill has silos, SATAKE polishers and optical sorters, and we’re proud of every one of them. But you’ll still find someone stopping at the line to scoop up a handful and hold it to the light.</p>
-              <p className={P}>Rice is dried, milled, sorted and packed right here. Nothing is sent out to be done elsewhere, so when you open a bag you know exactly whose work it is.</p>
+              <p className={P}>Paddy comes in at our gate and leaves as a stitched bag. In between it goes through our dryers and silos, SATAKE polishers and optical sorters, all on one site.</p>
+              <p className={P}>Nothing is sent out to be done elsewhere, so when you open a bag you know exactly whose work it is.</p>
               <Link to="/mill" className={LINK}>{t.seeMill} <Arrow /></Link>
             </div>
           </div>

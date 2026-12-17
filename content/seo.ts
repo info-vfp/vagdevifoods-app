@@ -79,7 +79,7 @@ export const ROUTES: RouteMeta[] = [
     description:
       'Rice millers since 2017, run by promoters with 30+ years in the paddy trade. Paddy bought direct from Nalgonda farmers and milled on one certified site.',
     type: 'AboutPage',
-    lastModified: '2026-10-21',
+    lastModified: '2026-12-17',
     image: '/og/about.jpg',
     imageAlt: 'Farmers at the paddy procurement counter of the Vagdevi mill',
   },

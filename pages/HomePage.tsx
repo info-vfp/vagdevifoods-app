@@ -45,7 +45,7 @@ const Greeting: React.FC = () => {
 const STORY = [
   { src: 'truck_gate', t: 'It comes in by the truckload', d: 'Farmers from the villages around us bring their paddy straight to our gate.', pos: '70% center' },
   { src: 'sample', t: 'We look before we buy', d: 'A scoop from every load is checked, right there by the truck.', pos: '45% center' },
-  { src: 'talk', t: 'Hands in the grain', d: 'Machines do the milling. People still feel the paddy between their fingers.', pos: '65% center' },
+  { src: 'talk', t: 'Hands in the grain', d: 'A handful of paddy, looked over and talked about before it goes in.', pos: '65% center' },
   { src: 'belt', t: 'Milled until it shines', d: 'Dried, hulled, polished and sorted, all under one roof.', pos: '40% center' },
   { src: 'range', t: 'And off it goes', d: 'Packed, stitched and sent to kitchens in seven states.', pos: 'center' },
 ];
