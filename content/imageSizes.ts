@@ -29,7 +29,7 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
   'images/logos/festival_logo.webp': { w: 760, h: 371, v: [200, 400] },
   'images/logos/surya_brand_logo.webp': { w: 600, h: 402, v: [200, 400] },
   'images/logos/surya_logo_sm.webp': { w: 240, h: 161, v: [200] },
-  'images/logos/tamil_express_logo.webp': { w: 559, h: 260, v: [200, 400] },
+  'images/logos/tamil_express_logo.webp': { w: 800, h: 352, v: [200, 400] },
   'images/logos/vagdevi_footer_logo.webp': { w: 600, h: 177, v: [200, 400] },
   'images/logos/vagdevi_mark.webp': { w: 197, h: 177 },
   'images/logos/vagdevi_nav_logo.webp': { w: 600, h: 177, v: [200, 400] },
@@ -136,5 +136,5 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
   'images/surya/shelf_pink.webp': { w: 226, h: 440 },
   'images/surya/shelf_red.webp': { w: 226, h: 440 },
   'images/surya/shelf_silver.webp': { w: 226, h: 440 },
-  'images/tamil-express/bowl.webp': { w: 300, h: 220 },
+  'images/tamil-express/bowl.webp': { w: 800, h: 580 },
 };
