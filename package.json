@@ -2,6 +2,7 @@
   "name": "vagdevifoods-app",
   "homepage": "https://vagdevifoods.com",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.0.0",
   "type": "module",
   "engines": {

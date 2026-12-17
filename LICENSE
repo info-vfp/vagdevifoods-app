@@ -1,21 +1,22 @@
-MIT License
+Copyright © 2017–2026 Vagdevi Food Products Private Limited. All rights reserved.
 
-Copyright (c) 2025 info-vfp
+This repository holds the source code and content of the website at
+https://vagdevifoods.com: its software, text, blog posts, photographs, illustrations,
+bag artwork, logos and other material (together, "the Materials").
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The Materials belong to Vagdevi Food Products Private Limited and are protected by
+copyright and other intellectual property laws. Publishing them in this repository does
+not give you a licence to use them. Apart from the rights GitHub's Terms of Service give
+its users to view and fork public repositories on GitHub, and except where the law allows
+otherwise, you may not copy, reproduce, modify, publish, distribute, sublicense or sell
+any part of the Materials, or make works based on them, without prior written permission
+from Vagdevi Food Products Private Limited.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Vagdevi, Surya, Dwaarka, Festival and Tamil Express, with their logos and bag designs,
+are trademarks of Vagdevi Food Products Private Limited. Nothing in this repository gives
+any right to use them.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Third-party software this website uses, such as the packages listed in package.json,
+remains under its own licence terms.
+
+For permission, write to info@vagdevifoods.com.

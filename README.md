@@ -656,3 +656,15 @@ and the WhatsApp desk one tap away, instead of silently dropping the visitor on 
 Text sitting on photography is the one thing an automated check cannot judge: the contrast
 tooling sees the section background, not the image. Those cases are scrimmed with a gradient
 and were verified against the lightest pixel actually behind the text.
+
+## Licence
+
+Proprietary. © 2017–2026 Vagdevi Food Products Private Limited, all rights reserved; see
+[LICENSE](LICENSE). The repository is public so the site can be served by GitHub Pages, but
+that gives no permission to reuse the code, text, photographs, artwork or brands. Requests go
+to info@vagdevifoods.com. (`"license": "UNLICENSED"` in package.json is npm's marker for
+this.)
+
+Versions of this repository before December 2026 carried the MIT License. That licence still
+covers those earlier copies; it does not apply to anything from this change on.
+
