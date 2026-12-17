@@ -14,7 +14,7 @@ const SPEC_TABS: { key: 'sona' | 'steam'; label: string }[] = [
   { key: 'steam', label: 'Steam rice' },
 ];
 
-const LAB_REPORT_LINK = buildWhatsAppLink('Please send the Vagdevi Foods export specification sheet and a recent lab report.');
+const QUALITY_QUESTION_LINK = buildWhatsAppLink('Hello Vagdevi Foods, I have a question about the quality of your export rice.');
 
 const BusinessPage: React.FC = () => {
   const wa = useWa();
@@ -30,7 +30,7 @@ const BusinessPage: React.FC = () => {
         <div>
           <h1 className={`${H1} !text-[42px] sm:!text-[60px] lg:!text-[68px] mb-6`}>{t.exportsTitle}</h1>
           <p className={`${LEAD} max-w-[46ch] mb-8`}>
-            We’re a registered rice exporter. Tell us what you need and where it’s going, and we’ll send back a price, a lab report and a date.
+            We’re a registered rice exporter. Tell us what you need and where it’s going, and we’ll get back to you.
           </p>
           <a href={wa(WHATSAPP_BULK_QUOTE_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_CHAT}><WhatsAppIcon className="w-5 h-5" />{t.enquire}</a>
         </div>
@@ -82,7 +82,7 @@ const BusinessPage: React.FC = () => {
               ))}
             </dl>
           ))}
-          <p className="text-[17px] leading-relaxed text-text-muted mt-5">These are typical figures. Every shipment comes with its own signed lab report, and we’re happy to quote to your specification.</p>
+          <p className="text-[17px] leading-relaxed text-text-muted mt-5">These are typical figures, and we’re happy to quote to your specification.</p>
         </div>
       </section>
 
@@ -94,7 +94,7 @@ const BusinessPage: React.FC = () => {
             <p className="text-[19px] leading-relaxed text-text-body max-w-[52ch] mb-7">
               Every truck is sampled at the gate for moisture and quality, and anything that isn’t right goes back. Once it’s milled we test it again for whiteness, length and broken grain before a single bag is stitched.
             </p>
-            <a href={wa(LAB_REPORT_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_MAIN}>Ask for a lab report</a>
+            <a href={wa(QUALITY_QUESTION_LINK)} target="_blank" rel="noopener noreferrer" className={BTN_MAIN}>Ask us about quality</a>
           </div>
         </div>
       </section>

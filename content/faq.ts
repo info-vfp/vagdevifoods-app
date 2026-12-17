@@ -35,7 +35,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'What pack sizes are available?',
-    a: '10 kg, 26 kg and 30 kg packs in woven PP or jute, plus 50 kg bags for bulk consignments on request. Every pack carries a lot number that ties it back to a milling date and a lab report.',
+    a: '10 kg, 26 kg and 30 kg packs in woven PP or jute, plus 50 kg bags for bulk consignments on request.',
   },
   {
     q: 'Do you pack rice under a private label?',
@@ -47,7 +47,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'Does Vagdevi Food Products export rice?',
-    a: `Yes. The company is registered with APEDA as a Manufacturer Exporter of rice (RCMC ${apeda.number}) and supplies importers, wholesalers and private-label brands. Moisture, whiteness, broken ratio and grain length are checked in-house, and a signed lab report goes with every lot.`,
+    a: `Yes. The company is registered with APEDA as a Manufacturer Exporter of rice (RCMC ${apeda.number}) and supplies importers, wholesalers and private-label brands. Moisture, whiteness, broken ratio and grain length are checked in-house.`,
   },
   {
     q: 'Which states do you supply?',
@@ -59,7 +59,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'How do I get a bulk rice quote?',
-    a: `WhatsApp or call the sales desk on ${COMPANY_CONTACT_PHONE} with the variety, quantity and delivery city; the mill is open 24 hours, every day. The reply comes with a price, a lab report and a dispatch date. You can also email ${COMPANY_CONTACT_EMAIL}.`,
+    a: `WhatsApp or call the sales desk on ${COMPANY_CONTACT_PHONE} with the variety, quantity and delivery city; the mill is open 24 hours, every day. You can also email ${COMPANY_CONTACT_EMAIL}.`,
   },
   {
     q: 'Can buyers visit the mill?',

@@ -273,7 +273,7 @@ export const exportSpecSchemas = () => [
       description:
         `Indicative export specification for ${name.split(' —')[0].toLowerCase()} milled at Yadgarpally, Miryalaguda: ` +
         `${EXPORT_SPECS[key].map((row) => `${row.p} ${row.v}`).join('; ')}. ` +
-        'A signed lab report accompanies every shipment; custom specifications are quoted on request.',
+        'Custom specifications are quoted on request.',
       url: `${absoluteUrl('/business')}#${key}`,
     })),
   ),

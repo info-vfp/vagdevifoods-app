@@ -215,7 +215,7 @@ export const CERTIFICATIONS: CertificationInfo[] = [
 ];
 
 export const EXPORT_PROPS: PillarInfo[] = [
-  { t: "Checked before it ships", d: "We test moisture, whiteness, broken grain and length in our own lab, and a signed report travels with every lot." },
+  { t: "Checked before it ships", d: "We test moisture, whiteness, broken grain and length in our own lab before the bags are stitched." },
   { t: "Your name on the bag", d: "We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka, Festival and Tamil Express." },
   { t: "Easy to reach, easy to ship", d: "We’re on the Vijayawada highway with the railhead close by, and dry ports within reach for containers." },
 ];

@@ -355,7 +355,7 @@ const SuryaPage: React.FC = () => {
             </div>
             <div className="relative hidden sm:grid grid-cols-2 gap-4 sm:gap-5 max-w-[560px] mx-auto lg:mx-0">
               <Print src="images/shoot/sorter.webp" alt="A worker at the colour sorter in the Vagdevi mill" caption="the colour sorter" tilt={-2.5} sizes="(min-width: 1024px) 270px, 45vw" className="col-span-2 sm:col-span-1" />
-              <Print src="images/shoot/lab.webp" alt="Two men in hairnets testing rice samples in the mill laboratory" caption="every lot is tested" tilt={2} sizes="(min-width: 1024px) 270px, 45vw" ratio="aspect-[4/5]" />
+              <Print src="images/shoot/lab.webp" alt="Two men in hairnets testing rice samples in the mill laboratory" caption="in our lab" tilt={2} sizes="(min-width: 1024px) 270px, 45vw" ratio="aspect-[4/5]" />
               <Print src="images/shoot/stack.webp" alt="Sacks of paddy stacked to the roof in the mill godown" caption="paddy from nearby farms" tilt={-1.5} sizes="(min-width: 1024px) 270px, 45vw" ratio="aspect-[4/5]" className="sm:-mt-24" />
             </div>
           </div>

@@ -159,7 +159,7 @@ ${varieties}
 
 ${list(F.PACK_SIZES.map((p) => `${p.kg} — ${p.use}`))}
 
-Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number tied to a milling date and a lab report.
+Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request.
 
 ### By-products
 
@@ -237,7 +237,7 @@ ${specTable(F.EXPORT_SPECS.sona)}
 
 ${specTable(F.EXPORT_SPECS.steam)}
 
-Indicative parameters. A signed lab report accompanies every shipment; custom specifications are quoted on request.
+Indicative parameters. Custom specifications are quoted on request.
 
 ## Inside the mill: from a farmer's truck to a stitched bag
 

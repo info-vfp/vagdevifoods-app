@@ -68,7 +68,7 @@ export const ROUTES: RouteMeta[] = [
     description:
       'ISO 22000:2018 rice mill in Miryalaguda, Telangana. JSR, HMT and RNR rice, steam or double boiled, for bulk, private label and export. Quotes on WhatsApp.',
     type: 'WebPage',
-    lastModified: '2026-12-11',
+    lastModified: '2026-12-17',
     image: '/og/home.jpg',
     imageAlt: 'The Vagdevi Food Products mill and silos at Yadgarpally — “Milled where the paddy is grown.”',
   },
@@ -110,9 +110,9 @@ export const ROUTES: RouteMeta[] = [
     title: 'Sona Masoori Rice Exporter, APEDA Registered | Vagdevi Foods',
     label: 'Exports',
     description:
-      'APEDA-registered rice exporter (RCMC 221976). Sona Masoori and steam rice export specifications, private label bags and a signed lab report with every lot.',
+      'APEDA-registered rice exporter (RCMC 221976). Sona Masoori and steam rice export specifications, and private label bags in 10, 26, 30 and 50 kg.',
     type: 'WebPage',
-    lastModified: '2026-10-21',
+    lastModified: '2026-12-17',
     image: '/og/business.jpg',
     imageAlt: 'Warehouse and loading yard at the Vagdevi mill — rice exports',
   },
@@ -138,7 +138,7 @@ export const ROUTES: RouteMeta[] = [
       `Surya rice price: ${inr(SURYA_PRICES.bag30)} per 30 kg bag, ${inr(SURYA_PRICES.bag26)} per 26 kg. ` +
       'Pink JSR Lachkari Kolam and black HMT boiled rice, milled in Miryalaguda. Order on WhatsApp.',
     type: 'CollectionPage',
-    lastModified: '2026-12-12',
+    lastModified: '2026-12-17',
     image: '/og/surya.jpg',
     imageAlt: 'Surya rice — pink JSR and black HMT packs. Love in every bite.',
   },
