@@ -26,7 +26,7 @@ Please read that carefully:
 - How much you eat, and what you eat it with, matters more than the variety.
 - If you have diabetes, speak to your doctor or dietitian about portions. No rice is a medicine.
 
-That said, many of our customers who are watching their sugar prefer RNR because it lets them keep rice on the plate.
+That said, people who are watching their sugar often choose RNR because it lets them keep rice on the plate.
 
 ## How RNR cooks
 

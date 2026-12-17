@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vagdevifoods.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/wave.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/truck_gate.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/sample.webp</image:loc></image:image>
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://vagdevifoods.com/about</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/crew_heap.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/hall.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/inspect.webp</image:loc></image:image>
@@ -78,18 +78,18 @@
   </url>
   <url>
     <loc>https://vagdevifoods.com/business</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/warehouse.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/sample.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/contact</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/shoot/guard.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vagdevifoods.com/surya</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_pink_jsr.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/products/surya/pack_black_hmt.webp</image:loc></image:image>
     <image:image><image:loc>https://vagdevifoods.com/images/surya/bag_front.webp</image:loc></image:image>

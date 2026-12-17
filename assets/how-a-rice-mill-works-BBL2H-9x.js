@@ -52,7 +52,7 @@ Sieves and **length graders** separate whole grains from broken ones, so each ba
 
 ## 11. The lab, again
 
-Finished rice is tested for **moisture, whiteness, broken percentage and grain length** before it is packed. The results become the lot's lab report.
+Finished rice is tested again before it is packed, so what goes into the bag matches what was agreed.
 
 ## 12. Packing and dispatch
 

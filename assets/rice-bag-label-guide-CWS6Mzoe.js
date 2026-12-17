@@ -34,7 +34,7 @@ The **month and year** the rice was packed. For a home bag, fresher is better; f
 
 ### Lot or batch number
 
-A code that ties the bag to a **specific milling lot**. If there is ever a problem, this is how the mill traces it. On every bag from our mill, the lot number links back to a milling date and a lab report.
+A code that ties the bag to a **specific milling lot**. If there is ever a problem, this is how the mill traces it.
 
 ### FSSAI logo and licence number
 

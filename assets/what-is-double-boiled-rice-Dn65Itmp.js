@@ -51,7 +51,7 @@ Some mills sell lightly parboiled ("single boiled") and heavily parboiled ("doub
 
 ## Buying double-boiled rice in bulk
 
-We mill JSR, HMT and RNR as double-boiled rice in 26, 30 and 50 kg bags. Every bag carries a lot number tied to a milling date and a lab report. Tell our sales desk the variety, quantity and delivery city on WhatsApp. For more on ordering, read [buying rice in bulk](/blog/bulk-rice-buying-guide).
+We mill JSR, HMT and RNR as double-boiled rice in 26, 30 and 50 kg bags. Tell our sales desk the variety, quantity and delivery city on WhatsApp. For more on ordering, read [buying rice in bulk](/blog/bulk-rice-buying-guide).
 
 ## Questions people ask
 

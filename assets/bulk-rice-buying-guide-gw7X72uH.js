@@ -39,7 +39,7 @@ You are also welcome to visit our mill at Yadgarpally, Miryalaguda, and see the 
 
 ## 4. Ask for the lab report
 
-A serious mill tests every lot. Ask for:
+Ask the mill for these figures for the lot you are buying:
 
 - **Moisture:** around 13 to 14 percent keeps rice stable in storage
 - **Broken percentage:** lower means more whole grains and a better look on the plate
@@ -69,11 +69,11 @@ When the truck arrives:
 
 ## 7. Stick with what works
 
-Once a variety and mill work for your kitchen, staying with them keeps your rice consistent. Every bag from our mill carries a **lot number** that ties back to a milling date and a lab report, so if something is ever wrong, we can trace it.
+Once a variety and mill work for your kitchen, staying with them keeps your rice consistent. Note the **lot number** on the bags you liked, so you can ask for the same rice again.
 
 ## How to order from Vagdevi
 
-Send our sales desk the **variety, quantity and delivery city** on WhatsApp or call +91 90004 16808. The reply comes with a price, a lab report and a dispatch date. We deliver across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, Maharashtra, Chhattisgarh and Odisha. See [our rice](/products) and [contact](/contact).
+Send our sales desk the **variety, quantity and delivery city** on WhatsApp or call +91 90004 16808. We'll get back to you with the details. We deliver across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, Maharashtra, Chhattisgarh and Odisha. See [our rice](/products) and [contact](/contact).
 
 ## Questions people ask
 

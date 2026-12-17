@@ -58,7 +58,7 @@ Available as: Steam Rice, Double Boiled Rice.
 - 26 kg — A month for the family
 - 30 kg — Restaurants and canteens
 
-Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request. Every pack carries a lot number tied to a milling date and a lab report.
+Woven PP and jute, printed to the buyer's artwork for private label, or in Vagdevi's own Surya and Dwaarka packs. Bulk consignments ship in 50 kg bags on request.
 
 ### By-products
 
@@ -181,7 +181,7 @@ Aged Akshaya Ponni rice: soft, fragrant and a little sweet, Sortex-cleaned and p
 
 Registered with APEDA as a Manufacturer Exporter of rice (RCMC 221976, IEC AAGCV1018C).
 
-- **Checked before it ships.** We test moisture, whiteness, broken grain and length in our own lab, and a signed report travels with every lot.
+- **Checked before it ships.** We test moisture, whiteness, broken grain and length in our own lab before the bags are stitched.
 - **Your name on the bag.** We print your artwork on 10, 26, 30 and 50 kg bags, on the same lines that pack Surya, Dwaarka, Festival and Tamil Express.
 - **Easy to reach, easy to ship.** We’re on the Vijayawada highway with the railhead close by, and dry ports within reach for containers.
 
@@ -207,7 +207,7 @@ Registered with APEDA as a Manufacturer Exporter of rice (RCMC 221976, IEC AAGCV
 | Purity | 98% |
 | Crop year | Current |
 
-Indicative parameters. A signed lab report accompanies every shipment; custom specifications are quoted on request.
+Indicative parameters. Custom specifications are quoted on request.
 
 ## Inside the mill: from a farmer's truck to a stitched bag
 
@@ -338,7 +338,7 @@ Three varieties, each available as steam rice or double boiled rice: JSR (Lachka
 
 ### What pack sizes are available?
 
-10 kg, 26 kg and 30 kg packs in woven PP or jute, plus 50 kg bags for bulk consignments on request. Every pack carries a lot number that ties it back to a milling date and a lab report.
+10 kg, 26 kg and 30 kg packs in woven PP or jute, plus 50 kg bags for bulk consignments on request.
 
 ### Do you pack rice under a private label?
 
@@ -350,7 +350,7 @@ Yes. ISO 22000:2018 (certificate HYM/UAS/FMS/9186414/001, valid to 19 Jan 2027),
 
 ### Does Vagdevi Food Products export rice?
 
-Yes. The company is registered with APEDA as a Manufacturer Exporter of rice (RCMC 221976) and supplies importers, wholesalers and private-label brands. Moisture, whiteness, broken ratio and grain length are checked in-house, and a signed lab report goes with every lot.
+Yes. The company is registered with APEDA as a Manufacturer Exporter of rice (RCMC 221976) and supplies importers, wholesalers and private-label brands. Moisture, whiteness, broken ratio and grain length are checked in-house.
 
 ### Which states do you supply?
 
@@ -362,7 +362,7 @@ Surya rice costs ₹3,000 for a 26 kg bag and ₹3,460 for a 30 kg bag — about
 
 ### How do I get a bulk rice quote?
 
-WhatsApp or call the sales desk on +91 90004 16808 with the variety, quantity and delivery city; the mill is open 24 hours, every day. The reply comes with a price, a lab report and a dispatch date. You can also email info@vagdevifoods.com.
+WhatsApp or call the sales desk on +91 90004 16808 with the variety, quantity and delivery city; the mill is open 24 hours, every day. You can also email info@vagdevifoods.com.
 
 ### Can buyers visit the mill?
 
@@ -560,7 +560,7 @@ Please read that carefully:
 - How much you eat, and what you eat it with, matters more than the variety.
 - If you have diabetes, speak to your doctor or dietitian about portions. No rice is a medicine.
 
-That said, many of our customers who are watching their sugar prefer RNR because it lets them keep rice on the plate.
+That said, people who are watching their sugar often choose RNR because it lets them keep rice on the plate.
 
 ### How RNR cooks
 
@@ -721,7 +721,7 @@ Some mills sell lightly parboiled ("single boiled") and heavily parboiled ("doub
 
 ### Buying double-boiled rice in bulk
 
-We mill JSR, HMT and RNR as double-boiled rice in 26, 30 and 50 kg bags. Every bag carries a lot number tied to a milling date and a lab report. Tell our sales desk the variety, quantity and delivery city on WhatsApp. For more on ordering, read [buying rice in bulk](https://vagdevifoods.com/blog/bulk-rice-buying-guide).
+We mill JSR, HMT and RNR as double-boiled rice in 26, 30 and 50 kg bags. Tell our sales desk the variety, quantity and delivery city on WhatsApp. For more on ordering, read [buying rice in bulk](https://vagdevifoods.com/blog/bulk-rice-buying-guide).
 
 ### Questions people ask
 
@@ -808,7 +808,7 @@ https://vagdevifoods.com/blog/what-is-jsr-rice · Rice varieties · updated 2026
 
 **Short answer:** JSR is a medium-fine rice grown widely in Telangana and traded across South and West India, often under the name Lachkari Kolam. It cooks into separate, fluffy grains that hold their shape, which makes it a favourite for pulao, jeera rice, bagara annam and large-batch biryani.
 
-JSR is one of the most traded rice grains in Telangana, and the one we sell the most of. If you have bought a pink bag of [Surya](https://vagdevifoods.com/surya) rice, you have eaten it. Yet many people who cook it every week are not sure what the letters mean or how it differs from the other rice on the shelf.
+JSR is one of the most traded rice grains in Telangana. If you have bought a pink bag of [Surya](https://vagdevifoods.com/surya) rice, you have eaten it. Yet many people who cook it every week are not sure what the letters mean or how it differs from the other rice on the shelf.
 
 ### What JSR rice is
 
@@ -894,9 +894,9 @@ JSR is a medium-fine grain that behaves very well in rice dishes:
 
 That is why our [Festival](https://vagdevifoods.com/festival) rice, made for weddings and celebrations, is JSR in the pink bag. More in [what is JSR rice](https://vagdevifoods.com/blog/what-is-jsr-rice).
 
-### How our kitchen cooks JSR biryani and pulao
+### A simple way to cook JSR biryani and pulao
 
-This method isn't printed on the bag; it is how we do it at home:
+This method isn't printed on the bag; it is a common home method that suits JSR:
 
 1. **Soak a full 30 minutes.** A longer soak and a shorter boil let the grain grow longer instead of breaking when you layer it.
 2. **Par-boil to about 70 percent** in plenty of salted water with a bay leaf and a few cloves. The grain should still resist at the centre.
@@ -1486,7 +1486,7 @@ You are also welcome to visit our mill at Yadgarpally, Miryalaguda, and see the 
 
 ### 4. Ask for the lab report
 
-A serious mill tests every lot. Ask for:
+Ask the mill for these figures for the lot you are buying:
 
 - **Moisture:** around 13 to 14 percent keeps rice stable in storage
 - **Broken percentage:** lower means more whole grains and a better look on the plate
@@ -1516,11 +1516,11 @@ When the truck arrives:
 
 ### 7. Stick with what works
 
-Once a variety and mill work for your kitchen, staying with them keeps your rice consistent. Every bag from our mill carries a **lot number** that ties back to a milling date and a lab report, so if something is ever wrong, we can trace it.
+Once a variety and mill work for your kitchen, staying with them keeps your rice consistent. Note the **lot number** on the bags you liked, so you can ask for the same rice again.
 
 ### How to order from Vagdevi
 
-Send our sales desk the **variety, quantity and delivery city** on WhatsApp or call +91 90004 16808. The reply comes with a price, a lab report and a dispatch date. We deliver across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, Maharashtra, Chhattisgarh and Odisha. See [our rice](https://vagdevifoods.com/products) and [contact](https://vagdevifoods.com/contact).
+Send our sales desk the **variety, quantity and delivery city** on WhatsApp or call +91 90004 16808. We'll get back to you with the details. We deliver across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, Maharashtra, Chhattisgarh and Odisha. See [our rice](https://vagdevifoods.com/products) and [contact](https://vagdevifoods.com/contact).
 
 ### Questions people ask
 
@@ -1628,7 +1628,7 @@ https://vagdevifoods.com/blog/reading-a-rice-lab-report · Buying & business · 
 
 **Short answer:** A rice lab report tells you how a lot will store, look and cook. Moisture around 13 to 14 percent keeps rice stable. Broken percentage tells you how many grains are not whole. Average grain length confirms the variety and grade. Whiteness, measured on a Kett meter, shows the degree of milling and polish. Purity tells you how much of the rice is the stated variety.
 
-A good rice mill tests every lot before it ships and sends a report with it. We do, and so should any supplier you buy from in bulk. But a report is only useful if you know what to look for.
+When you buy rice in bulk, it is worth asking the mill for the test figures of the lot. But a report is only useful if you know what to look for.
 
 ### The main lines on a rice lab report
 
@@ -1715,10 +1715,6 @@ It depends on the grade. Premium rice is typically under 5 percent, and top expo
 
 A reading from a whiteness meter, often made by Kett. Higher numbers mean whiter rice.
 
-#### Does Vagdevi send a lab report with every lot?
-
-Yes. We test moisture, whiteness, broken grains and length in our own lab, and a signed report travels with every lot.
-
 ## Kharif vs Rabi Rice: What the Season Means for Buyers
 
 https://vagdevifoods.com/blog/kharif-vs-rabi-rice · Buying & business · updated 2026-12-14
@@ -1795,7 +1791,7 @@ Prices are often softer after harvest, but supply, procurement and policy all pl
 
 https://vagdevifoods.com/blog/private-label-rice-packing · Buying & business · updated 2026-12-14
 
-**Short answer:** In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number and lab report.
+**Short answer:** In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number on every bag.
 
 Many of the rice brands on shop shelves don't own a mill. They work with one. The mill buys paddy, mills it, tests it and packs it in the brand's bags. The brand owner focuses on selling. This is **private-label** (or contract) packing, and it is how we pack for other brands on the same lines that pack our own Surya, Dwaarka, Festival and Tamil Express.
 
@@ -1805,7 +1801,7 @@ Many of the rice brands on shop shelves don't own a mill. They work with one. Th
 2. **You choose the bag:** size (10, 26, 30 or 50 kg) and material (woven PP or jute).
 3. **You supply the artwork:** your brand name, design and all the information the law requires.
 4. **The mill makes a sample**, and you approve the rice and the printed bag.
-5. **The mill packs your order**, with a lot number on every bag and a lab report for every lot.
+5. **The mill packs your order**, with a lot number on every bag.
 6. **You sell it** under your own name.
 
 ### Choosing the rice
@@ -1841,7 +1837,7 @@ As a brand owner selling food, you will need your own **FSSAI registration or li
 ### Why work with a certified mill
 
 - **Consistent rice** from lot to lot, because the mill controls drying, milling and sorting
-- **Traceability:** a lot number on every bag that ties back to a milling date and lab report
+- **Traceability:** a lot number on every bag that ties back to a milling date
 - **Food-safety systems** already in place. See [what ISO 22000 means](https://vagdevifoods.com/blog/iso-22000-rice-mill)
 - **No capital** tied up in machinery
 
@@ -1908,7 +1904,7 @@ The **month and year** the rice was packed. For a home bag, fresher is better; f
 
 #### Lot or batch number
 
-A code that ties the bag to a **specific milling lot**. If there is ever a problem, this is how the mill traces it. On every bag from our mill, the lot number links back to a milling date and a lab report.
+A code that ties the bag to a **specific milling lot**. If there is ever a problem, this is how the mill traces it.
 
 #### FSSAI logo and licence number
 
@@ -2005,7 +2001,7 @@ Sieves and **length graders** separate whole grains from broken ones, so each ba
 
 ### 11. The lab, again
 
-Finished rice is tested for **moisture, whiteness, broken percentage and grain length** before it is packed. The results become the lot's lab report.
+Finished rice is tested again before it is packed, so what goes into the bag matches what was agreed.
 
 ### 12. Packing and dispatch
 
@@ -2277,7 +2273,7 @@ For a mill like ours, the system covers the whole journey of the grain:
 | Storage | Pests, moisture | Steel silos, pest control, regular checks |
 | Milling | Stones, metal, glass | Cleaners, de-stoners, magnets, colour sorting |
 | Packing | Contamination, wrong labels | Clean bags, line checks, lot numbering |
-| Dispatch | Mix-ups | Lot records that tie each bag to its milling date and lab report |
+| Dispatch | Mix-ups | Lot records that tie each bag to its milling date |
 
 ### What a certificate tells a buyer
 
@@ -2408,7 +2404,7 @@ Yes. We are registered with APEDA as a Manufacturer Exporter of rice. Contact ou
 - [About](https://vagdevifoods.com/about): Rice millers since 2017, run by promoters with 30+ years in the paddy trade. Paddy bought direct from Nalgonda farmers and milled on one certified site.
 - [The Mill](https://vagdevifoods.com/mill): Inside our rice mill at Yadgarpally: weighbridge, gate sampling, lab, drying, SATAKE milling, colour sorting and dispatch, photographed during a real shift.
 - [Products](https://vagdevifoods.com/products): JSR Lachkari Kolam, HMT Sona Masoori and RNR Telangana Sona rice, steam or double boiled, in 10, 26 and 30 kg packs. Plus rice bran, broken rice and husk.
-- [Exports](https://vagdevifoods.com/business): APEDA-registered rice exporter (RCMC 221976). Sona Masoori and steam rice export specifications, private label bags and a signed lab report with every lot.
+- [Exports](https://vagdevifoods.com/business): APEDA-registered rice exporter (RCMC 221976). Sona Masoori and steam rice export specifications, and private label bags in 10, 26, 30 and 50 kg.
 - [Contact](https://vagdevifoods.com/contact): WhatsApp or call +91 90004 16808. Rice mill on Vijayawada Road, Yadgarpally, Miryalaguda, Telangana 508207, open 24 hours. Buyer visits welcome.
 - [Surya Rice](https://vagdevifoods.com/surya): Surya rice price: ₹3,460 per 30 kg bag, ₹3,000 per 26 kg. Pink JSR Lachkari Kolam and black HMT boiled rice, milled in Miryalaguda. Order on WhatsApp.
 - [Dwaarka Rice](https://vagdevifoods.com/dwaarka): Dwaarka premium raw rice: JSR Lachkari Wada Kolam in 26 kg bags, milled in Miryalaguda, Telangana and supplied to select traders. Trade enquiries on WhatsApp.
@@ -2437,7 +2433,7 @@ Yes. We are registered with APEDA as a Manufacturer Exporter of rice. Contact ou
 - [How to Check Rice Quality Before You Buy: 8 Simple Tests](https://vagdevifoods.com/blog/how-to-check-rice-quality): Spread a handful of rice on a white plate and check for even colour, few broken or chalky grains and no stones or husk. Smell it for mustiness, bite a grain to check it is dry and hard, read the bag for the packing date, lot number and FSSAI licence, and always cook a small test batch before buying in bulk.
 - [How to Read a Rice Lab Report: Moisture, Broken %, Whiteness](https://vagdevifoods.com/blog/reading-a-rice-lab-report): A rice lab report tells you how a lot will store, look and cook. Moisture around 13 to 14 percent keeps rice stable. Broken percentage tells you how many grains are not whole. Average grain length confirms the variety and grade. Whiteness, measured on a Kett meter, shows the degree of milling and polish. Purity tells you how much of the rice is the stated variety.
 - [Kharif vs Rabi Rice: What the Season Means for Buyers](https://vagdevifoods.com/blog/kharif-vs-rabi-rice): In Telangana, kharif or vanakalam paddy is grown in the monsoon and harvested around October and November; rabi or yasangi paddy is grown in the dry season and harvested around March to May. Rabi paddy, harvested in summer heat, tends to break more when milled as raw rice, which is one reason much of it is parboiled. New-crop rice from either season cooks softer until it has aged.
-- [Private-Label Rice: How to Launch Your Own Rice Brand](https://vagdevifoods.com/blog/private-label-rice-packing): In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number and lab report.
+- [Private-Label Rice: How to Launch Your Own Rice Brand](https://vagdevifoods.com/blog/private-label-rice-packing): In private-label rice, a mill mills and packs rice in bags printed with your brand. You choose the variety, process and bag size, supply artwork that meets Indian labelling rules, hold your own food licence as the brand owner, approve a sample, and the mill packs each lot with a lot number on every bag.
 - [What's Printed on a Rice Bag: MRP, FSSAI Number, Lot and More](https://vagdevifoods.com/blog/rice-bag-label-guide): A packaged rice bag in India should show the product and variety, net quantity, MRP inclusive of taxes, the name and address of the packer or brand owner, the month and year of packing, a lot or batch number, the FSSAI logo and licence number, and consumer care details. Check them before you buy: they tell you who stands behind the rice and how fresh it is.
 - [From Paddy to Packet: How a Modern Rice Mill Works](https://vagdevifoods.com/blog/how-a-rice-mill-works): At a modern rice mill, paddy is weighed, sampled and tested for moisture at the gate, then unloaded and given a lot number. It is dried and stored in silos, husked, whitened and polished in stages, sorted by optical colour sorters, graded by length, tested in the lab, packed, stitched and dispatched. The husk fuels the boiler and the bran is sold for oil and feed.
 - [Miryalaguda: Why So Much of Telangana's Rice Comes From Here](https://vagdevifoods.com/blog/miryalaguda-rice-hub): Miryalaguda, in Telangana's Nalgonda district, sits in the command area of the Nagarjuna Sagar project's canals, so paddy grows here in two seasons a year. That steady supply drew a large cluster of rice mills, and with the Vijayawada highway and a railhead close by, the town has become one of Telangana's best-known rice-milling hubs.

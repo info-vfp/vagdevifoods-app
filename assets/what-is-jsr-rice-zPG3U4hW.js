@@ -8,7 +8,7 @@ summary: JSR is a medium-fine rice grown widely in Telangana and traded across S
 related: sona-masoori-vs-jsr-vs-hmt, best-rice-for-biryani-and-pulao, raw-vs-steam-vs-boiled-rice
 ---
 
-JSR is one of the most traded rice grains in Telangana, and the one we sell the most of. If you have bought a pink bag of [Surya](/surya) rice, you have eaten it. Yet many people who cook it every week are not sure what the letters mean or how it differs from the other rice on the shelf.
+JSR is one of the most traded rice grains in Telangana. If you have bought a pink bag of [Surya](/surya) rice, you have eaten it. Yet many people who cook it every week are not sure what the letters mean or how it differs from the other rice on the shelf.
 
 ## What JSR rice is
 
